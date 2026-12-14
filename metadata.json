@@ -1,0 +1,6 @@
+{
+  "name": "ChemAtelier — Curatorial Museum of CBSE IX–XII Chemistry",
+  "description": "An editorial digital chemistry museum and curatorial magazine for the rationalised 2026–27 CBSE NCERT syllabus (Classes IX–XII), featuring interactive 3D molecular specimens, laboratory simulations, and board-aligned solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

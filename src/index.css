@@ -1,0 +1,279 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-serif: 'Playfair Display', Georgia, Cambria, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    max-width: 100vw;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF8F6;
+    color: #1A1918;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark body {
+    background-color: #121316;
+    color: #F5F3EF;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Protective KaTeX rules preventing Tailwind v4 from crushing fractions or overflowing mobile screens */
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.45rem 0;
+  margin: 0.4rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 113, 108, 0.28) transparent;
+}
+
+.katex-display::-webkit-scrollbar,
+.overflow-x-auto::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+
+.katex-display::-webkit-scrollbar-track,
+.overflow-x-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.katex-display::-webkit-scrollbar-thumb,
+.overflow-x-auto::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.22);
+  border-radius: 9999px;
+}
+
+.katex-display::-webkit-scrollbar-thumb:hover,
+.overflow-x-auto::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 113, 108, 0.42);
+}
+
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 113, 108, 0.24) transparent;
+}
+
+.katex {
+  line-height: 1.75 !important;
+  font-size: 1.02em;
+  max-width: 100%;
+}
+
+.katex .mfrac .frac-line {
+  border-bottom-width: 0.06em !important;
+  border-bottom-style: solid !important;
+}
+
+td .katex {
+  display: inline-block;
+  line-height: 2.05 !important;
+  vertical-align: middle;
+}
+
+td .katex .mfrac {
+  margin-top: 0.12em;
+  margin-bottom: 0.12em;
+}
+
+@media (max-width: 640px) {
+  .katex {
+    font-size: 0.94em;
+  }
+
+  .katex-display {
+    text-align: left;
+    padding: 0.35rem 0.125rem;
+  }
+
+  .katex-display > .katex {
+    text-align: left;
+  }
+}
+
+/* Auto-scrolling suggestion pill marquee */
+@keyframes chem-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-chem-marquee {
+  display: flex;
+  width: max-content;
+  animation: chem-marquee 30s linear infinite;
+}
+
+.animate-chem-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chem-marquee {
+    animation: none;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal pill & card carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom subtle scrollbars for horizontal galleries */
+.museum-scroll::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+.museum-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.museum-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.25);
+  border-radius: 9999px;
+}
+.museum-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 113, 108, 0.45);
+}
+
+/* Clean single-column exam sheet printing for Short Notes */
+@media print {
+  @page {
+    margin: 14mm 15mm;
+    size: A4 portrait;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header,
+  footer,
+  aside,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-reading-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  .print-reading-container,
+  .print-reading-container * {
+    color: #111111 !important;
+    border-color: #d6d3d1 !important;
+  }
+
+  .print-reading-container div,
+  .print-reading-container dl,
+  .print-reading-container tbody,
+  .print-reading-container tr {
+    background-color: #ffffff !important;
+  }
+
+  .print-reading-container thead tr {
+    background-color: #f5f5f4 !important;
+  }
+
+  .print-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-color: #d6d3d1 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  /* Clean PDF export when Class XII Named Reactions & Conversions Atlas modal is open */
+  body.atlas-modal-open .atlas-print-hide {
+    display: none !important;
+  }
+
+  body.atlas-modal-open .atlas-print-root {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+    backdrop-filter: none !important;
+  }
+
+  body.atlas-modal-open .atlas-print-sheet {
+    max-width: 100% !important;
+    max-height: none !important;
+    height: auto !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    overflow: visible !important;
+  }
+
+  body.atlas-modal-open .atlas-print-scroll {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 12px 0 !important;
+  }
+
+  body.atlas-modal-open .atlas-print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #ffffff !important;
+    border-color: #d4d4d4 !important;
+    box-shadow: none !important;
+  }
+
+  body.atlas-modal-open .atlas-print-unblur {
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}
