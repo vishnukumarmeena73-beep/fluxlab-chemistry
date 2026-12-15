@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowRight, FlaskConical, Box, Sliders } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, FlaskConical, Box, Sliders, Calculator } from 'lucide-react';
 import { SpecimenId } from '../types/chemistry';
 import { SPECIMEN_EXHIBITS } from '../data/specimenExhibits';
 import { PLAYABLE_WIDGET_META, PlayableWidgetId } from '../components/PlayableLabModal';
@@ -69,6 +70,31 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({
           </button>
         ))}
       </div>
+
+      {/* Physical Chemistry Numericals Dojo Link Banner */}
+      <Link
+        to="/dojo"
+        className="group block rounded-[24px] bg-gradient-to-r from-[#F7FAFE] to-[#EEF4FA] dark:from-[#161D28] dark:to-[#131922] border border-[#C9DCF0] dark:border-[#2C4663] hover:border-[#1D4ED8] dark:hover:border-[#60A5FA] p-5 transition-colors"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-[#60A5FA] font-semibold">
+              <Calculator className="w-3.5 h-3.5" />
+              <span>Class XII Board Mastery · 23 Marks</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-display font-bold text-[#1A1918] dark:text-[#F5F3EF]">
+              23-Mark Physical Chemistry Numericals Dojo (45 PYQs)
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300">
+              Practice Solutions, Electrochemistry &amp; Chemical Kinetics numericals with 3-stage hints, CBSE step-marking, and inline schematics.
+            </p>
+          </div>
+          <span className="min-h-[42px] px-4 py-2 rounded-full bg-[#1D4ED8] text-white dark:bg-[#60A5FA] dark:text-[#121316] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 self-start sm:self-center">
+            <span>Enter Dojo</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </div>
+      </Link>
 
       {/* Full 2D/3D Specimen Studios */}
       {(filter === 'all' || filter === 'studios') && (

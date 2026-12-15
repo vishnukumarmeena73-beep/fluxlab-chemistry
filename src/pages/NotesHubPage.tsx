@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Printer, Highlighter, BookOpenText, ArrowRight, Bookmark, Trash2, Eye, EyeOff, FlaskConical, GitBranch } from 'lucide-react';
+import { Printer, Highlighter, BookOpenText, ArrowRight, Bookmark, Trash2, Eye, EyeOff, FlaskConical, GitBranch, Calculator } from 'lucide-react';
 import { ClassId } from '../types/chemistry';
 import { getChaptersByClass, WINGS_METADATA } from '../data/wingsIndex';
 import { MathTex } from '../components/MathTex';
@@ -198,6 +198,40 @@ export const NotesHubPage: React.FC<NotesHubPageProps> = ({
           </div>
         </section>
       )}
+
+      {/* Featured Class XII Physical Chemistry Numericals Dojo Card */}
+      <section className="no-print rounded-[24px] bg-gradient-to-br from-[#F8FAFF] via-[#F2F6FC] to-[#EAF1FB] dark:from-[#171C24] dark:via-[#141A24] dark:to-[#121721] border border-[#C9DCF0] dark:border-[#2C4663] p-5 sm:p-6 shadow-sm">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] dark:text-[#60A5FA] font-semibold">
+                <Calculator className="w-3.5 h-3.5" />
+                <span>Featured Class XII Numericals Practice</span>
+              </span>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/85 dark:bg-[#192838] text-[#1E4E79] dark:text-[#8CC2F0] border border-[#C9DCF0] dark:border-[#2C4663]">
+                Physical Chemistry Ch 1–3 · 23 Marks · 45 PYQs
+              </span>
+            </div>
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#1A1918] dark:text-[#F6F4EF]">
+              23-Mark Physical Chemistry Numericals Dojo (45 PYQs)
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+              15 Board + NEET/JEE Main numericals each for Solutions, Electrochemistry, and Chemical Kinetics with 3-stage progressive hints, CBSE step-marking schemes, mastery tracking, and custom inline SVG schematics.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link
+              to="/dojo"
+              className="min-h-[42px] px-4 py-2 rounded-full bg-[#1D4ED8] text-white dark:bg-[#60A5FA] dark:text-[#121316] text-xs font-semibold inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
+            >
+              <Calculator className="w-3.5 h-3.5" />
+              <span>Open 45 Numericals Dojo</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {viewMode === 'bookmarks' ? (
         <section className="print-reading-container rounded-[28px] bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] p-5 sm:p-8 space-y-6">

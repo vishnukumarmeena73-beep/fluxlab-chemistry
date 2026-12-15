@@ -26,6 +26,9 @@ const LazyNotesHubPage = React.lazy(() =>
 const LazyPeriodicAtlasPage = React.lazy(() =>
   import('./pages/PeriodicAtlasPage').then((m) => ({ default: m.PeriodicAtlasPage }))
 );
+const LazyPhysicalChemDojoPage = React.lazy(() =>
+  import('./pages/PhysicalChemDojoPage').then((m) => ({ default: m.PhysicalChemDojoPage }))
+);
 const LazySpecimenStudioModal = React.lazy(() =>
   import('./components/specimens/SpecimenStudioModal').then((m) => ({
     default: m.SpecimenStudioModal,
@@ -204,6 +207,10 @@ export default function App() {
                     onOpenNamedReactionsAtlas={openNamedReactionsAtlas}
                   />
                 }
+              />
+              <Route
+                path="/dojo"
+                element={<LazyPhysicalChemDojoPage />}
               />
             </Routes>
           </Suspense>

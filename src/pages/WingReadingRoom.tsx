@@ -17,6 +17,8 @@ import {
   Bookmark,
   ClipboardCheck,
   FlaskConical,
+  Calculator,
+  ArrowRight,
 } from 'lucide-react';
 import { ClassId, SpecimenId } from '../types/chemistry';
 import { getChaptersByClass, getWingMeta, WINGS_METADATA } from '../data/wingsIndex';
@@ -165,6 +167,11 @@ const OrganicConversionWeb = React.lazy(() =>
     default: m.OrganicConversionWeb,
   }))
 );
+const LazyPhysicalChemDojo = React.lazy(() =>
+  import('../components/PhysicalChemDojo').then((m) => ({
+    default: m.PhysicalChemDojo,
+  }))
+);
 
 interface WingReadingRoomProps {
   onOpenSpecimen: (id: SpecimenId) => void;
@@ -194,6 +201,10 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
 
   const chapterParam = searchParams.get('chapter');
   const tabParam = searchParams.get('tab');
+  const dojoOpen = validClassId === '12' && searchParams.get('view') === 'dojo';
+  const dojoChParam = searchParams.get('ch');
+  const dojoInitialChapter: 'all' | 1 | 2 | 3 =
+    dojoChParam === '1' ? 1 : dojoChParam === '2' ? 2 : dojoChParam === '3' ? 3 : 'all';
   const activeChapterIndex = Math.max(
     0,
     chapters.findIndex((c) => c.id === chapterParam)
@@ -331,8 +342,94 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
               {wingMeta.curatorialStatement}
             </p>
           </div>
+
+          {/* Class XII Prominent Physical Chemistry Numericals Dojo Entry Card */}
+          {validClassId === '12' && !dojoOpen && (
+            <div className="no-print mt-5 rounded-[24px] bg-gradient-to-br from-[#F7FAFE] via-[#F0F5FC] to-[#E8F0FB] dark:from-[#171E29] dark:via-[#141A24] dark:to-[#12161E] border border-[#C9DCF0] dark:border-[#2C4663] p-5 sm:p-6">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="space-y-1.5 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-[#60A5FA] font-semibold">
+                      <Calculator className="w-3.5 h-3.5" />
+                      <span>Class XII Physical Chemistry · 23 Marks Weightage</span>
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/85 dark:bg-[#192838] border border-[#C9DCF0] dark:border-[#2C4663] text-[11px] font-mono text-[#1E4E79] dark:text-[#8CC2F0]">
+                      Ch 1–3 · 45 PYQs
+                    </span>
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-display font-bold text-[#1A1918] dark:text-[#F5F3EF]">
+                    23-Mark Physical Chemistry Numericals Dojo (45 PYQs)
+                  </h2>
+                  <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                    15 Board + NEET/JEE Main numericals each for Solutions, Electrochemistry, and Chemical Kinetics with 3-stage progressive hints, CBSE step-marking schemes, mastery tracker, and custom inline SVG schematics.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchParams({ chapter: activeChapter.id, view: 'dojo' });
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="min-h-[42px] px-4 py-2 rounded-full bg-[#1D4ED8] text-white dark:bg-[#60A5FA] dark:text-[#121316] text-xs font-semibold inline-flex items-center gap-2 hover:opacity-90 transition-opacity cursor-pointer"
+                  >
+                    <Calculator className="w-3.5 h-3.5" />
+                    <span>Open Numericals Dojo (45 PYQs)</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                  {activeChapter.chapterNumber >= 1 && activeChapter.chapterNumber <= 3 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchParams({
+                          chapter: activeChapter.id,
+                          view: 'dojo',
+                          ch: String(activeChapter.chapterNumber),
+                        });
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="min-h-[42px] px-3.5 py-2 rounded-full bg-white dark:bg-[#1B1D22] border border-[#C9DCF0] dark:border-[#2C4663] text-xs font-mono font-semibold text-[#1E4E79] dark:text-[#8CC2F0] hover:border-[#1D4ED8] transition-colors cursor-pointer"
+                    >
+                      Practice Ch {activeChapter.chapterNumber} (15 Qs)
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
         </>
       )}
+
+      {dojoOpen ? (
+        <div className="mt-6">
+          <Suspense
+            fallback={
+              <div className="rounded-[24px] border border-[#E5E0D8] dark:border-[#2A2D34] bg-white dark:bg-[#1B1D22] p-8 text-center text-xs font-mono text-stone-500">
+                Loading 23-Mark Physical Chemistry Numericals Dojo...
+              </div>
+            }
+          >
+            <LazyPhysicalChemDojo
+              initialChapter={dojoInitialChapter}
+              headerAction={
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchParams({ chapter: activeChapter.id });
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="min-h-[40px] px-4 py-2 rounded-full bg-white dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-mono font-semibold text-[#1A1918] dark:text-[#F5F3EF] hover:border-[#1A1918] dark:hover:border-stone-400 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Back to Chapter Reading Room</span>
+                </button>
+              }
+            />
+          </Suspense>
+        </div>
+      ) : (
+        <>
 
       {/* Sleek Sticky Chapter Selector Bar */}
       <div
@@ -2297,6 +2394,8 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
           )}
         </section>
       </div>
+        </>
+      )}
     </div>
   );
 };

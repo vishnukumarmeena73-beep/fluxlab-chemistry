@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpenText, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpenText, Calculator, Sparkles } from 'lucide-react';
 import { ClassId } from '../types/chemistry';
 import { getChaptersByClass, WINGS_METADATA } from '../data/wingsIndex';
 import { WingPortraitArt } from '../components/ChemistryArtSVGs';
@@ -100,6 +100,15 @@ export const ClassesHubPage: React.FC<ClassesHubPageProps> = ({ lastClassId, onS
               <BookOpenText className="w-3.5 h-3.5 text-[#047857] dark:text-emerald-400" />
               <span>Short Notes &amp; Exam Mode</span>
             </Link>
+            {activeClass === '12' && (
+              <Link
+                to="/wing/12?view=dojo"
+                className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#EFF6FF] dark:bg-[#162235] border border-[#C9DCF0] dark:border-[#2C4663] text-xs font-semibold text-[#1D4ED8] dark:text-[#60A5FA] inline-flex items-center gap-1.5 hover:border-[#1D4ED8] transition-colors"
+              >
+                <Calculator className="w-3.5 h-3.5" />
+                <span>23-Mark Numericals Dojo (45 PYQs)</span>
+              </Link>
+            )}
           </div>
         </div>
       </div>
