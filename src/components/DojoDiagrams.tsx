@@ -413,6 +413,45 @@ export const DojoDiagram: React.FC<DojoDiagramProps> = ({ diagramId }) => {
     );
   }
 
+  if (diagramId === 'q57-table') {
+    const rows = [
+      { t: '0', conc: '0.55' },
+      { t: '30', conc: '0.31' },
+      { t: '60', conc: '0.17' },
+    ];
+    return (
+      <div className="my-3 rounded-[18px] bg-[#FAF8F6] dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] p-3.5 sm:p-4">
+        <div className="text-[10px] font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-2">
+          Experimental Ester Hydrolysis Data Table · Pseudo-First-Order Kinetics
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-[#E5E0D8] dark:border-[#2E323B]">
+          <table className="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
+            <thead>
+              <tr className="bg-[#F2EFEA] dark:bg-[#1B1D22] border-b border-[#E5E0D8] dark:border-[#2E323B] text-[#1A1918] dark:text-[#F5F3EF]">
+                <th className="px-4 py-2.5 font-mono text-[11px] font-semibold">t (s)</th>
+                <th className="px-4 py-2.5 font-mono text-[11px] font-semibold">
+                  [Ester] (mol L⁻¹)
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E5E0D8] dark:divide-[#2E323B] bg-white dark:bg-[#16181D]">
+              {rows.map((r) => (
+                <tr key={r.t} className="hover:bg-[#FAF8F6] dark:hover:bg-[#1E2128]">
+                  <td className="px-4 py-2 font-mono font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
+                    {r.t}
+                  </td>
+                  <td className="px-4 py-2 font-mono font-medium text-[#1A1918] dark:text-[#F5F3EF]">
+                    {r.conc}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    );
+  }
+
   let caption = '';
   let graphic: React.ReactNode = null;
 
@@ -1850,6 +1889,747 @@ export const DojoDiagram: React.FC<DojoDiagramProps> = ({ diagramId }) => {
             strokeWidth="1.4"
             markerEnd={`url(#${bArrowId})`}
           />
+        </svg>
+      );
+      break;
+    }
+
+    case 'q51-br-she': {
+      caption = 'Bromine – Hydrogen Cell · Pt | Br⁻ (0.010 M) | Br₂(l) || H⁺ (0.030 M) | H₂ (1 bar) | Pt';
+      const eArrowId = 'e-arrow-q51';
+      const gasArrowId = 'gas-arrow-q51';
+      graphic = (
+        <svg
+          viewBox="0 0 580 272"
+          className="w-full h-auto max-w-[580px] mx-auto block"
+          role="img"
+          aria-label="Galvanic cell with Pt Br- Br2(l) left beaker, salt bridge, and SHE H+ H2 Pt right beaker"
+        >
+          <defs>
+            <marker
+              id={eArrowId}
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto"
+            >
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" className="fill-[#1D4ED8] dark:fill-[#60A5FA]" />
+            </marker>
+            <marker
+              id={gasArrowId}
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="5.5"
+              markerHeight="5.5"
+              orient="auto"
+            >
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" className="fill-[#047857] dark:fill-emerald-400" />
+            </marker>
+          </defs>
+
+          {/* External Circuit Wire */}
+          <polyline
+            points="128,82 128,46 250,46"
+            fill="none"
+            className="stroke-[#1A1918] dark:stroke-[#E5E0D8]"
+            strokeWidth="2"
+          />
+          <polyline
+            points="330,46 452,46 452,82"
+            fill="none"
+            className="stroke-[#1A1918] dark:stroke-[#E5E0D8]"
+            strokeWidth="2"
+          />
+
+          {/* Electron Flow Arrows */}
+          <line
+            x1="158"
+            y1="32"
+            x2="226"
+            y2="32"
+            className="stroke-[#1D4ED8] dark:stroke-[#60A5FA]"
+            strokeWidth="1.8"
+            markerEnd={`url(#${eArrowId})`}
+          />
+          <text
+            x="192"
+            y="24"
+            textAnchor="middle"
+            className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10px] font-bold"
+          >
+            e⁻ (written)
+          </text>
+          <line
+            x1="354"
+            y1="32"
+            x2="422"
+            y2="32"
+            className="stroke-[#1D4ED8] dark:stroke-[#60A5FA]"
+            strokeWidth="1.8"
+            markerEnd={`url(#${eArrowId})`}
+          />
+          <text
+            x="388"
+            y="24"
+            textAnchor="middle"
+            className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10px] font-bold"
+          >
+            e⁻ flow
+          </text>
+
+          {/* Voltmeter */}
+          <rect
+            x="248"
+            y="28"
+            width="84"
+            height="34"
+            rx="17"
+            className="fill-white dark:fill-[#1B1D22] stroke-[#1D4ED8] dark:stroke-[#60A5FA]"
+            strokeWidth="2"
+          />
+          <text
+            x="290"
+            y="49"
+            textAnchor="middle"
+            className="fill-[#1A1918] dark:fill-[#F5F3EF] font-mono text-[11px] font-bold"
+          >
+            E_cell = ?
+          </text>
+
+          {/* Left Beaker: Pt | Br-(0.010 M) | Br2(l) */}
+          <rect
+            x="54"
+            y="108"
+            width="172"
+            height="122"
+            rx="8"
+            className="fill-white dark:fill-[#1B1D22] stroke-stone-400 dark:stroke-stone-500"
+            strokeWidth="1.8"
+          />
+          <rect
+            x="56"
+            y="138"
+            width="168"
+            height="90"
+            rx="6"
+            className="fill-amber-600/12 dark:fill-amber-500/14"
+          />
+          {/* Liquid Br2 pool at bottom */}
+          <path
+            d="M 58 206 Q 92 200 128 207 T 222 206 L 222 224 Q 222 228 218 228 L 62 228 Q 58 228 58 224 Z"
+            className="fill-[#B45309]/45 dark:fill-amber-600/50"
+          />
+          <text
+            x="174"
+            y="221"
+            textAnchor="middle"
+            className="fill-[#7C2D12] dark:fill-amber-200 font-mono text-[9.5px] font-bold"
+          >
+            Br₂(l)
+          </text>
+
+          {/* Left Pt Wire & Foil */}
+          <line
+            x1="128"
+            y1="82"
+            x2="128"
+            y2="162"
+            className="stroke-stone-600 dark:stroke-stone-300"
+            strokeWidth="1.8"
+          />
+          <rect
+            x="116"
+            y="162"
+            width="24"
+            height="24"
+            rx="2"
+            className="fill-stone-700 dark:fill-stone-200 stroke-stone-900 dark:stroke-white"
+            strokeWidth="1.2"
+          />
+          <text
+            x="128"
+            y="178"
+            textAnchor="middle"
+            className="fill-white dark:fill-[#121316] font-mono text-[9.5px] font-bold"
+          >
+            Pt
+          </text>
+
+          <rect
+            x="54"
+            y="76"
+            width="64"
+            height="22"
+            rx="11"
+            className="fill-[#FEF3E7] dark:fill-[#2F2116] stroke-[#C2410C]/60 dark:stroke-amber-400/60"
+            strokeWidth="1.2"
+          />
+          <text
+            x="86"
+            y="90.5"
+            textAnchor="middle"
+            className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[9.5px] font-bold"
+          >
+            Left (Ox)
+          </text>
+
+          <text
+            x="110"
+            y="200"
+            textAnchor="middle"
+            className="fill-[#1A1918] dark:fill-[#F5F3EF] font-mono text-[10px] font-semibold"
+          >
+            Br⁻ (0.010 M)
+          </text>
+          <text
+            x="140"
+            y="254"
+            textAnchor="middle"
+            className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[10px]"
+          >
+            2Br⁻ → Br₂(l) + 2e⁻
+          </text>
+
+          {/* Right Beaker: SHE H+(0.030 M) | H2(1 bar) | Pt */}
+          <rect
+            x="354"
+            y="108"
+            width="172"
+            height="122"
+            rx="8"
+            className="fill-white dark:fill-[#1B1D22] stroke-stone-400 dark:stroke-stone-500"
+            strokeWidth="1.8"
+          />
+          <rect
+            x="356"
+            y="138"
+            width="168"
+            height="90"
+            rx="6"
+            className="fill-[#1D4ED8]/10 dark:fill-[#60A5FA]/12"
+          />
+          <rect
+            x="456"
+            y="76"
+            width="72"
+            height="22"
+            rx="11"
+            className="fill-[#EFF6FF] dark:fill-[#162235] stroke-[#1D4ED8]/60 dark:stroke-[#60A5FA]/60"
+            strokeWidth="1.2"
+          />
+          <text
+            x="492"
+            y="90.5"
+            textAnchor="middle"
+            className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[9.5px] font-bold"
+          >
+            SHE (Red)
+          </text>
+
+          {/* SHE Glass Gas Tube + Pt Foil */}
+          <path
+            d="M 432 82 L 472 82 L 472 98 L 494 98 L 494 114 L 472 114 L 472 188 L 432 188 Z"
+            className="fill-emerald-500/8 dark:fill-emerald-400/10 stroke-stone-500 dark:stroke-stone-300"
+            strokeWidth="1.5"
+          />
+          <line
+            x1="452"
+            y1="82"
+            x2="452"
+            y2="162"
+            className="stroke-stone-600 dark:stroke-stone-300"
+            strokeWidth="1.6"
+          />
+          <rect
+            x="441"
+            y="162"
+            width="22"
+            height="22"
+            rx="2"
+            className="fill-stone-700 dark:fill-stone-200 stroke-stone-900 dark:stroke-white"
+            strokeWidth="1.2"
+          />
+          <text
+            x="452"
+            y="177"
+            textAnchor="middle"
+            className="fill-white dark:fill-[#121316] font-mono text-[9px] font-bold"
+          >
+            Pt
+          </text>
+          <line
+            x1="548"
+            y1="106"
+            x2="498"
+            y2="106"
+            className="stroke-[#047857] dark:stroke-emerald-400"
+            strokeWidth="1.8"
+            markerEnd={`url(#${gasArrowId})`}
+          />
+          <text
+            x="524"
+            y="99"
+            textAnchor="middle"
+            className="fill-[#047857] dark:fill-emerald-400 font-mono text-[9.5px] font-bold"
+          >
+            H₂ (1 bar)
+          </text>
+          <circle cx="445" cy="150" r="2.2" className="fill-[#047857]/60 dark:fill-emerald-400/70" />
+          <circle cx="458" cy="144" r="2.5" className="fill-[#047857]/60 dark:fill-emerald-400/70" />
+          <circle cx="449" cy="134" r="2" className="fill-[#047857]/60 dark:fill-emerald-400/70" />
+
+          <text
+            x="440"
+            y="214"
+            textAnchor="middle"
+            className="fill-[#1A1918] dark:fill-[#F5F3EF] font-mono text-[10.5px] font-semibold"
+          >
+            H⁺ (0.030 M)
+          </text>
+          <text
+            x="440"
+            y="254"
+            textAnchor="middle"
+            className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10px]"
+          >
+            2H⁺ + 2e⁻ → H₂(g)
+          </text>
+
+          {/* Salt Bridge */}
+          <path
+            d="M 186 174 L 186 106 Q 186 92 200 92 L 380 92 Q 394 92 394 106 L 394 174"
+            fill="none"
+            className="stroke-stone-300 dark:stroke-stone-600"
+            strokeWidth="18"
+            strokeLinecap="round"
+          />
+          <path
+            d="M 186 174 L 186 106 Q 186 92 200 92 L 380 92 Q 394 92 394 106 L 394 174"
+            fill="none"
+            className="stroke-[#FAF8F6] dark:stroke-[#1B1D22]"
+            strokeWidth="13"
+            strokeLinecap="round"
+          />
+          <text
+            x="290"
+            y="96"
+            textAnchor="middle"
+            className="fill-stone-700 dark:fill-stone-200 font-mono text-[9.5px] font-bold"
+          >
+            Salt Bridge
+          </text>
+        </svg>
+      );
+      break;
+    }
+
+    case 'q54-plating': {
+      caption = 'Silver Electroplating Bath · AgNO₃(aq), I = 3.0 A, Area A = 80 cm², Thickness = 0.005 cm';
+      const pArrowId = 'plate-arrow-q54';
+      graphic = (
+        <svg
+          viewBox="0 0 580 264"
+          className="w-full h-auto max-w-[580px] mx-auto block"
+          role="img"
+          aria-label="Silver electroplating bath with 3.0 A DC source, AgNO3(aq), anode, and cathode plate labelled 80 cm^2 and 0.005 cm thickness"
+        >
+          <defs>
+            <marker
+              id={pArrowId}
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="5.5"
+              markerHeight="5.5"
+              orient="auto"
+            >
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" className="fill-[#1D4ED8] dark:fill-[#60A5FA]" />
+            </marker>
+          </defs>
+
+          {/* DC Source */}
+          <rect
+            x="156"
+            y="18"
+            width="156"
+            height="32"
+            rx="16"
+            className="fill-[#1A1918] dark:fill-[#F5F3EF]"
+          />
+          <text
+            x="234"
+            y="38"
+            textAnchor="middle"
+            className="fill-white dark:fill-[#121316] font-mono text-[11px] font-bold"
+          >
+            DC Source · I = 3.0 A
+          </text>
+
+          {/* Circuit Wires */}
+          <polyline
+            points="156,34 116,34 116,86"
+            fill="none"
+            className="stroke-[#1A1918] dark:stroke-[#E5E0D8]"
+            strokeWidth="2"
+          />
+          <polyline
+            points="312,34 334,34 334,86"
+            fill="none"
+            className="stroke-[#1A1918] dark:stroke-[#E5E0D8]"
+            strokeWidth="2"
+          />
+
+          {/* Bath Beaker */}
+          <rect
+            x="58"
+            y="96"
+            width="346"
+            height="136"
+            rx="10"
+            className="fill-white dark:fill-[#1B1D22] stroke-stone-400 dark:stroke-stone-500"
+            strokeWidth="1.8"
+          />
+          <rect
+            x="60"
+            y="122"
+            width="342"
+            height="108"
+            rx="8"
+            className="fill-[#1D4ED8]/8 dark:fill-[#60A5FA]/10"
+          />
+
+          {/* Left Ag Anode */}
+          <rect
+            x="104"
+            y="84"
+            width="24"
+            height="104"
+            rx="3"
+            className="fill-stone-300 dark:fill-stone-500 stroke-stone-700 dark:stroke-stone-200"
+            strokeWidth="1.6"
+          />
+          <text
+            x="116"
+            y="76"
+            textAnchor="middle"
+            className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[10px] font-bold"
+          >
+            (+) Ag Anode
+          </text>
+          <text
+            x="116"
+            y="206"
+            textAnchor="middle"
+            className="fill-stone-600 dark:fill-stone-300 font-mono text-[9.5px]"
+          >
+            Ag → Ag⁺ + e⁻
+          </text>
+
+          {/* Ag+ Ion Migration Arrow */}
+          <line
+            x1="154"
+            y1="158"
+            x2="266"
+            y2="158"
+            className="stroke-[#1D4ED8] dark:stroke-[#60A5FA]"
+            strokeWidth="1.8"
+            markerEnd={`url(#${pArrowId})`}
+          />
+          <text
+            x="210"
+            y="148"
+            textAnchor="middle"
+            className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10.5px] font-bold"
+          >
+            Ag⁺(aq)
+          </text>
+          <text
+            x="210"
+            y="218"
+            textAnchor="middle"
+            className="fill-[#1A1918] dark:fill-[#F5F3EF] font-mono text-[11px] font-bold"
+          >
+            AgNO₃(aq) Bath
+          </text>
+
+          {/* Right Cathode Metal Plate with Thick Highlighted Silver Coating */}
+          <rect
+            x="306"
+            y="84"
+            width="56"
+            height="104"
+            rx="4"
+            className="fill-stone-400/50 dark:fill-stone-700 stroke-[#047857] dark:stroke-emerald-400"
+            strokeWidth="4.5"
+          />
+          <text
+            x="334"
+            y="76"
+            textAnchor="middle"
+            className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10px] font-bold"
+          >
+            (−) Cathode Plate
+          </text>
+          <text
+            x="334"
+            y="142"
+            textAnchor="middle"
+            className="fill-[#1A1918] dark:fill-[#F5F3EF] font-mono text-[10px] font-bold"
+          >
+            Metal
+          </text>
+          <text
+            x="334"
+            y="206"
+            textAnchor="middle"
+            className="fill-[#047857] dark:fill-emerald-400 font-mono text-[9.5px] font-bold"
+          >
+            Ag⁺ + e⁻ → Ag
+          </text>
+
+          {/* Right Specification Callout Panel */}
+          <rect
+            x="420"
+            y="96"
+            width="148"
+            height="136"
+            rx="12"
+            className="fill-white dark:fill-[#1B1D22] stroke-[#047857]/55 dark:stroke-emerald-400/55"
+            strokeWidth="1.4"
+          />
+          <text
+            x="494"
+            y="118"
+            textAnchor="middle"
+            className="fill-[#047857] dark:fill-emerald-400 font-mono text-[10px] font-bold"
+          >
+            PLATING TARGET
+          </text>
+          <text
+            x="494"
+            y="142"
+            textAnchor="middle"
+            className="fill-[#1A1918] dark:fill-[#F5F3EF] font-mono text-[10.5px] font-bold"
+          >
+            Area A = 80 cm²
+          </text>
+          <text
+            x="494"
+            y="164"
+            textAnchor="middle"
+            className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10px] font-bold"
+          >
+            Thickness = 0.005 cm
+          </text>
+          <text
+            x="494"
+            y="186"
+            textAnchor="middle"
+            className="fill-stone-600 dark:fill-stone-300 font-mono text-[10px]"
+          >
+            ρ_Ag = 10.5 g cm⁻³
+          </text>
+          <text
+            x="494"
+            y="210"
+            textAnchor="middle"
+            className="fill-stone-500 dark:fill-stone-400 font-mono text-[9.5px]"
+          >
+            V = 0.40 cm³ → 4.20 g
+          </text>
+
+          {/* Leader line from cathode coating to specification panel */}
+          <line
+            x1="420"
+            y1="160"
+            x2="366"
+            y2="160"
+            className="stroke-[#047857] dark:stroke-emerald-400"
+            strokeWidth="1.5"
+            strokeDasharray="4 3"
+            markerEnd={`url(#${pArrowId})`}
+          />
+        </svg>
+      );
+      break;
+    }
+
+    case 'q55-onsager': {
+      caption = 'Debye–Hückel–Onsager Plot for Strong Electrolyte KCl · Λ_m vs. √c';
+      graphic = (
+        <svg
+          viewBox="0 0 580 260"
+          className="w-full h-auto max-w-[580px] mx-auto block"
+          role="img"
+          aria-label="Linear Debye-Huckel-Onsager plot of molar conductivity versus square root of concentration for KCl"
+        >
+          {/* Axes */}
+          <polyline
+            points="96,30 96,206 516,206"
+            fill="none"
+            className="stroke-stone-400 dark:stroke-stone-500"
+            strokeWidth="1.6"
+          />
+          <text
+            x="28"
+            y="118"
+            textAnchor="middle"
+            transform="rotate(-90 28 118)"
+            className="fill-stone-600 dark:fill-stone-300 font-mono text-[10.5px] font-semibold"
+          >
+            Λ_m (S cm² mol⁻¹)
+          </text>
+          <text
+            x="306"
+            y="244"
+            textAnchor="middle"
+            className="fill-stone-600 dark:fill-stone-300 font-mono text-[10.5px] font-semibold"
+          >
+            √c (mol L⁻¹)^½
+          </text>
+
+          {/* Dashed Extrapolation to y-axis: (96, 69.8) -> (248, 108.6) */}
+          <line
+            x1="96"
+            y1="69.8"
+            x2="248"
+            y2="108.6"
+            className="stroke-[#1D4ED8] dark:stroke-[#60A5FA]"
+            strokeWidth="2.4"
+            strokeDasharray="6 4"
+          />
+          {/* Solid Line through measured points: (248, 108.6) -> (461, 163) */}
+          <line
+            x1="248"
+            y1="108.6"
+            x2="461"
+            y2="163"
+            className="stroke-[#1D4ED8] dark:stroke-[#60A5FA]"
+            strokeWidth="2.8"
+          />
+
+          {/* Guide Lines for (0.1, 141.3) and (0.2, 132.8) */}
+          <line
+            x1="248"
+            y1="108.6"
+            x2="248"
+            y2="206"
+            className="stroke-stone-300 dark:stroke-stone-600"
+            strokeWidth="1.2"
+            strokeDasharray="3 3"
+          />
+          <line
+            x1="400"
+            y1="147.5"
+            x2="400"
+            y2="206"
+            className="stroke-stone-300 dark:stroke-stone-600"
+            strokeWidth="1.2"
+            strokeDasharray="3 3"
+          />
+
+          {/* Intercept & Data Points */}
+          <circle
+            cx="96"
+            cy="69.8"
+            r="5"
+            className="fill-white dark:fill-[#121316] stroke-[#C2410C] dark:stroke-amber-400"
+            strokeWidth="2.5"
+          />
+          <circle cx="248" cy="108.6" r="4.8" className="fill-[#1D4ED8] dark:fill-[#60A5FA]" />
+          <circle cx="400" cy="147.5" r="4.8" className="fill-[#1D4ED8] dark:fill-[#60A5FA]" />
+
+          {/* Point & Axis Labels */}
+          <rect
+            x="110"
+            y="28"
+            width="168"
+            height="24"
+            rx="12"
+            className="fill-[#FEF3E7] dark:fill-[#2F2116] stroke-[#C2410C]/60 dark:stroke-amber-400/60"
+            strokeWidth="1.2"
+          />
+          <text
+            x="194"
+            y="43.5"
+            textAnchor="middle"
+            className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[10px] font-bold"
+          >
+            y-intercept = Λ_m°
+          </text>
+          <line
+            x1="126"
+            y1="52"
+            x2="103"
+            y2="65"
+            className="stroke-[#C2410C] dark:stroke-amber-400"
+            strokeWidth="1.2"
+          />
+
+          <text
+            x="252"
+            y="95"
+            textAnchor="start"
+            className="fill-[#1A1918] dark:fill-[#F5F3EF] font-mono text-[10.5px] font-bold"
+          >
+            (0.1, 141.3)
+          </text>
+          <text
+            x="404"
+            y="134"
+            textAnchor="start"
+            className="fill-[#1A1918] dark:fill-[#F5F3EF] font-mono text-[10.5px] font-bold"
+          >
+            (0.2, 132.8)
+          </text>
+
+          {/* Slope Badge */}
+          <rect
+            x="336"
+            y="42"
+            width="174"
+            height="26"
+            rx="13"
+            className="fill-[#EFF6FF] dark:fill-[#162235] stroke-[#1D4ED8]/60 dark:stroke-[#60A5FA]/60"
+            strokeWidth="1.2"
+          />
+          <text
+            x="423"
+            y="58.5"
+            textAnchor="middle"
+            className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10px] font-bold"
+          >
+            Slope = −A (Λ_m = Λ_m° − A√c)
+          </text>
+
+          {/* X Ticks */}
+          <text
+            x="96"
+            y="222"
+            textAnchor="middle"
+            className="fill-stone-600 dark:fill-stone-300 font-mono text-[10px]"
+          >
+            0
+          </text>
+          <text
+            x="248"
+            y="222"
+            textAnchor="middle"
+            className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10.5px] font-bold"
+          >
+            0.1
+          </text>
+          <text
+            x="400"
+            y="222"
+            textAnchor="middle"
+            className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10.5px] font-bold"
+          >
+            0.2
+          </text>
         </svg>
       );
       break;

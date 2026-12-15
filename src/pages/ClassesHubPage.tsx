@@ -106,7 +106,7 @@ export const ClassesHubPage: React.FC<ClassesHubPageProps> = ({ lastClassId, onS
                 className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#EFF6FF] dark:bg-[#162235] border border-[#C9DCF0] dark:border-[#2C4663] text-xs font-semibold text-[#1D4ED8] dark:text-[#60A5FA] inline-flex items-center gap-1.5 hover:border-[#1D4ED8] transition-colors"
               >
                 <Calculator className="w-3.5 h-3.5" />
-                <span>23-Mark Numericals Dojo (45 PYQs)</span>
+                <span>23-Mark Numericals Dojo (60 PYQs)</span>
               </Link>
             )}
           </div>

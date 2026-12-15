@@ -354,14 +354,14 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
                       <span>Class XII Physical Chemistry · 23 Marks Weightage</span>
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full bg-white/85 dark:bg-[#192838] border border-[#C9DCF0] dark:border-[#2C4663] text-[11px] font-mono text-[#1E4E79] dark:text-[#8CC2F0]">
-                      Ch 1–3 · 45 PYQs
+                      Ch 1–3 · 60 PYQs
                     </span>
                   </div>
                   <h2 className="text-xl sm:text-2xl font-display font-bold text-[#1A1918] dark:text-[#F5F3EF]">
-                    23-Mark Physical Chemistry Numericals Dojo (45 PYQs)
+                    23-Mark Physical Chemistry Numericals Dojo (60 PYQs)
                   </h2>
                   <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-                    15 Board + NEET/JEE Main numericals each for Solutions, Electrochemistry, and Chemical Kinetics with 3-stage progressive hints, CBSE step-marking schemes, mastery tracker, and custom inline SVG schematics.
+                    20 Board + NEET/JEE Main + HOTS numericals each for Solutions, Electrochemistry, and Chemical Kinetics with 3-stage progressive hints, CBSE step-marking schemes, mastery tracker, and custom inline SVG schematics.
                   </p>
                 </div>
 
@@ -375,7 +375,7 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
                     className="min-h-[42px] px-4 py-2 rounded-full bg-[#1D4ED8] text-white dark:bg-[#60A5FA] dark:text-[#121316] text-xs font-semibold inline-flex items-center gap-2 hover:opacity-90 transition-opacity cursor-pointer"
                   >
                     <Calculator className="w-3.5 h-3.5" />
-                    <span>Open Numericals Dojo (45 PYQs)</span>
+                    <span>Open Numericals Dojo (60 PYQs)</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                   {activeChapter.chapterNumber >= 1 && activeChapter.chapterNumber <= 3 && (
@@ -391,7 +391,7 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
                       }}
                       className="min-h-[42px] px-3.5 py-2 rounded-full bg-white dark:bg-[#1B1D22] border border-[#C9DCF0] dark:border-[#2C4663] text-xs font-mono font-semibold text-[#1E4E79] dark:text-[#8CC2F0] hover:border-[#1D4ED8] transition-colors cursor-pointer"
                     >
-                      Practice Ch {activeChapter.chapterNumber} (15 Qs)
+                      Practice Ch {activeChapter.chapterNumber} (20 Qs)
                     </button>
                   )}
                 </div>

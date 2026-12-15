@@ -7,6 +7,7 @@ import {
   Circle,
   Eye,
   EyeOff,
+  Flame,
   Lightbulb,
   RotateCcw,
   Search,
@@ -111,6 +112,12 @@ const NumericalDojoCard: React.FC<{
           <span className="px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-[#162235] border border-[#C9DCF0] dark:border-[#2C4663] text-[11px] font-mono font-bold text-[#1D4ED8] dark:text-[#60A5FA] tabular-nums">
             {item.marks}M
           </span>
+          {item.isHots && (
+            <span className="px-2.5 py-1 rounded-full bg-[#FEF2F2] dark:bg-[#2F161A] border border-[#FECACA] dark:border-[#6B262F] text-[11px] font-mono font-bold text-[#B91C1C] dark:text-[#FCA5A5] inline-flex items-center gap-1">
+              <Flame className="w-3 h-3" />
+              <span>HOTS</span>
+            </span>
+          )}
         </div>
 
         <button
@@ -287,6 +294,7 @@ export const PhysicalChemDojo: React.FC<PhysicalChemDojoProps> = ({
   const [chapterFilter, setChapterFilter] = useState<ChapterFilter>(initialChapter);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [unmasteredOnly, setUnmasteredOnly] = useState<boolean>(false);
+  const [hotsOnly, setHotsOnly] = useState<boolean>(false);
   const [masteredMap, setMasteredMap] = useState<Record<string, boolean>>(() =>
     readStoredMastered()
   );
@@ -305,6 +313,11 @@ export const PhysicalChemDojo: React.FC<PhysicalChemDojoProps> = ({
       3: PHYSICAL_CHEM_NUMERICALS.filter((q) => q.chapterNumber === 3).length,
     };
   }, []);
+
+  const hotsCount = useMemo(
+    () => PHYSICAL_CHEM_NUMERICALS.filter((q) => !!q.isHots).length,
+    []
+  );
 
   const masteredCount = useMemo(
     () => PHYSICAL_CHEM_NUMERICALS.filter((q) => !!masteredMap[q.id]).length,
@@ -345,6 +358,7 @@ export const PhysicalChemDojo: React.FC<PhysicalChemDojoProps> = ({
     return PHYSICAL_CHEM_NUMERICALS.filter((item) => {
       if (chapterFilter !== 'all' && item.chapterNumber !== chapterFilter) return false;
       if (unmasteredOnly && masteredMap[item.id]) return false;
+      if (hotsOnly && !item.isHots) return false;
       if (!q) return true;
       const numStr = `q${item.number} ${String(item.number).padStart(2, '0')} ${item.number}`;
       return (
@@ -358,7 +372,7 @@ export const PhysicalChemDojo: React.FC<PhysicalChemDojoProps> = ({
         item.finalAnswer.toLowerCase().includes(q)
       );
     });
-  }, [chapterFilter, unmasteredOnly, masteredMap, searchQuery]);
+  }, [chapterFilter, unmasteredOnly, hotsOnly, masteredMap, searchQuery]);
 
   const filterTabs: Array<{ id: ChapterFilter; label: string }> = [
     { id: 'all', label: `All (${totalCount})` },
@@ -387,7 +401,7 @@ export const PhysicalChemDojo: React.FC<PhysicalChemDojoProps> = ({
               23-Mark Physical Chemistry Numericals Dojo
             </h1>
             <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-              45 Strict CBSE/NCERT 2026–27 Board + NEET/JEE Main PYQs (Ch 1–3) with Step-Marking &amp; Visual Schematics
+              {totalCount} Strict CBSE/NCERT 2026–27 Board + NEET/JEE Main PYQs (Ch 1–3) with Step-Marking &amp; Visual Schematics
             </p>
           </div>
 
@@ -478,18 +492,34 @@ export const PhysicalChemDojo: React.FC<PhysicalChemDojoProps> = ({
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setUnmasteredOnly((u) => !u)}
-            aria-pressed={unmasteredOnly}
-            className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-mono font-semibold border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-              unmasteredOnly
-                ? 'bg-[#1D4ED8] text-white border-[#1D4ED8] dark:bg-[#60A5FA] dark:text-[#121316]'
-                : 'bg-white dark:bg-[#1B1D22] text-stone-700 dark:text-stone-300 border-[#E5E0D8] dark:border-[#2E323B] hover:border-stone-400'
-            }`}
-          >
-            Unmastered Only
-          </button>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setHotsOnly((h) => !h)}
+              aria-pressed={hotsOnly}
+              className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-mono font-semibold border whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                hotsOnly
+                  ? 'bg-[#B91C1C] text-white border-[#B91C1C] dark:bg-rose-500 dark:text-[#121316]'
+                  : 'bg-white dark:bg-[#1B1D22] text-stone-700 dark:text-stone-300 border-[#E5E0D8] dark:border-[#2E323B] hover:border-stone-400'
+              }`}
+            >
+              <Flame className="w-3.5 h-3.5" />
+              <span>High-Difficulty / HOTS ({hotsCount})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setUnmasteredOnly((u) => !u)}
+              aria-pressed={unmasteredOnly}
+              className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-mono font-semibold border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                unmasteredOnly
+                  ? 'bg-[#1D4ED8] text-white border-[#1D4ED8] dark:bg-[#60A5FA] dark:text-[#121316]'
+                  : 'bg-white dark:bg-[#1B1D22] text-stone-700 dark:text-stone-300 border-[#E5E0D8] dark:border-[#2E323B] hover:border-stone-400'
+              }`}
+            >
+              Unmastered Only
+            </button>
+          </div>
         </div>
       </section>
 
@@ -505,6 +535,7 @@ export const PhysicalChemDojo: React.FC<PhysicalChemDojoProps> = ({
               setChapterFilter('all');
               setSearchQuery('');
               setUnmasteredOnly(false);
+              setHotsOnly(false);
             }}
             className="px-4 py-2 rounded-full bg-[#1A1918] text-white dark:bg-[#F5F3EF] dark:text-[#121316] text-xs font-mono font-semibold cursor-pointer"
           >

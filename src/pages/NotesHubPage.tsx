@@ -209,14 +209,14 @@ export const NotesHubPage: React.FC<NotesHubPageProps> = ({
                 <span>Featured Class XII Numericals Practice</span>
               </span>
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/85 dark:bg-[#192838] text-[#1E4E79] dark:text-[#8CC2F0] border border-[#C9DCF0] dark:border-[#2C4663]">
-                Physical Chemistry Ch 1–3 · 23 Marks · 45 PYQs
+                Physical Chemistry Ch 1–3 · 23 Marks · 60 PYQs
               </span>
             </div>
             <h2 className="font-display text-xl sm:text-2xl font-bold text-[#1A1918] dark:text-[#F6F4EF]">
-              23-Mark Physical Chemistry Numericals Dojo (45 PYQs)
+              23-Mark Physical Chemistry Numericals Dojo (60 PYQs)
             </h2>
             <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-              15 Board + NEET/JEE Main numericals each for Solutions, Electrochemistry, and Chemical Kinetics with 3-stage progressive hints, CBSE step-marking schemes, mastery tracking, and custom inline SVG schematics.
+              20 Board + NEET/JEE Main + HOTS numericals each for Solutions, Electrochemistry, and Chemical Kinetics with 3-stage progressive hints, CBSE step-marking schemes, mastery tracking, and custom inline SVG schematics.
             </p>
           </div>
 
@@ -226,7 +226,7 @@ export const NotesHubPage: React.FC<NotesHubPageProps> = ({
               className="min-h-[42px] px-4 py-2 rounded-full bg-[#1D4ED8] text-white dark:bg-[#60A5FA] dark:text-[#121316] text-xs font-semibold inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
             >
               <Calculator className="w-3.5 h-3.5" />
-              <span>Open 45 Numericals Dojo</span>
+              <span>Open 60 Numericals Dojo</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

@@ -83,7 +83,7 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({
               <span>Class XII Board Mastery · 23 Marks</span>
             </div>
             <h2 className="text-lg sm:text-xl font-display font-bold text-[#1A1918] dark:text-[#F5F3EF]">
-              23-Mark Physical Chemistry Numericals Dojo (45 PYQs)
+              23-Mark Physical Chemistry Numericals Dojo (60 PYQs)
             </h2>
             <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300">
               Practice Solutions, Electrochemistry &amp; Chemical Kinetics numericals with 3-stage hints, CBSE step-marking, and inline schematics.

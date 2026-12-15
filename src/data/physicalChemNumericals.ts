@@ -1,10 +1,10 @@
 /**
  * 23-Mark Physical Chemistry Numericals Dojo — Strict CBSE/NCERT 2026–27 Dataset
- * Chapters 1–3 (Class XII): Solutions (Q1–Q15), Electrochemistry (Q16–Q30), Chemical Kinetics (Q31–Q45).
+ * Chapters 1–3 (Class XII): Solutions (Q1–Q15 + HOTS Q46–Q50), Electrochemistry (Q16–Q30 + HOTS Q51–Q55), Chemical Kinetics (Q31–Q45 + HOTS Q56–Q60).
  *
- * HOW TO APPEND QUESTION #46+ LATER WITHOUT MODIFYING UI CODE:
+ * HOW TO APPEND QUESTION #61+ LATER WITHOUT MODIFYING UI CODE:
  * 1. Append a new `PhysicalChemNumerical` object at the end of `PHYSICAL_CHEM_NUMERICALS` below
- *    with `number: 46` (and sequential `id: 'q46'`, `chapterNumber: 1 | 2 | 3`, etc.).
+ *    with `number: 61` (and sequential `id: 'q61'`, `chapterNumber: 1 | 2 | 3`, etc.).
  * 2. If the question needs a new visual schematic, add its `diagramId` to `DojoDiagramId` and
  *    implement the SVG/table case in `src/components/DojoDiagrams.tsx`.
  * 3. Filter pill counts, mastery progress (`X / N Mastered`), and search index update automatically.
@@ -25,7 +25,11 @@ export type DojoDiagramId =
   | 'q39-catalyst'
   | 'q43-zero-order'
   | 'q44-arrhenius'
-  | 'q45-boltzmann';
+  | 'q45-boltzmann'
+  | 'q51-br-she'
+  | 'q54-plating'
+  | 'q55-onsager'
+  | 'q57-table';
 
 export interface DojoStep {
   label: string;
@@ -41,6 +45,7 @@ export interface PhysicalChemNumerical {
   title: string;
   badge: string;
   marks: 2 | 3;
+  isHots?: boolean;
   question: string;
   diagramId?: DojoDiagramId;
   diagramPlacement?: 'question' | 'hint1';
@@ -1457,5 +1462,519 @@ export const PHYSICAL_CHEM_NUMERICALS: PhysicalChemNumerical[] = [
       },
     ],
     finalAnswer: '$1.47 \\times 10^{-19}$',
+  },
+
+  // =========================================================================
+  // HIGH-DIFFICULTY (HOTS) — CHAPTER 1: SOLUTIONS (Q46 – Q50)
+  // =========================================================================
+  {
+    id: 'q46',
+    number: 46,
+    chapterNumber: 1,
+    chapterTitle: 'Solutions',
+    title: 'Weak Acid Dissociation Constant ($K_a$) from Freezing Point Depression',
+    badge: 'NCERT Ex. 1.33 · CBSE HOTS · JEE Main PYQ',
+    marks: 3,
+    isHots: true,
+    question:
+      '$19.5\\text{ g}$ of $\\text{CH}_2\\text{FCOOH}$ ($M = 78\\text{ g mol}^{-1}$) is dissolved in $500\\text{ g}$ of water. The observed depression in freezing point is $1.0^\\circ\\text{C}$. Calculate (a) the van\'t Hoff factor $i$ and (b) the dissociation constant $K_a$ of fluoroacetic acid ($K_f = 1.86\\text{ K kg mol}^{-1}$).',
+    hint1Formula:
+      'Calculate theoretical $\\Delta T_f = K_f \\cdot m$, find $i = \\dfrac{\\Delta T_{f,\\text{obs}}}{\\Delta T_{f,\\text{calc}}}$, get $\\alpha = i - 1$ for a monobasic weak acid ($n = 2$), and apply $K_a = \\dfrac{c\\alpha^2}{1 - \\alpha}$ (taking $c \\approx m$).',
+    hint2Setup:
+      '$n_2 = \\dfrac{19.5}{78} = 0.25\\text{ mol}$, $m = \\dfrac{0.25}{0.500} = 0.50\\text{ mol kg}^{-1}$, and theoretical $\\Delta T_f = 1.86 \\times 0.50 = 0.93\\text{ K}$.',
+    steps: [
+      {
+        label: "Molality & van't Hoff Factor",
+        marks: '1½M',
+        content:
+          '$n_2 = \\dfrac{19.5}{78} = 0.25\\text{ mol} \\implies m = \\dfrac{0.25}{0.500} = 0.50\\text{ mol kg}^{-1}$; theoretical $\\Delta T_f = 1.86 \\times 0.50 = 0.93\\text{ K} \\implies i = \\dfrac{1.0}{0.93} = 1.0753$',
+      },
+      {
+        label: 'Degree of Dissociation & Ka',
+        marks: '1½M',
+        content:
+          'For $\\text{CH}_2\\text{FCOOH} \\rightleftharpoons \\text{CH}_2\\text{FCOO}^- + \\text{H}^+$ ($n = 2$), $\\alpha = i - 1 = 0.0753$. Taking $c \\approx m = 0.50\\text{ M}$: $K_a = \\dfrac{c\\alpha^2}{1 - \\alpha} = \\dfrac{0.50 \\times (0.0753)^2}{1 - 0.0753} = 3.07 \\times 10^{-3}\\text{ mol L}^{-1}$',
+      },
+    ],
+    finalAnswer: '(a) $i = 1.0753$; (b) $K_a = 3.07 \\times 10^{-3}\\text{ mol L}^{-1}$',
+  },
+  {
+    id: 'q47',
+    number: 47,
+    chapterNumber: 1,
+    chapterTitle: 'Solutions',
+    title: 'Two-Component Volatile Mixture — Masses to Total Pressure & Vapour Composition',
+    badge: 'NCERT Example 1.5 · CBSE 3M HOTS',
+    marks: 3,
+    isHots: true,
+    question:
+      'Vapour pressures of chloroform ($\\text{CHCl}_3$, $M = 119.5\\text{ g mol}^{-1}$) and dichloromethane ($\\text{CH}_2\\text{Cl}_2$, $M = 85\\text{ g mol}^{-1}$) at $298\\text{ K}$ are $200\\text{ mm Hg}$ and $415\\text{ mm Hg}$ respectively. Calculate (a) the vapour pressure of a solution prepared by mixing $25.5\\text{ g}$ of $\\text{CHCl}_3$ and $40.0\\text{ g}$ of $\\text{CH}_2\\text{Cl}_2$ at $298\\text{ K}$, and (b) the mole fraction of each component in the vapour phase.',
+    hint1Formula:
+      'Convert both masses into moles to get liquid mole fractions ($x_1, x_2$), compute $p_{\\text{total}} = p_1^\\circ + (p_2^\\circ - p_1^\\circ)x_2$, and then apply Dalton\'s law $y_i = \\dfrac{p_i}{p_{\\text{total}}}$ for the vapour phase.',
+    hint2Setup:
+      '$n_{\\text{CHCl}_3} = \\dfrac{25.5}{119.5} = 0.2134\\text{ mol}$ and $n_{\\text{CH}_2\\text{Cl}_2} = \\dfrac{40.0}{85} = 0.4706\\text{ mol}$ ($n_{\\text{total}} = 0.6840\\text{ mol}$).',
+    steps: [
+      {
+        label: 'Liquid Mole Fractions',
+        marks: '1M',
+        content:
+          '$n_{\\text{CHCl}_3} = 0.2134\\text{ mol}$, $n_{\\text{CH}_2\\text{Cl}_2} = 0.4706\\text{ mol}$, $n_{\\text{total}} = 0.6840\\text{ mol} \\implies x_{\\text{CH}_2\\text{Cl}_2} = 0.688,\\; x_{\\text{CHCl}_3} = 0.312$',
+      },
+      {
+        label: 'Total Vapour Pressure',
+        marks: '1M',
+        content: '$p_{\\text{total}} = 200 + (415 - 200)(0.688) = 347.9\\text{ mm Hg}$',
+      },
+      {
+        label: 'Vapour Phase Composition',
+        marks: '1M',
+        content:
+          '$p_{\\text{CH}_2\\text{Cl}_2} = 415(0.688) = 285.5\\text{ mm Hg}$, $p_{\\text{CHCl}_3} = 200(0.312) = 62.4\\text{ mm Hg} \\implies y_{\\text{CH}_2\\text{Cl}_2} = \\dfrac{285.5}{347.9} = 0.821,\\; y_{\\text{CHCl}_3} = 0.179$',
+      },
+    ],
+    finalAnswer: '(a) $347.9\\text{ mm Hg}$; (b) $y_{\\text{CH}_2\\text{Cl}_2} = 0.821,\\; y_{\\text{CHCl}_3} = 0.179$',
+  },
+  {
+    id: 'q48',
+    number: 48,
+    chapterNumber: 1,
+    chapterTitle: 'Solutions',
+    title: "Henry's Law with Air Mixture — Simultaneous Solubility of $\\text{O}_2$ & $\\text{N}_2$",
+    badge: 'NCERT Ex. 1.35 · CBSE HOTS · JEE Main PYQ',
+    marks: 3,
+    isHots: true,
+    question:
+      'Air is a mixture of $20\\%\\ \\text{O}_2$ and $79\\%\\ \\text{N}_2$ by volume. Water is in equilibrium with air at a total pressure of $10\\text{ atm}$ at $298\\text{ K}$. Calculate the mole fractions of $\\text{O}_2$ and $\\text{N}_2$ dissolved in water given $K_H(\\text{O}_2) = 3.30 \\times 10^7\\text{ mm Hg}$ and $K_H(\\text{N}_2) = 6.51 \\times 10^7\\text{ mm Hg}$ ($1\\text{ atm} = 760\\text{ mm Hg}$).',
+    hint1Formula:
+      'Convert total pressure to $\\text{mm Hg}$ to match $K_H$, compute each gas\'s partial pressure from its volume percentage ($p_i = \\text{vol fraction} \\times P_{\\text{total}}$), then apply Henry\'s law $x_i = \\dfrac{p_i}{K_H}$.',
+    hint2Setup:
+      '$P_{\\text{total}} = 10 \\times 760 = 7600\\text{ mm Hg}$; $p_{\\text{O}_2} = 0.20 \\times 7600 = 1520\\text{ mm Hg}$ and $p_{\\text{N}_2} = 0.79 \\times 7600 = 6004\\text{ mm Hg}$.',
+    steps: [
+      {
+        label: 'Partial Pressures',
+        marks: '1M',
+        content:
+          '$P_{\\text{total}} = 10 \\times 760 = 7600\\text{ mm Hg} \\implies p_{\\text{O}_2} = 0.20 \\times 7600 = 1520\\text{ mm Hg}$, $p_{\\text{N}_2} = 0.79 \\times 7600 = 6004\\text{ mm Hg}$',
+      },
+      {
+        label: 'Dissolved Mole Fractions',
+        marks: '2M',
+        content:
+          '$x_{\\text{O}_2} = \\dfrac{1520}{3.30 \\times 10^7} = 4.61 \\times 10^{-5}$; $x_{\\text{N}_2} = \\dfrac{6004}{6.51 \\times 10^7} = 9.22 \\times 10^{-5}$',
+      },
+    ],
+    finalAnswer: '$x_{\\text{O}_2} = 4.61 \\times 10^{-5}$, $x_{\\text{N}_2} = 9.22 \\times 10^{-5}$',
+  },
+  {
+    id: 'q49',
+    number: 49,
+    chapterNumber: 1,
+    chapterTitle: 'Solutions',
+    title: "Sequential Dilution & Exact Raoult's Law — Unknown Molar Mass & Pure Solvent $p^\\circ$",
+    badge: 'NCERT Ex. 1.19 · CBSE 3M HOTS · JEE Main PYQ',
+    marks: 3,
+    isHots: true,
+    question:
+      'A solution containing $30\\text{ g}$ of a non-volatile solute in $90\\text{ g}$ of water has a vapour pressure of $2.8\\text{ kPa}$ at $298\\text{ K}$. Further, $18\\text{ g}$ of water is added to the solution and the new vapour pressure becomes $2.9\\text{ kPa}$ at $298\\text{ K}$. Calculate (a) the molar mass of the solute and (b) the vapour pressure of pure water at $298\\text{ K}$.',
+    hint1Formula:
+      'Do NOT use the dilute-solution approximation here. Write the exact Raoult relation $\\dfrac{p^\\circ}{p} = \\dfrac{n_1 + n_2}{n_1} = 1 + \\dfrac{n_2}{n_1}$ for both states and divide the two equations to eliminate $p^\\circ$.',
+    hint2Setup:
+      '$n_2 = \\dfrac{30}{M}$; initially $n_1 = \\dfrac{90}{18} = 5\\text{ mol} \\implies \\dfrac{p^\\circ}{2.8} = 1 + \\dfrac{6}{M}$. After adding $18\\text{ g}$ water ($n_1\' = 6\\text{ mol}$): $\\dfrac{p^\\circ}{2.9} = 1 + \\dfrac{5}{M}$.',
+    steps: [
+      {
+        label: 'Two Exact Raoult Equations',
+        marks: '1M',
+        content:
+          'Initially ($n_1 = 5\\text{ mol}$): $\\dfrac{p^\\circ}{2.8} = 1 + \\dfrac{30/M}{5} = 1 + \\dfrac{6}{M}$. After dilution ($n_1\' = 6\\text{ mol}$): $\\dfrac{p^\\circ}{2.9} = 1 + \\dfrac{30/M}{6} = 1 + \\dfrac{5}{M}$',
+      },
+      {
+        label: 'Molar Mass of Solute',
+        marks: '1M',
+        content:
+          'Dividing equations: $\\dfrac{2.9}{2.8} = \\dfrac{M + 6}{M + 5} \\implies 2.9M + 14.5 = 2.8M + 16.8 \\implies 0.1M = 2.3 \\implies M = 23\\text{ g mol}^{-1}$',
+      },
+      {
+        label: 'Vapour Pressure of Pure Water',
+        marks: '1M',
+        content: '$p^\\circ = 2.9\\left(1 + \\dfrac{5}{23}\\right) = 2.9 \\times \\dfrac{28}{23} = 3.53\\text{ kPa}$',
+      },
+    ],
+    finalAnswer: '(a) $M = 23\\text{ g mol}^{-1}$; (b) $p^\\circ = 3.53\\text{ kPa}$',
+  },
+  {
+    id: 'q50',
+    number: 50,
+    chapterNumber: 1,
+    chapterTitle: 'Solutions',
+    title: 'Osmotic Pressure of a Mixed Electrolyte + Non-Electrolyte Solution',
+    badge: 'NEET & JEE Main PYQ · CBSE HOTS',
+    marks: 3,
+    isHots: true,
+    question:
+      '$100\\text{ mL}$ of $0.1\\text{ M}$ aqueous urea is mixed with $100\\text{ mL}$ of $0.1\\text{ M}$ aqueous $\\text{K}_2\\text{SO}_4$ ($80\\%$ dissociated) at $27^\\circ\\text{C}$. Calculate the osmotic pressure of the resulting mixture ($R = 0.0821\\text{ L atm K}^{-1}\\text{ mol}^{-1}$).',
+    hint1Formula:
+      'Mixing equal volumes doubles total volume and halves each solute\'s molarity. Compute $i_2 = 1 + (n - 1)\\alpha$ for $\\text{K}_2\\text{SO}_4$ ($n = 3$) and add effective particle concentrations: $\\Pi = (i_1 C_1 + i_2 C_2)RT$.',
+    hint2Setup:
+      'Total volume $= 200\\text{ mL} \\implies C_{\\text{urea}} = 0.05\\text{ M}$ ($i_1 = 1$), $C_{\\text{K}_2\\text{SO}_4} = 0.05\\text{ M}$, $i_2 = 1 + 2(0.80) = 2.60$, and $T = 300\\text{ K}$.',
+    steps: [
+      {
+        label: "Post-Mixing Molarities & van't Hoff Factor",
+        marks: '1½M',
+        content:
+          'Total volume $= 200\\text{ mL}$, so $C_{\\text{urea}} = 0.05\\text{ M}$ ($i_1 = 1$) and $C_{\\text{K}_2\\text{SO}_4} = 0.05\\text{ M}$. For $\\text{K}_2\\text{SO}_4 \\to 2\\text{K}^+ + \\text{SO}_4^{2-}$ ($n = 3$), $i_2 = 1 + (3 - 1)(0.80) = 2.60$',
+      },
+      {
+        label: 'Resultant Osmotic Pressure',
+        marks: '1½M',
+        content:
+          '$\\Pi = (i_1 C_1 + i_2 C_2)RT = [1(0.05) + 2.60(0.05)] \\times 0.0821 \\times 300 = 0.18 \\times 24.63 = 4.43\\text{ atm}$',
+      },
+    ],
+    finalAnswer: '$4.43\\text{ atm}$',
+  },
+
+  // =========================================================================
+  // HIGH-DIFFICULTY (HOTS) — CHAPTER 2: ELECTROCHEMISTRY (Q51 – Q55)
+  // =========================================================================
+  {
+    id: 'q51',
+    number: 51,
+    chapterNumber: 2,
+    chapterTitle: 'Electrochemistry',
+    title: 'Nernst Equation with Both Ions in Denominator & Spontaneity Check',
+    badge: 'NCERT Ex. 2.5(iv) · CBSE 3M HOTS',
+    marks: 3,
+    isHots: true,
+    question:
+      'Calculate the EMF at $298\\text{ K}$ for the cell $\\text{Pt}(s) \\mid \\text{Br}^-(0.010\\text{ M}) \\mid \\text{Br}_2(l) \\parallel \\text{H}^+(0.030\\text{ M}) \\mid \\text{H}_2(1\\text{ bar}) \\mid \\text{Pt}(s)$, given $E^\\circ_{\\text{Br}_2/\\text{Br}^-} = +1.09\\text{ V}$ ($\\log 1.111 = 0.0457$). Is the cell reaction spontaneous as written?',
+    diagramId: 'q51-br-she',
+    diagramPlacement: 'question',
+    hint1Formula:
+      'Write the balanced cell reaction $2\\text{Br}^-(aq) + 2\\text{H}^+(aq) \\to \\text{Br}_2(l) + \\text{H}_2(g)$ ($n = 2$). Pure liquid $\\text{Br}_2(l)$ and $1\\text{ bar H}_2(g)$ both have unit activity, placing both ions in the denominator of $Q = \\dfrac{1}{[\\text{Br}^-]^2[\\text{H}^+]^2}$.',
+    hint2Setup:
+      '$E^\\circ_{\\text{cell}} = 0.00 - 1.09 = -1.09\\text{ V}$; $Q = \\dfrac{1}{(0.010)^2(0.030)^2} = 1.111 \\times 10^7 \\implies \\log Q = 7.0457$.',
+    steps: [
+      {
+        label: 'Cell Reaction & Standard EMF',
+        marks: '1M',
+        content:
+          '$2\\text{Br}^-(aq) + 2\\text{H}^+(aq) \\to \\text{Br}_2(l) + \\text{H}_2(g)$ ($n = 2$); $E^\\circ_{\\text{cell}} = E^\\circ_c - E^\\circ_a = 0.00 - 1.09 = -1.09\\text{ V}$',
+      },
+      {
+        label: 'Reaction Quotient',
+        marks: '1M',
+        content:
+          '$Q = \\dfrac{1}{[\\text{Br}^-]^2[\\text{H}^+]^2} = \\dfrac{1}{(0.010)^2(0.030)^2} = 1.111 \\times 10^7 \\implies \\log Q = 7.0457$',
+      },
+      {
+        label: 'Nernst EMF & Feasibility',
+        marks: '1M',
+        content:
+          '$E_{\\text{cell}} = -1.09 - \\dfrac{0.059}{2}(7.0457) = -1.09 - 0.208 = -1.298\\text{ V}$. Since $E_{\\text{cell}} < 0$, the reaction is non-spontaneous as written.',
+      },
+    ],
+    finalAnswer: '$E_{\\text{cell}} = -1.298\\text{ V}$ (Non-spontaneous as written)',
+  },
+  {
+    id: 'q52',
+    number: 52,
+    chapterNumber: 2,
+    chapterTitle: 'Electrochemistry',
+    title: 'Non-Standard Gibbs Energy ($\\Delta_r G$) vs. Equilibrium Constant ($K_c$) Trap',
+    badge: 'NCERT Ex. 2.5(ii) Extended · CBSE 3M HOTS · JEE Main PYQ',
+    marks: 3,
+    isHots: true,
+    question:
+      'For the galvanic cell $\\text{Fe}(s) \\mid \\text{Fe}^{2+}(0.001\\text{ M}) \\parallel \\text{H}^+(0.01\\text{ M}) \\mid \\text{H}_2(1\\text{ bar}),\\,\\text{Pt}(s)$ at $298\\text{ K}$, given $E^\\circ_{\\text{Fe}^{2+}/\\text{Fe}} = -0.44\\text{ V}$ and $F = 96500\\text{ C mol}^{-1}$, calculate (a) $E_{\\text{cell}}$, (b) non-standard Gibbs energy $\\Delta_r G$, and (c) $\\log K_c$.',
+    hint1Formula:
+      'Watch the distinction: non-standard $\\Delta_r G = -nFE_{\\text{cell}}$ uses $E_{\\text{cell}}$, whereas $\\log K_c = \\dfrac{nE^\\circ_{\\text{cell}}}{0.059}$ ALWAYS uses standard $E^\\circ_{\\text{cell}}$.',
+    hint2Setup:
+      '$\\text{Fe} + 2\\text{H}^+ \\to \\text{Fe}^{2+} + \\text{H}_2$ ($n = 2$); $E^\\circ_{\\text{cell}} = 0.00 - (-0.44) = +0.44\\text{ V}$; $Q = \\dfrac{[\\text{Fe}^{2+}]}{[\\text{H}^+]^2} = \\dfrac{10^{-3}}{(10^{-2})^2} = 10$.',
+    steps: [
+      {
+        label: 'Cell EMF',
+        marks: '1M',
+        content:
+          '$E^\\circ_{\\text{cell}} = +0.44\\text{ V}$ ($n = 2$); $E_{\\text{cell}} = 0.44 - \\dfrac{0.059}{2}\\log\\dfrac{10^{-3}}{(10^{-2})^2} = 0.44 - 0.0295\\log(10) = +0.4105\\text{ V}$',
+      },
+      {
+        label: 'Non-Standard Gibbs Energy',
+        marks: '1M',
+        content:
+          '$\\Delta_r G = -nFE_{\\text{cell}} = -2 \\times 96500 \\times 0.4105 = -79,227\\text{ J mol}^{-1} = -79.23\\text{ kJ mol}^{-1}$',
+      },
+      {
+        label: 'Equilibrium Constant',
+        marks: '1M',
+        content: '$\\log K_c = \\dfrac{nE^\\circ_{\\text{cell}}}{0.059} = \\dfrac{2 \\times 0.44}{0.059} = 14.92$',
+      },
+    ],
+    finalAnswer: '(a) $+0.4105\\text{ V}$; (b) $\\Delta_r G = -79.23\\text{ kJ mol}^{-1}$; (c) $\\log K_c = 14.92$',
+  },
+  {
+    id: 'q53',
+    number: 53,
+    chapterNumber: 2,
+    chapterTitle: 'Electrochemistry',
+    title: 'Four-Step Bridge: Cell Constant ($G^*$) $\\to \\kappa \\to \\Lambda_m \\to \\alpha \\to K_a$',
+    badge: 'CBSE 3M HOTS · NEET & JEE Main PYQ',
+    marks: 3,
+    isHots: true,
+    question:
+      'A conductivity cell filled with $0.1\\text{ M KCl}$ ($\\kappa = 1.29 \\times 10^{-2}\\text{ S cm}^{-1}$) has resistance $R = 100\\ \\Omega$. When filled with $0.02\\text{ M}$ methanoic acid ($\\text{HCOOH}$), its resistance is $1600\\ \\Omega$. Given $\\lambda^\\circ(\\text{H}^+) = 349.6\\text{ S cm}^2\\text{ mol}^{-1}$ and $\\lambda^\\circ(\\text{HCOO}^-) = 54.6\\text{ S cm}^2\\text{ mol}^{-1}$, calculate (a) $\\Lambda_m$, (b) degree of dissociation $\\alpha$, and (c) dissociation constant $K_a$ of methanoic acid.',
+    hint1Formula:
+      'Follow the 4-link chain: $G^* = R_{\\text{KCl}}\\kappa_{\\text{KCl}} \\to \\kappa_{\\text{acid}} = \\dfrac{G^*}{R_{\\text{acid}}} \\to \\Lambda_m = \\dfrac{\\kappa \\times 1000}{c} \\to \\alpha = \\dfrac{\\Lambda_m}{\\Lambda_m^\\circ} \\to K_a = \\dfrac{c\\alpha^2}{1 - \\alpha}$.',
+    hint2Setup:
+      '$G^* = 100 \\times 1.29 \\times 10^{-2} = 1.29\\text{ cm}^{-1}$; $\\Lambda_m^\\circ(\\text{HCOOH}) = 349.6 + 54.6 = 404.2\\text{ S cm}^2\\text{ mol}^{-1}$.',
+    steps: [
+      {
+        label: 'Cell Constant & Molar Conductivity',
+        marks: '1M',
+        content:
+          '$G^* = 1.29\\text{ cm}^{-1} \\implies \\kappa = \\dfrac{1.29}{1600} = 8.0625 \\times 10^{-4}\\text{ S cm}^{-1} \\implies \\Lambda_m = \\dfrac{8.0625 \\times 10^{-4} \\times 1000}{0.02} = 40.31\\text{ S cm}^2\\text{ mol}^{-1}$',
+      },
+      {
+        label: 'Limiting Molar Conductivity & α',
+        marks: '1M',
+        content:
+          '$\\Lambda_m^\\circ = 349.6 + 54.6 = 404.2\\text{ S cm}^2\\text{ mol}^{-1} \\implies \\alpha = \\dfrac{40.31}{404.2} = 0.0997$ ($9.97\\%$)',
+      },
+      {
+        label: 'Dissociation Constant Ka',
+        marks: '1M',
+        content:
+          '$K_a = \\dfrac{c\\alpha^2}{1 - \\alpha} = \\dfrac{0.02 \\times (0.0997)^2}{1 - 0.0997} = 2.21 \\times 10^{-4}\\text{ mol L}^{-1}$',
+      },
+    ],
+    finalAnswer:
+      '(a) $40.31\\text{ S cm}^2\\text{ mol}^{-1}$; (b) $\\alpha = 0.0997$ ($9.97\\%$); (c) $K_a = 2.21 \\times 10^{-4}\\text{ mol L}^{-1}$',
+  },
+  {
+    id: 'q54',
+    number: 54,
+    chapterNumber: 2,
+    chapterTitle: 'Electrochemistry',
+    title: "Faraday's First Law — Electroplating Time for Target Coating Thickness",
+    badge: 'JEE Main PYQ · CBSE HOTS',
+    marks: 3,
+    isHots: true,
+    question:
+      'A metal surface of area $80\\text{ cm}^2$ is to be electroplated with silver ($\\text{Ag}$, $M = 108\\text{ g mol}^{-1}$, density $\\rho = 10.5\\text{ g cm}^{-3}$) to a uniform thickness of $0.005\\text{ cm}$ using a current of $3.0\\text{ A}$ through aqueous $\\text{AgNO}_3$. Calculate the time required ($F = 96500\\text{ C mol}^{-1}$).',
+    diagramId: 'q54-plating',
+    diagramPlacement: 'question',
+    hint1Formula:
+      'Find the volume of the silver layer ($V = \\text{Area} \\times \\text{thickness}$), multiply by density to get mass $m = V \\cdot \\rho$, then apply Faraday\'s first law $m = \\dfrac{M \\cdot I \\cdot t}{n \\cdot F}$ ($n = 1$ for $\\text{Ag}^+$).',
+    hint2Setup:
+      '$V = 80 \\times 0.005 = 0.40\\text{ cm}^3 \\implies m = 0.40 \\times 10.5 = 4.20\\text{ g}$; compute $Q = \\dfrac{4.20}{108} \\times 96500$ and divide by $I = 3.0\\text{ A}$.',
+    steps: [
+      {
+        label: 'Mass of Silver Required',
+        marks: '1M',
+        content:
+          '$V = A \\times \\text{thickness} = 80 \\times 0.005 = 0.40\\text{ cm}^3 \\implies m = V \\cdot \\rho = 0.40 \\times 10.5 = 4.20\\text{ g}$',
+      },
+      {
+        label: 'Charge & Time Required',
+        marks: '2M',
+        content:
+          'For $\\text{Ag}^+ + e^- \\to \\text{Ag}$ ($n = 1$), $Q = \\dfrac{4.20}{108} \\times 96500 = 3752.8\\text{ C} \\implies t = \\dfrac{3752.8}{3.0} = 1251\\text{ s}$ ($20.85\\text{ min}$)',
+      },
+    ],
+    finalAnswer: '$1251\\text{ s}$ ($20.85\\text{ min}$)',
+  },
+  {
+    id: 'q55',
+    number: 55,
+    chapterNumber: 2,
+    chapterTitle: 'Electrochemistry',
+    title: 'Debye–Hückel–Onsager Strong Electrolyte Equation ($\\Lambda_m = \\Lambda_m^\\circ - A\\sqrt{c}$)',
+    badge: 'NCERT Eq. 2.23 · JEE Main & CBSE HOTS',
+    marks: 2,
+    isHots: true,
+    question:
+      'For aqueous $\\text{KCl}$ at $298\\text{ K}$, the molar conductivity is $141.3\\text{ S cm}^2\\text{ mol}^{-1}$ at $c_1 = 0.01\\text{ M}$ and $132.8\\text{ S cm}^2\\text{ mol}^{-1}$ at $c_2 = 0.04\\text{ M}$. Using the Debye–Hückel–Onsager equation $\\Lambda_m = \\Lambda_m^\\circ - A\\sqrt{c}$, determine (a) the constant $A$ and (b) the limiting molar conductivity $\\Lambda_m^\\circ$.',
+    diagramId: 'q55-onsager',
+    diagramPlacement: 'question',
+    hint1Formula:
+      'Substitute both $(\\sqrt{c}, \\Lambda_m)$ pairs into $\\Lambda_m = \\Lambda_m^\\circ - A\\sqrt{c}$ and subtract the two linear equations to solve for slope constant $A$ and y-intercept $\\Lambda_m^\\circ$.',
+    hint2Setup:
+      '$\\sqrt{0.01} = 0.1$ and $\\sqrt{0.04} = 0.2$, giving $141.3 = \\Lambda_m^\\circ - 0.1A$ and $132.8 = \\Lambda_m^\\circ - 0.2A$.',
+    steps: [
+      {
+        label: 'Simultaneous Equations',
+        marks: '1M',
+        content:
+          '$\\sqrt{0.01} = 0.1$ and $\\sqrt{0.04} = 0.2 \\implies 141.3 = \\Lambda_m^\\circ - 0.1A$ and $132.8 = \\Lambda_m^\\circ - 0.2A$',
+      },
+      {
+        label: 'Solving for A & Limiting Molar Conductivity',
+        marks: '1M',
+        content:
+          'Subtracting gives $8.5 = 0.1A \\implies A = 85\\text{ S cm}^2\\text{ mol}^{-1}\\text{ (mol L}^{-1})^{-1/2}$; $\\Lambda_m^\\circ = 141.3 + 0.1(85) = 149.8\\text{ S cm}^2\\text{ mol}^{-1}$',
+      },
+    ],
+    finalAnswer:
+      '(a) $A = 85\\text{ S cm}^2\\text{ mol}^{-1}\\text{ (mol L}^{-1})^{-1/2}$; (b) $\\Lambda_m^\\circ = 149.8\\text{ S cm}^2\\text{ mol}^{-1}$',
+  },
+
+  // =========================================================================
+  // HIGH-DIFFICULTY (HOTS) — CHAPTER 3: CHEMICAL KINETICS (Q56 – Q60)
+  // =========================================================================
+  {
+    id: 'q56',
+    number: 56,
+    chapterNumber: 3,
+    chapterTitle: 'Chemical Kinetics',
+    title: 'First-Order Gas Kinetics with $2 \\to 3$ Stoichiometry Trap',
+    badge: 'NCERT Ex. 3.21 · CBSE 3M HOTS · JEE Main PYQ',
+    marks: 3,
+    isHots: true,
+    question:
+      'For the first-order thermal decomposition $2\\text{N}_2\\text{O}_5(g) \\to 2\\text{N}_2\\text{O}_4(g) + \\text{O}_2(g)$ at constant volume, the initial pressure is $p_i = 0.50\\text{ atm}$ and the total pressure after $100\\text{ s}$ is $p_t = 0.512\\text{ atm}$. Calculate the rate constant $k$ ($\\log 1.0504 = 0.0214$).',
+    hint1Formula:
+      'Do NOT blindly use $2p_i - p_t$ (that applies only to $1 \\to 2$ reactions). Build an ICE pressure table for $2\\text{N}_2\\text{O}_5 \\to 2\\text{N}_2\\text{O}_4 + \\text{O}_2$ with pressure drop $2x$ to derive $p_{\\text{N}_2\\text{O}_5} = 3p_i - 2p_t$.',
+    hint2Setup:
+      '$p_t = (p_i - 2x) + 2x + x = p_i + x \\implies x = p_t - p_i = 0.012\\text{ atm}$; therefore $p_{\\text{N}_2\\text{O}_5} = 0.50 - 2(0.012) = 0.476\\text{ atm}$.',
+    steps: [
+      {
+        label: 'ICE Pressure Derivation',
+        marks: '1½M',
+        content:
+          'If $2x$ of $\\text{N}_2\\text{O}_5$ decomposes, $p_t = (p_i - 2x) + 2x + x = p_i + x \\implies x = p_t - p_i$. Thus $p_{\\text{N}_2\\text{O}_5} = p_i - 2x = 3p_i - 2p_t = 3(0.50) - 2(0.512) = 0.476\\text{ atm}$',
+      },
+      {
+        label: 'Rate Constant',
+        marks: '1½M',
+        content:
+          '$k = \\dfrac{2.303}{100}\\log\\dfrac{0.50}{0.476} = 0.02303 \\times \\log(1.0504) = 0.02303 \\times 0.0214 = 4.93 \\times 10^{-4}\\text{ s}^{-1}$',
+      },
+    ],
+    finalAnswer: '$k = 4.93 \\times 10^{-4}\\text{ s}^{-1}$',
+  },
+  {
+    id: 'q57',
+    number: 57,
+    chapterNumber: 3,
+    chapterTitle: 'Chemical Kinetics',
+    title: "Pseudo-First-Order Ester Hydrolysis — Average Rate & Verifying Constant $k'$",
+    badge: 'NCERT Ex. 3.9 · CBSE 3M HOTS',
+    marks: 3,
+    isHots: true,
+    question:
+      'In the pseudo-first-order hydrolysis of an ester in water, the ester concentration is $0.55\\text{ mol L}^{-1}$ at $t = 0\\text{ s}$, $0.31\\text{ mol L}^{-1}$ at $t = 30\\text{ s}$, and $0.17\\text{ mol L}^{-1}$ at $t = 60\\text{ s}$. Calculate (a) the average rate of reaction between the time interval $30\\text{ s}$ to $60\\text{ s}$, and (b) the pseudo-first-order rate constant $k\'$ for the hydrolysis ($\\log 1.774 = 0.2490$, $\\log 3.235 = 0.5099$).',
+    diagramId: 'q57-table',
+    diagramPlacement: 'question',
+    hint1Formula:
+      'Average rate is $-\\dfrac{C_2 - C_1}{t_2 - t_1}$. For part (b), evaluate $k\' = \\dfrac{2.303}{t}\\log\\dfrac{[R]_0}{[R]}$ at both $t = 30\\text{ s}$ and $t = 60\\text{ s}$ to verify constancy and take their mean.',
+    hint2Setup:
+      '$\\Delta C = 0.17 - 0.31 = -0.14\\text{ M}$ over $\\Delta t = 30\\text{ s}$; $\\dfrac{0.55}{0.31} = 1.774$ and $\\dfrac{0.55}{0.17} = 3.235$.',
+    steps: [
+      {
+        label: 'Average Rate (30 s to 60 s)',
+        marks: '1M',
+        content:
+          '$\\text{Average Rate} = -\\dfrac{0.17 - 0.31}{60 - 30} = \\dfrac{0.14}{30} = 4.67 \\times 10^{-3}\\text{ mol L}^{-1}\\text{ s}^{-1}$',
+      },
+      {
+        label: "Pseudo-First-Order Constant k'",
+        marks: '2M',
+        content:
+          '$k_1\' = \\dfrac{2.303}{30}\\log\\dfrac{0.55}{0.31} = \\dfrac{2.303 \\times 0.2490}{30} = 1.91 \\times 10^{-2}\\text{ s}^{-1}$; $k_2\' = \\dfrac{2.303}{60}\\log\\dfrac{0.55}{0.17} = \\dfrac{2.303 \\times 0.5099}{60} = 1.96 \\times 10^{-2}\\text{ s}^{-1} \\implies \\text{Mean } k\' = 1.94 \\times 10^{-2}\\text{ s}^{-1}$',
+      },
+    ],
+    finalAnswer: "(a) $4.67 \\times 10^{-3}\\text{ mol L}^{-1}\\text{ s}^{-1}$; (b) $k' = 1.94 \\times 10^{-2}\\text{ s}^{-1}$",
+  },
+  {
+    id: 'q58',
+    number: 58,
+    chapterNumber: 3,
+    chapterTitle: 'Chemical Kinetics',
+    title: 'Reverse Arrhenius Equation — Solving for Unknown Temperature $T_2$',
+    badge: 'NCERT Ex. 3.28 · CBSE 3M HOTS · JEE Main PYQ',
+    marks: 3,
+    isHots: true,
+    question:
+      'The decomposition of $A$ into product has rate constant $k_1 = 4.5 \\times 10^3\\text{ s}^{-1}$ at $10^\\circ\\text{C}$ and activation energy $E_a = 60\\text{ kJ mol}^{-1}$. At what temperature would the rate constant be $k_2 = 1.5 \\times 10^4\\text{ s}^{-1}$? ($R = 8.314\\text{ J K}^{-1}\\text{ mol}^{-1}$, $\\log 3.333 = 0.5229$)',
+    hint1Formula:
+      'Use the separated reciprocal form $\\log\\dfrac{k_2}{k_1} = \\dfrac{E_a}{2.303 R}\\left(\\dfrac{1}{T_1} - \\dfrac{1}{T_2}\\right)$ with $T_1$ in Kelvin ($283\\text{ K}$) and $E_a$ in $\\text{J mol}^{-1}$ ($60,000\\text{ J mol}^{-1}$).',
+    hint2Setup:
+      '$\\dfrac{k_2}{k_1} = \\dfrac{1.5 \\times 10^4}{4.5 \\times 10^3} = 3.333$ and $\\dfrac{E_a}{2.303 R} = \\dfrac{60000}{19.147} = 3133.6\\text{ K}$; isolate $\\dfrac{1}{T_2}$ before inverting.',
+    steps: [
+      {
+        label: 'Arrhenius Setup',
+        marks: '1M',
+        content:
+          '$T_1 = 283\\text{ K}$, $\\dfrac{k_2}{k_1} = 3.333 \\implies 0.5229 = \\dfrac{60000}{2.303 \\times 8.314}\\left(\\dfrac{1}{283} - \\dfrac{1}{T_2}\\right)$',
+      },
+      {
+        label: 'Solving for T2',
+        marks: '2M',
+        content:
+          '$\\dfrac{1}{283} - \\dfrac{1}{T_2} = \\dfrac{0.5229}{3133.6} = 1.669 \\times 10^{-4} \\implies \\dfrac{1}{T_2} = 3.5336 \\times 10^{-3} - 0.1669 \\times 10^{-3} = 3.3667 \\times 10^{-3} \\implies T_2 = 297\\text{ K}$ ($24^\\circ\\text{C}$)',
+      },
+    ],
+    finalAnswer: '$297\\text{ K}$ ($24^\\circ\\text{C}$)',
+  },
+  {
+    id: 'q59',
+    number: 59,
+    chapterNumber: 3,
+    chapterTitle: 'Chemical Kinetics',
+    title: 'Equal Time for Different Fractional Completions at Two Temperatures — $E_a$',
+    badge: 'NCERT Ex. 3.29 · CBSE 3M HOTS · JEE Main PYQ',
+    marks: 3,
+    isHots: true,
+    question:
+      'The time required for $10\\%$ completion of a first-order reaction at $298\\text{ K}$ is equal to the time required for $25\\%$ completion at $308\\text{ K}$. Calculate the activation energy $E_a$ of the reaction ($R = 8.314\\text{ J K}^{-1}\\text{ mol}^{-1}$, $\\log 1.111 = 0.0458$, $\\log 1.333 = 0.1249$, $\\log 2.727 = 0.4357$).',
+    hint1Formula:
+      'Equate the first-order time expressions at both temperatures ($t_{10\\%}$ at $298\\text{ K}$ and $t_{25\\%}$ at $308\\text{ K}$) to obtain the ratio $\\dfrac{k_{308}}{k_{298}}$, then plug that ratio into the two-temperature Arrhenius equation.',
+    hint2Setup:
+      '$\\dfrac{2.303}{k_{298}}\\log\\dfrac{100}{90} = \\dfrac{2.303}{k_{308}}\\log\\dfrac{100}{75} \\implies \\dfrac{k_{308}}{k_{298}} = \\dfrac{\\log 1.333}{\\log 1.111} = \\dfrac{0.1249}{0.0458} = 2.727$.',
+    steps: [
+      {
+        label: 'Rate Constant Ratio',
+        marks: '1½M',
+        content:
+          'Equating $t = \\dfrac{2.303}{k_{298}}\\log\\dfrac{100}{90} = \\dfrac{2.303}{k_{308}}\\log\\dfrac{100}{75}$ gives $\\dfrac{k_{308}}{k_{298}} = \\dfrac{0.1249}{0.0458} = 2.727$',
+      },
+      {
+        label: 'Activation Energy',
+        marks: '1½M',
+        content:
+          '$\\log(2.727) = \\dfrac{E_a}{2.303 \\times 8.314}\\left[\\dfrac{308 - 298}{298 \\times 308}\\right] \\implies E_a = \\dfrac{0.4357 \\times 19.147 \\times 91784}{10} = 76,570\\text{ J mol}^{-1} = 76.57\\text{ kJ mol}^{-1}$',
+      },
+    ],
+    finalAnswer: '$E_a = 76.57\\text{ kJ mol}^{-1}$',
+  },
+  {
+    id: 'q60',
+    number: 60,
+    chapterNumber: 3,
+    chapterTitle: 'Chemical Kinetics',
+    title: 'First-Order Non-Integer Half-Life (Antilog) & Time for $80\\%$ Decomposition',
+    badge: 'NCERT Ex. 3.22 Extended · CBSE HOTS · JEE Main PYQ',
+    marks: 3,
+    isHots: true,
+    question:
+      'Acid hydrolysis of sucrose is a first-order reaction with half-life $t_{1/2} = 3.00\\text{ hours}$. Calculate (a) the fraction of sucrose remaining after $8\\text{ hours}$ and (b) the time required for $80\\%$ decomposition of sucrose ($\\text{antilog}(0.8024) = 6.345$, $\\log 5 = 0.6990$).',
+    hint1Formula:
+      'Because $8\\text{ hours}$ is not an integer multiple of $3.00\\text{ hours}$, find $k = \\dfrac{0.693}{t_{1/2}}$, compute $\\log\\dfrac{[R]_0}{[R]} = \\dfrac{k t}{2.303}$, take the antilog, and invert for $\\dfrac{[R]}{[R]_0}$. For part (b), $80\\%$ decomposed leaves $20\\%$ remaining.',
+    hint2Setup:
+      '$k = \\dfrac{0.693}{3.00} = 0.231\\text{ h}^{-1}$; at $t = 8\\text{ h}$, $\\log\\dfrac{[R]_0}{[R]} = \\dfrac{0.231 \\times 8}{2.303} = 0.8024$.',
+    steps: [
+      {
+        label: 'Rate Constant & Fraction Left (8 h)',
+        marks: '2M',
+        content:
+          '$k = \\dfrac{0.693}{3.00} = 0.231\\text{ h}^{-1}$; $\\log\\dfrac{[R]_0}{[R]} = \\dfrac{0.231 \\times 8}{2.303} = 0.8024 \\implies \\dfrac{[R]_0}{[R]} = 6.345 \\implies \\text{Fraction left} = \\dfrac{1}{6.345} = 0.158$ ($15.8\\%$)',
+      },
+      {
+        label: 'Time for 80% Decomposition',
+        marks: '1M',
+        content:
+          'For $80\\%$ decomposition ($20\\%$ remaining), $t_{80\\%} = \\dfrac{2.303}{0.231}\\log\\dfrac{100}{20} = \\dfrac{2.303 \\times 0.6990}{0.231} = 6.97\\text{ hours}$',
+      },
+    ],
+    finalAnswer: '(a) $0.158$ ($15.8\\%$); (b) $6.97\\text{ hours}$',
   },
 ];
