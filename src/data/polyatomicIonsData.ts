@@ -1,7 +1,7 @@
 export type PolyatomicGroup =
   | 'Cations'
   | 'Common Oxyanions'
-  | 'Halogen / Carbon / Nitrogen'
+  | 'Nitrogen, Carbon & Halogen Ions'
   | 'Transition-Metal Oxyanions';
 
 export interface LewisAtom {
@@ -57,6 +57,7 @@ export interface PolyatomicIon {
   oxidationTerms: OxidationTerm[];
   examTrapTitle: string;
   examTrapBody: string;
+  fcVsOsSummary: string;
   resonanceNote?: string;
 }
 
@@ -114,11 +115,17 @@ const TET_R = { x: 304, y: 142 };
 const TET_B = { x: 210, y: 232 };
 const TET_L = { x: 116, y: 142 };
 
+const SUB_DIGITS = '₀₁₂₃₄₅₆₇₈₉';
+
+function formatAtomSub(id: string): string {
+  return id.replace(/\d/g, (d) => SUB_DIGITS[Number(d)]);
+}
+
 function makeSO4ExpandedForm(doubleIds: [string, string], idx: number): LewisStructureForm {
   const ids = ['O1', 'O2', 'O3', 'O4'] as const;
   const coords = { O1: TET_T, O2: TET_R, O3: TET_B, O4: TET_L };
   return {
-    label: `Resonance ${idx} (${doubleIds[0]}=S=${doubleIds[1]})`,
+    label: `Resonance ${idx} (${formatAtomSub(doubleIds[0])}=S=${formatAtomSub(doubleIds[1])})`,
     atoms: [
       { id: 'S', symbol: 'S', x: TET_C.x, y: TET_C.y, valenceV: 6, lonePairCount: 0, roleNote: 'Expanded octet (12 e⁻ around S via 3d participation); FC = 0.' },
       ...ids.map((id, i) => {
@@ -149,7 +156,7 @@ function makePO4ExpandedForm(doubleId: string, idx: number): LewisStructureForm 
   const ids = ['O1', 'O2', 'O3', 'O4'] as const;
   const coords = { O1: TET_T, O2: TET_R, O3: TET_B, O4: TET_L };
   return {
-    label: `Resonance ${idx} (P=${doubleId})`,
+    label: `Resonance ${idx} (P=${formatAtomSub(doubleId)})`,
     atoms: [
       { id: 'P', symbol: 'P', x: TET_C.x, y: TET_C.y, valenceV: 5, lonePairCount: 0, roleNote: 'Expanded octet (10 e⁻ around P); FC = 0.' },
       ...ids.map((id, i) => {
@@ -180,7 +187,7 @@ function makeMnO4Form(singleId: string, idx: number): LewisStructureForm {
   const ids = ['O1', 'O2', 'O3', 'O4'] as const;
   const coords = { O1: TET_T, O2: TET_R, O3: TET_B, O4: TET_L };
   return {
-    label: `Resonance ${idx} (Mn−${singleId})`,
+    label: `Resonance ${idx} (Mn−${formatAtomSub(singleId)})`,
     atoms: [
       { id: 'Mn', symbol: 'Mn', x: TET_C.x, y: TET_C.y, valenceV: 7, lonePairCount: 0, roleNote: 'd-block valence count: 3d⁵ 4s² = 7 e⁻; formal charge 0, oxidation state +7.' },
       ...ids.map((id, i) => {
@@ -219,7 +226,7 @@ function makeTriResonanceForm(
   const ids = ['O1', 'O2', 'O3'] as const;
   const coords = { O1: TRI_O1, O2: TRI_O2, O3: TRI_O3 };
   return {
-    label: `Resonance ${idx} (${centerSymbol}=${doubleId})`,
+    label: `Resonance ${idx} (${centerSymbol}=${formatAtomSub(doubleId)})`,
     atoms: [
       { id: centerId, symbol: centerSymbol, x: TRI_C.x, y: TRI_C.y, valenceV: centerV, lonePairCount: centerLP, roleNote: centerNote },
       ...ids.map((id, i) => {
@@ -250,7 +257,7 @@ function makeClO3ExpandedForm(singleId: string, idx: number): LewisStructureForm
   const ids = ['O1', 'O2', 'O3'] as const;
   const coords = { O1: TRI_O1, O2: TRI_O2, O3: TRI_O3 };
   return {
-    label: `Resonance ${idx} (Cl−${singleId})`,
+    label: `Resonance ${idx} (Cl−${formatAtomSub(singleId)})`,
     atoms: [
       { id: 'Cl', symbol: 'Cl', x: TRI_C.x, y: TRI_C.y, valenceV: 7, lonePairCount: 1, roleNote: 'Expanded octet: 1 lone pair + 5 bond lines (12 e⁻); FC = 0.' },
       ...ids.map((id, i) => {
@@ -280,7 +287,7 @@ function makeClO3ExpandedForm(singleId: string, idx: number): LewisStructureForm
 export const POLYATOMIC_GROUPS: PolyatomicGroup[] = [
   'Cations',
   'Common Oxyanions',
-  'Halogen / Carbon / Nitrogen',
+  'Nitrogen, Carbon & Halogen Ions',
   'Transition-Metal Oxyanions',
 ];
 
@@ -318,9 +325,10 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
       },
     ],
     oxidationTerms: [
-      { id: 'N', symbol: 'N', count: 1, correctState: -3, hint: 'N is more electronegative than H.' },
-      { id: 'H', symbol: 'H', count: 4, correctState: 1, hint: 'H with non-metals is usually +1.' },
+      { id: 'N', symbol: 'N', count: 1, correctState: -3, hint: 'Group-15 atom; more electronegative than H, so it draws shared bonding e⁻.' },
+      { id: 'H', symbol: 'H', count: 4, correctState: 1, hint: 'Hydrogen bonded to non-metals usually takes a positive state.' },
     ],
+    fcVsOsSummary: 'Formal Charge on N: +1 · Oxidation State of N: −3',
     examTrapTitle: 'Formal Charge (+1) vs. Oxidation State (−3) on Nitrogen',
     examTrapBody:
       'In NH₄⁺, nitrogen carries a formal charge of +1 (equal bond splitting: 5 − 0 − 4 = +1), yet its oxidation state is −3 because N is more electronegative than all four H atoms and claims all 8 shared electrons.',
@@ -353,9 +361,10 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
       },
     ],
     oxidationTerms: [
-      { id: 'O', symbol: 'O', count: 1, correctState: -2, hint: 'Oxygen is usually −2 (except peroxides/OF₂).' },
-      { id: 'H', symbol: 'H', count: 3, correctState: 1, hint: 'Hydrogen with oxygen is +1.' },
+      { id: 'O', symbol: 'O', count: 1, correctState: -2, hint: 'Oxygen is typically −2 in oxyanions and hydronium (except peroxides/OF₂).' },
+      { id: 'H', symbol: 'H', count: 3, correctState: 1, hint: 'Hydrogen bonded to more electronegative oxygen takes a positive state.' },
     ],
+    fcVsOsSummary: 'Formal Charge on O: +1 · Oxidation State of O: −2',
     examTrapTitle: 'Why Does H₃O⁺ Have Charge +1?',
     examTrapBody:
       'Neutral H₂O brings 8 valence electrons and H⁺ brings 0, giving 8 placed electrons vs. 9 valence electrons from neutral O + 3 H (9 − 8 = +1). Formal charge sits on O (+1), while oxidation state of O remains −2.',
@@ -386,9 +395,10 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
       },
     ],
     oxidationTerms: [
-      { id: 'O', symbol: 'O', count: 1, correctState: -2, hint: 'Oxygen is −2.' },
-      { id: 'H', symbol: 'H', count: 1, correctState: 1, hint: 'Hydrogen is +1.' },
+      { id: 'O', symbol: 'O', count: 1, correctState: -2, hint: 'Oxygen is typically −2 in oxyanions and hydroxides (except peroxides/OF₂).' },
+      { id: 'H', symbol: 'H', count: 1, correctState: 1, hint: 'Hydrogen bonded to oxygen takes a positive state.' },
     ],
+    fcVsOsSummary: 'Formal Charge on O: −1 · Oxidation State of O: −2',
     examTrapTitle: 'Formal Charge (−1) vs. Oxidation State (−2) on O',
     examTrapBody:
       'OH⁻ holds 1 extra electron beyond neutral O + H (7 − 8 = −1). Covalent bookkeeping gives O a formal charge of −1, while ionic electronegativity bookkeeping assigns O = −2 and H = +1.',
@@ -404,19 +414,20 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
     valenceSupplySum: 22,
     totalPlacedElectrons: 24,
     allowsElectronAdjust: true,
-    resonanceNote: 'All 3 C–O bonds are identical experimentally (bond order = 1⅓ = 1.33).',
+    resonanceNote: 'All 3 C−O bonds are identical experimentally (bond order = 1⅓ = 1.33).',
     forms: [
       makeTriResonanceForm('C', 'C', 4, 0, 'O1', 1, 'Strict octet: 4 bond lines = 8 e⁻; FC = 4 − 0 − 4 = 0.'),
       makeTriResonanceForm('C', 'C', 4, 0, 'O2', 2, 'Strict octet: 4 bond lines = 8 e⁻; FC = 4 − 0 − 4 = 0.'),
       makeTriResonanceForm('C', 'C', 4, 0, 'O3', 3, 'Strict octet: 4 bond lines = 8 e⁻; FC = 4 − 0 − 4 = 0.'),
     ],
     oxidationTerms: [
-      { id: 'C', symbol: 'C', count: 1, correctState: 4, hint: 'Carbon gives up bonding electrons to more electronegative O.' },
-      { id: 'O', symbol: 'O', count: 3, correctState: -2, hint: 'Each O is −2.' },
+      { id: 'C', symbol: 'C', count: 1, correctState: 4, hint: 'Group-14 central atom; bonding e⁻ are pulled toward the more electronegative oxygens.' },
+      { id: 'O', symbol: 'O', count: 3, correctState: -2, hint: 'Oxygen is typically −2 in oxyanions (except peroxides/OF₂).' },
     ],
+    fcVsOsSummary: 'Formal Charge on C: 0 · Oxidation State of C: +4',
     examTrapTitle: 'Bond Order Trap & FC vs. OS on Carbon',
     examTrapBody:
-      'In CO₃²⁻, carbon has formal charge 0 (four shared bonds) but oxidation state +4. Also remember resonance equalises all three C–O bond lengths (average bond order = 4/3 ≈ 1.33).',
+      'In CO₃²⁻, carbon has formal charge 0 (four shared bonds) but oxidation state +4. Also remember resonance equalises all three C−O bond lengths (average bond order = 4/3 ≈ 1.33).',
   },
   {
     id: 'hco3',
@@ -429,7 +440,7 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
     valenceSupplySum: 23,
     totalPlacedElectrons: 24,
     allowsElectronAdjust: true,
-    resonanceNote: 'Resonance delocalises the negative charge over the two unprotonated oxygens (O₁ & O₂), NOT the O–H oxygen.',
+    resonanceNote: 'Resonance delocalises the negative charge over the two unprotonated oxygens (O₁ & O₂), NOT the O−H oxygen.',
     forms: [
       {
         label: 'Resonance 1 (C=O₁)',
@@ -465,10 +476,11 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
       },
     ],
     oxidationTerms: [
-      { id: 'H', symbol: 'H', count: 1, correctState: 1, hint: 'Hydrogen is +1.' },
-      { id: 'C', symbol: 'C', count: 1, correctState: 4, hint: 'Carbon remains +4 (unchanged from CO₃²⁻).' },
-      { id: 'O', symbol: 'O', count: 3, correctState: -2, hint: 'Each oxygen is −2.' },
+      { id: 'H', symbol: 'H', count: 1, correctState: 1, hint: 'Hydrogen bonded to oxygen takes a positive state.' },
+      { id: 'C', symbol: 'C', count: 1, correctState: 4, hint: 'Group-14 central atom; adding H⁺ does not alter carbon’s bonding to O.' },
+      { id: 'O', symbol: 'O', count: 3, correctState: -2, hint: 'Oxygen is typically −2 in oxyanions (except peroxides/OF₂).' },
     ],
+    fcVsOsSummary: 'Formal Charge on C: 0 · Oxidation State of C: +4',
     examTrapTitle: 'Protonating CO₃²⁻ Does NOT Change Carbon’s Oxidation State',
     examTrapBody:
       'Adding H⁺ changes total charge from −2 to −1 and adds 1 electron to ΣV (22 → 23) while placed electrons stay 24. Carbon stays FC = 0 and oxidation state = +4.',
@@ -486,9 +498,9 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
     supportsModelToggle: true,
     defaultModel: 'expanded',
     allowsElectronAdjust: true,
-    octetModelNote: 'Strict Octet Model obeys the octet rule on S (8 e⁻) giving high formal charges: S (+2) and four O (−1).',
-    expandedModelNote: 'Expanded-Octet Resonance Model minimises formal charges using 2 S=O double bonds: S (0), two =O (0), two −O (−1).',
-    resonanceNote: '6 equivalent resonance structures share the 2 π-bonds across all 4 S–O bonds (average bond order = 1.5).',
+    octetModelNote: 'Obeys the octet rule on S (8 e⁻), giving high formal charges: S (+2) and four O (−1).',
+    expandedModelNote: 'Minimises formal charges using 2 S=O double bonds: S (0), two =O (0), and two −O (−1).',
+    resonanceNote: '6 equivalent resonance structures share the 2 π-bonds across all 4 S−O bonds (average bond order = 1.5).',
     octetForms: [
       {
         label: 'Strict Octet (4 single bonds)',
@@ -524,9 +536,10 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
       makeSO4ExpandedForm(['O3', 'O4'], 6),
     ],
     oxidationTerms: [
-      { id: 'S', symbol: 'S', count: 1, correctState: 6, hint: 'S reaches its max group-16 oxidation state (+6).' },
-      { id: 'O', symbol: 'O', count: 4, correctState: -2, hint: 'Each O is −2.' },
+      { id: 'S', symbol: 'S', count: 1, correctState: 6, hint: 'Group-16 central atom; oxidation state can reach its total valence e⁻.' },
+      { id: 'O', symbol: 'O', count: 4, correctState: -2, hint: 'Oxygen is typically −2 in oxyanions (except peroxides/OF₂).' },
     ],
+    fcVsOsSummary: 'Formal Charge on S: 0 (expanded) / +2 (strict octet) · Oxidation State of S: +6',
     examTrapTitle: 'Formal Charge (0 or +2) vs. Oxidation State (+6) on Sulfur',
     examTrapBody:
       'In SO₄²⁻, sulfur’s formal charge depends on the model (0 in the expanded-octet resonance structure, +2 in the strict octet structure), whereas its oxidation state is ALWAYS +6 because all four oxygens are more electronegative.',
@@ -543,9 +556,9 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
     totalPlacedElectrons: 26,
     supportsModelToggle: true,
     defaultModel: 'expanded',
-    octetModelNote: 'Strict Octet Model keeps 8 e⁻ around S (1 LP + 3 single bonds): S (+1) and three O (−1).',
-    expandedModelNote: 'Expanded-Octet Resonance Model adds 1 S=O double bond to minimise formal charges: S (0), one =O (0), two −O (−1).',
-    resonanceNote: '3 equivalent resonance structures spread the π-bond across all three S–O bonds (bond order = 4/3 ≈ 1.33).',
+    octetModelNote: 'Keeps 8 e⁻ around S (1 LP + 3 single bonds): S (+1) and three O (−1).',
+    expandedModelNote: 'Adds 1 S=O double bond to minimise formal charges: S (0), one =O (0), and two −O (−1).',
+    resonanceNote: '3 equivalent resonance structures spread the π-bond across all three S−O bonds (bond order = 4/3 ≈ 1.33).',
     octetForms: [
       {
         label: 'Strict Octet (3 single bonds)',
@@ -573,9 +586,10 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
       makeTriResonanceForm('S', 'S', 6, 1, 'O3', 3, '1 lone pair + 4 bond lines = 10 e⁻ (expanded octet); FC = 6 − 2 − 4 = 0.'),
     ],
     oxidationTerms: [
-      { id: 'S', symbol: 'S', count: 1, correctState: 4, hint: 'S in sulfite has a lone pair, so OS = +4 (unlike +6 in sulfate).' },
-      { id: 'O', symbol: 'O', count: 3, correctState: -2, hint: 'Each O is −2.' },
+      { id: 'S', symbol: 'S', count: 1, correctState: 4, hint: 'Group-16 central atom keeping one lone pair, so its state sits two below its maximum.' },
+      { id: 'O', symbol: 'O', count: 3, correctState: -2, hint: 'Oxygen is typically −2 in oxyanions (except peroxides/OF₂).' },
     ],
+    fcVsOsSummary: 'Formal Charge on S: 0 (expanded) / +1 (strict octet) · Oxidation State of S: +4',
     examTrapTitle: 'Don’t Confuse SO₃ (Neutral) with SO₃²⁻ (Sulfite)',
     examTrapBody:
       'Sulfur trioxide SO₃ is neutral and trigonal planar (S = +6, 24 e⁻). Sulfite SO₃²⁻ carries 2 extra electrons (26 e⁻) creating a lone pair on S, making it trigonal pyramidal with S = +4 (FC = 0 or +1).',
@@ -592,9 +606,9 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
     totalPlacedElectrons: 32,
     supportsModelToggle: true,
     defaultModel: 'expanded',
-    octetModelNote: 'Strict Octet Model keeps 8 e⁻ around P: P (+1) and four O (−1), sum = −3.',
-    expandedModelNote: 'Expanded-Octet Resonance Model adds 1 P=O double bond: P (0), one =O (0), three −O (−1), sum = −3.',
-    resonanceNote: '4 equivalent resonance structures give every P–O bond an average bond order of 5/4 = 1.25.',
+    octetModelNote: 'Keeps 8 e⁻ around P (4 single bonds): P (+1) and four O (−1), sum = −3.',
+    expandedModelNote: 'Adds 1 P=O double bond to minimise formal charges: P (0), one =O (0), and three −O (−1), sum = −3.',
+    resonanceNote: '4 equivalent resonance structures give every P−O bond an average bond order of 5/4 = 1.25.',
     octetForms: [
       {
         label: 'Strict Octet (4 single bonds)',
@@ -626,23 +640,24 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
       makePO4ExpandedForm('O4', 4),
     ],
     oxidationTerms: [
-      { id: 'P', symbol: 'P', count: 1, correctState: 5, hint: 'P is Group 15; max oxidation state = +5.' },
-      { id: 'O', symbol: 'O', count: 4, correctState: -2, hint: 'Each O is −2.' },
+      { id: 'P', symbol: 'P', count: 1, correctState: 5, hint: 'Group-15 central atom bonded only to oxygens; state can reach its valence e⁻ total.' },
+      { id: 'O', symbol: 'O', count: 4, correctState: -2, hint: 'Oxygen is typically −2 in oxyanions (except peroxides/OF₂).' },
     ],
+    fcVsOsSummary: 'Formal Charge on P: 0 (expanded) / +1 (strict octet) · Oxidation State of P: +5',
     examTrapTitle: 'Formal Charge (0 or +1) vs. Oxidation State (+5) on P',
     examTrapBody:
       'Because neutral P + 4 O supply only 29 valence electrons while filling all four oxygen octets requires 32, PO₄³⁻ must gain 3 electrons (29 − 32 = −3). Oxidation state of P is +5; FC is 0 (expanded) or +1 (strict octet).',
   },
 
   // =========================================================================
-  // HALOGEN / CARBON / NITROGEN IONS (5)
+  // NITROGEN, CARBON & HALOGEN IONS (5)
   // =========================================================================
   {
     id: 'no3',
     formulaPlain: 'NO₃⁻',
     baseFormula: 'NO₃',
     name: 'Nitrate',
-    group: 'Halogen / Carbon / Nitrogen',
+    group: 'Nitrogen, Carbon & Halogen Ions',
     geometry: 'Trigonal Planar (120°)',
     charge: -1,
     valenceSupplySum: 23,
@@ -655,9 +670,10 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
       makeTriResonanceForm('N', 'N', 5, 0, 'O3', 3, 'Strict octet ONLY (no 2d orbitals): 4 bond lines = 8 e⁻; FC = 5 − 0 − 4 = +1.'),
     ],
     oxidationTerms: [
-      { id: 'N', symbol: 'N', count: 1, correctState: 5, hint: 'N reaches its max Group 15 oxidation state (+5).' },
-      { id: 'O', symbol: 'O', count: 3, correctState: -2, hint: 'Each O is −2.' },
+      { id: 'N', symbol: 'N', count: 1, correctState: 5, hint: 'Group-15 central atom bonded only to oxygens; reaches its highest group state.' },
+      { id: 'O', symbol: 'O', count: 3, correctState: -2, hint: 'Oxygen is typically −2 in oxyanions (except peroxides/OF₂).' },
     ],
+    fcVsOsSummary: 'Formal Charge on N: +1 (strict octet only) · Oxidation State of N: +5',
     examTrapTitle: 'Why NO₃⁻ CANNOT Draw Two N=O Double Bonds',
     examTrapBody:
       'Unlike P or S (Period 3), Nitrogen is in Period 2 with no vacant d-orbitals—it can NEVER exceed 8 valence electrons. Therefore N keeps FC = +1, balanced by two O atoms at FC = −1 (sum = −1), while N’s oxidation state is +5.',
@@ -667,12 +683,12 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
     formulaPlain: 'NO₂⁻',
     baseFormula: 'NO₂',
     name: 'Nitrite',
-    group: 'Halogen / Carbon / Nitrogen',
+    group: 'Nitrogen, Carbon & Halogen Ions',
     geometry: 'Bent (~115°)',
     charge: -1,
     valenceSupplySum: 17,
     totalPlacedElectrons: 18,
-    resonanceNote: '2 equivalent resonance structures give each N–O bond a bond order of 1.5.',
+    resonanceNote: '2 equivalent resonance structures give each N−O bond a bond order of 1.5.',
     forms: [
       {
         label: 'Resonance 1 (N=O₁)',
@@ -700,19 +716,20 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
       },
     ],
     oxidationTerms: [
-      { id: 'N', symbol: 'N', count: 1, correctState: 3, hint: 'N in nitrite is +3 (compared to +5 in nitrate).' },
-      { id: 'O', symbol: 'O', count: 2, correctState: -2, hint: 'Each O is −2.' },
+      { id: 'N', symbol: 'N', count: 1, correctState: 3, hint: 'Group-15 central atom keeping one lone pair; state sits two below its maximum.' },
+      { id: 'O', symbol: 'O', count: 2, correctState: -2, hint: 'Oxygen is typically −2 in oxyanions (except peroxides/OF₂).' },
     ],
+    fcVsOsSummary: 'Formal Charge on N: 0 · Oxidation State of N: +3',
     examTrapTitle: 'Bent Geometry vs. Linear NO₂⁺',
     examTrapBody:
-      'In NO₂⁻, the lone pair on N compresses the O–N–O angle to ~115° (bent, sp²). Its formal charge on N is 0, while its oxidation state is +3.',
+      'In NO₂⁻, the lone pair on N compresses the O−N−O angle to ~115° (bent, sp²). Its formal charge on N is 0, while its oxidation state is +3.',
   },
   {
     id: 'cn',
     formulaPlain: 'CN⁻',
     baseFormula: 'CN',
     name: 'Cyanide',
-    group: 'Halogen / Carbon / Nitrogen',
+    group: 'Nitrogen, Carbon & Halogen Ions',
     geometry: 'Linear',
     charge: -1,
     valenceSupplySum: 9,
@@ -728,9 +745,10 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
       },
     ],
     oxidationTerms: [
-      { id: 'C', symbol: 'C', count: 1, correctState: 2, hint: 'N (3.0) is more electronegative than C (2.5), so C loses the 3 shared pairs.' },
-      { id: 'N', symbol: 'N', count: 1, correctState: -3, hint: 'More electronegative N takes all 6 shared electrons → −3.' },
+      { id: 'C', symbol: 'C', count: 1, correctState: 2, hint: 'N (3.0) is more electronegative than C (2.5); count how many shared pairs C yields.' },
+      { id: 'N', symbol: 'N', count: 1, correctState: -3, hint: 'More electronegative atom claiming all three shared pairs to complete its octet.' },
     ],
+    fcVsOsSummary: 'Formal Charge: C = −1, N = 0 · Oxidation State: C = +2, N = −3',
     examTrapTitle: 'Negative Formal Charge Sits on Carbon, Not Nitrogen!',
     examTrapBody:
       'FC(C) = −1 while FC(N) = 0, which explains why CN⁻ coordinates to transition metals mainly through the CARBON atom in coordination complexes (e.g., [Fe(CN)₆]⁴⁻).',
@@ -740,12 +758,12 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
     formulaPlain: 'CH₃COO⁻',
     baseFormula: 'CH₃COO',
     name: 'Acetate (Ethanoate)',
-    group: 'Halogen / Carbon / Nitrogen',
+    group: 'Nitrogen, Carbon & Halogen Ions',
     geometry: 'Tetrahedral (C₁) & Trigonal Planar (C₂)',
     charge: -1,
     valenceSupplySum: 23,
     totalPlacedElectrons: 24,
-    resonanceNote: 'Equivalent carboxylate resonance makes both C–O bonds equal (~126 pm), stabilising the conjugate base of acetic acid.',
+    resonanceNote: 'Equivalent carboxylate resonance makes both C−O bonds equal (~126 pm), stabilising the conjugate base of acetic acid.',
     forms: [
       {
         label: 'Resonance 1 (C=O₁)',
@@ -789,10 +807,11 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
       },
     ],
     oxidationTerms: [
-      { id: 'C', symbol: 'C', count: 2, correctState: 0, hint: 'Average OS of the two carbons: (−3 + +3) / 2 = 0!', note: 'CH₃ C = −3, COO⁻ C = +3' },
-      { id: 'H', symbol: 'H', count: 3, correctState: 1, hint: 'Each H is +1.' },
-      { id: 'O', symbol: 'O', count: 2, correctState: -2, hint: 'Each O is −2.' },
+      { id: 'C', symbol: 'C', count: 2, correctState: 0, hint: 'Use the average oxidation state across the methyl carbon and carboxyl carbon.', note: 'CH₃ C = −3, COO⁻ C = +3' },
+      { id: 'H', symbol: 'H', count: 3, correctState: 1, hint: 'Hydrogen is less electronegative than carbon.' },
+      { id: 'O', symbol: 'O', count: 2, correctState: -2, hint: 'Oxygen is typically −2 in oxyanions (except peroxides/OF₂).' },
     ],
+    fcVsOsSummary: 'Formal Charge on C₁, C₂: 0, 0 · Oxidation State: C₁ = −3, C₂ = +3 (avg. 0)',
     examTrapTitle: 'Average Oxidation State of Carbon Is 0!',
     examTrapBody:
       'Because C₁ (methyl) is −3 and C₂ (carboxyl) is +3, the average oxidation state of C in CH₃COO⁻ is 0 — while formal charge on BOTH carbons is 0.',
@@ -802,16 +821,16 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
     formulaPlain: 'ClO₃⁻',
     baseFormula: 'ClO₃',
     name: 'Chlorate',
-    group: 'Halogen / Carbon / Nitrogen',
+    group: 'Nitrogen, Carbon & Halogen Ions',
     geometry: 'Trigonal Pyramidal (~107°)',
     charge: -1,
     valenceSupplySum: 25,
     totalPlacedElectrons: 26,
     supportsModelToggle: true,
     defaultModel: 'expanded',
-    octetModelNote: 'Strict Octet Model keeps 8 e⁻ around Cl (1 LP + 3 single bonds): Cl (+2) and three O (−1).',
-    expandedModelNote: 'Expanded-Octet Resonance Model uses two Cl=O double bonds to minimise FC: Cl (0), two =O (0), one −O (−1).',
-    resonanceNote: '3 equivalent resonance forms give average Cl–O bond order = 5/3 ≈ 1.67.',
+    octetModelNote: 'Keeps 8 e⁻ around Cl (1 LP + 3 single bonds): Cl (+2) and three O (−1).',
+    expandedModelNote: 'Uses two Cl=O double bonds to minimise formal charges: Cl (0), two =O (0), and one −O (−1).',
+    resonanceNote: '3 equivalent resonance forms give average Cl−O bond order = 5/3 ≈ 1.67.',
     octetForms: [
       {
         label: 'Strict Octet (3 single bonds)',
@@ -839,9 +858,10 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
       makeClO3ExpandedForm('O3', 3),
     ],
     oxidationTerms: [
-      { id: 'Cl', symbol: 'Cl', count: 1, correctState: 5, hint: 'Cl is bonded to more electronegative O atoms → +5.' },
-      { id: 'O', symbol: 'O', count: 3, correctState: -2, hint: 'Each O is −2.' },
+      { id: 'Cl', symbol: 'Cl', count: 1, correctState: 5, hint: 'Group-17 halogen bonded to more electronegative O with one lone pair left (positive state).' },
+      { id: 'O', symbol: 'O', count: 3, correctState: -2, hint: 'Oxygen is typically −2 in oxyanions (except peroxides/OF₂).' },
     ],
+    fcVsOsSummary: 'Formal Charge on Cl: 0 (expanded) / +2 (strict octet) · Oxidation State of Cl: +5',
     examTrapTitle: 'Chlorine Has Positive Oxidation State (+5)!',
     examTrapBody:
       'Although Cl is usually −1 in chlorides (NaCl), in chlorate ClO₃⁻ it is bonded to three MORE electronegative oxygen atoms, giving Cl an oxidation state of +5 (FC = 0 expanded or +2 strict octet).',
@@ -868,9 +888,10 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
       makeMnO4Form('O4', 4),
     ],
     oxidationTerms: [
-      { id: 'Mn', symbol: 'Mn', count: 1, correctState: 7, hint: 'Mn uses all 3d⁵ 4s² = 7 electrons → +7.' },
-      { id: 'O', symbol: 'O', count: 4, correctState: -2, hint: 'Each O is −2.' },
+      { id: 'Mn', symbol: 'Mn', count: 1, correctState: 7, hint: '3d transition metal (3d⁵ 4s²); can involve all d and s valence electrons.' },
+      { id: 'O', symbol: 'O', count: 4, correctState: -2, hint: 'Oxygen is typically −2 in oxyanions (except peroxides/OF₂).' },
     ],
+    fcVsOsSummary: 'Formal Charge on Mn: 0 (effective) · Oxidation State of Mn: +7',
     examTrapTitle: 'Why Is MnO₄⁻ Purple Despite Having d⁰ Configuration?',
     examTrapBody:
       'In MnO₄⁻, Mn is in its +7 oxidation state ([Ar] 3d⁰ — zero d electrons!). Its intense purple colour comes from charge-transfer (LMCT) transitions from O(2p) to vacant Mn(3d), while its effective Lewis FC on Mn is 0.',
@@ -881,18 +902,18 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
     baseFormula: 'Cr₂O₇',
     name: 'Dichromate',
     group: 'Transition-Metal Oxyanions',
-    geometry: 'Two corner-sharing CrO₄ tetrahedra (Cr–O–Cr ≈ 126°)',
+    geometry: 'Two corner-sharing CrO₄ tetrahedra (Cr−O−Cr ≈ 126°)',
     charge: -2,
     valenceSupplySum: 54,
     totalPlacedElectrons: 56,
-    resonanceNote: 'Two tetrahedral Cr(+6) centres share one bridging oxygen (Cr–O–Cr ≈ 126°); all 6 terminal Cr–O bonds are equivalent by resonance.',
+    resonanceNote: 'Two tetrahedral Cr(+6) centres share one bridging oxygen (Cr−O−Cr ≈ 126°); all 6 terminal Cr−O bonds are equivalent by resonance.',
     forms: [
       {
         label: 'Bridged Dichromate Structure',
         atoms: [
           { id: 'Cr1', symbol: 'Cr', label: 'Cr₁', x: 122, y: 140, valenceV: 6, lonePairCount: 0, roleNote: 'd-block valence count 3d⁵ 4s¹ = 6 e⁻; effective FC = 0, oxidation state = +6.' },
           { id: 'Cr2', symbol: 'Cr', label: 'Cr₂', x: 298, y: 140, valenceV: 6, lonePairCount: 0, roleNote: 'd-block valence count 3d⁵ 4s¹ = 6 e⁻; effective FC = 0, oxidation state = +6.' },
-          { id: 'Ob', symbol: 'O', label: 'O_b', x: 210, y: 112, valenceV: 6, lonePairCount: 2, roleNote: 'Bridging oxygen (Cr–O–Cr ≈ 126°): 2 single bonds + 2 LP; FC = 0.' },
+          { id: 'Ob', symbol: 'O', label: 'O_b', x: 210, y: 112, valenceV: 6, lonePairCount: 2, roleNote: 'Bridging oxygen (Cr−O−Cr ≈ 126°): 2 single bonds + 2 LP; FC = 0.' },
           { id: 'O1', symbol: 'O', label: 'O₁', x: 74, y: 66, valenceV: 6, lonePairCount: 2, roleNote: 'Terminal =O; FC = 0.' },
           { id: 'O2', symbol: 'O', label: 'O₂', x: 46, y: 162, valenceV: 6, lonePairCount: 3, roleNote: 'Terminal −O⁻; FC = −1.' },
           { id: 'O3', symbol: 'O', label: 'O₃', x: 128, y: 226, valenceV: 6, lonePairCount: 2, roleNote: 'Terminal =O; FC = 0.' },
@@ -913,12 +934,13 @@ export const POLYATOMIC_IONS: PolyatomicIon[] = [
       },
     ],
     oxidationTerms: [
-      { id: 'Cr', symbol: 'Cr', count: 2, correctState: 6, hint: '2 × Cr + 7 × (−2) = −2 → each Cr is +6.' },
-      { id: 'O', symbol: 'O', count: 7, correctState: -2, hint: 'All 7 oxygens (6 terminal + 1 bridging) are −2.' },
+      { id: 'Cr', symbol: 'Cr', count: 2, correctState: 6, hint: 'Group-6 metal (3d⁵ 4s¹); solve 2x + 7(OS of O) = −2 for each Cr atom.' },
+      { id: 'O', symbol: 'O', count: 7, correctState: -2, hint: 'Oxygen is typically −2 at both terminal and bridging sites here.' },
     ],
+    fcVsOsSummary: 'Formal Charge on each Cr: 0 (effective) · Oxidation State of each Cr: +6',
     examTrapTitle: 'Don’t Forget There Are TWO Chromium Atoms!',
     examTrapBody:
-      'Solve 2x + 7(−2) = −2 → 2x = +12 → x = +6 per Cr atom. Both Cr atoms are in +6 (d⁰) with orange colour from LMCT transitions; the bridging Cr–O bond (179 pm) is longer than the 6 equal terminal Cr–O bonds (163 pm).',
+      'Solve 2x + 7(−2) = −2 → 2x = +12 → x = +6 per Cr atom. Both Cr atoms are in +6 (d⁰) with orange colour from LMCT transitions; the bridging Cr−O bond (179 pm) is longer than the 6 equal terminal Cr−O bonds (163 pm).',
   },
 ];
 
@@ -953,7 +975,7 @@ export const CHARGE_CHALLENGE_ITEMS: ChargeChallengeItem[] = [
     baseFormula: 'NH₄',
     name: 'Ammonium',
     correctCharge: 1,
-    clue: 'Lewis clue: N(5) + 4×H(1) = 9 valence e⁻ supplied, 8 e⁻ placed in 4 N–H bonds.',
+    clue: 'Lewis clue: N(5) + 4×H(1) = 9 valence e⁻ supplied, 8 e⁻ placed in 4 N−H bonds.',
     stepExplanation: '9 − 8 = +1 (or OS: −3 + 4×(+1) = +1 → NH₄⁺).',
   },
   {
@@ -985,7 +1007,7 @@ export const CHARGE_CHALLENGE_ITEMS: ChargeChallengeItem[] = [
     baseFormula: 'CO₃',
     name: 'Carbonate',
     correctCharge: -2,
-    clue: 'Lewis clue: C(4) + 3×O(6) = 22 supplied vs. 24 placed e⁻ (one C=O, two C–O).',
+    clue: 'Lewis clue: C(4) + 3×O(6) = 22 supplied vs. 24 placed e⁻ (one C=O, two C−O).',
     stepExplanation: '22 − 24 = −2 (or OS: +4 + 3(−2) = −2 → CO₃²⁻).',
   },
   {

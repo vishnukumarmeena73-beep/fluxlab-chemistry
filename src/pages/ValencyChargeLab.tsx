@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -250,10 +250,10 @@ const BohrModelSVG: React.FC<{
   pulseEvent: { id: number; dir: 'add' | 'remove' | 'reset' } | null;
 }> = ({ element, shells, originalShellCount, pulseEvent }) => {
   const cx = 190;
-  const cy = 190;
+  const cy = 200;
   const visibleRings = Math.max(shells.length, originalShellCount);
-  const maxRadius = 158;
-  const minRadius = 56;
+  const maxRadius = 148;
+  const minRadius = 54;
   const step = visibleRings > 1 ? (maxRadius - minRadius) / (visibleRings - 1) : 0;
 
   const outermostOccupiedIdx = (() => {
@@ -270,7 +270,7 @@ const BohrModelSVG: React.FC<{
 
   return (
     <svg
-      viewBox="0 0 380 380"
+      viewBox="0 0 380 400"
       className="w-full h-auto max-w-[360px] mx-auto block select-none"
       role="img"
       aria-label={`Bohr shell diagram for ${element.name} showing electron configuration ${shells.join(', ')}`}
@@ -415,8 +415,8 @@ const BohrModelSVG: React.FC<{
         >
           <animate
             attributeName="cy"
-            from={pulseEvent.dir === 'remove' ? cy - minRadius - Math.max(0, outermostOccupiedIdx) * step : 10}
-            to={pulseEvent.dir === 'remove' ? 8 : cy - minRadius - Math.max(0, outermostOccupiedIdx) * step}
+            from={pulseEvent.dir === 'remove' ? cy - minRadius - Math.max(0, outermostOccupiedIdx) * step : 18}
+            to={pulseEvent.dir === 'remove' ? 16 : cy - minRadius - Math.max(0, outermostOccupiedIdx) * step}
             dur="0.55s"
             fill="freeze"
           />
@@ -1020,6 +1020,19 @@ export const ValencyChargeLab: React.FC = () => {
   const [selectedId, setSelectedId] = useState<string>('Na');
   const [electronDelta, setElectronDelta] = useState<number>(0);
   const [pulseEvent, setPulseEvent] = useState<{ id: number; dir: 'add' | 'remove' | 'reset' } | null>(null);
+  const modeTabsRef = useRef<HTMLDivElement | null>(null);
+
+  const handleModeChange = (nextMode: LabMode) => {
+    setMode(nextMode);
+    requestAnimationFrame(() => {
+      const el = modeTabsRef.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      if (top < 72) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  };
 
   useEffect(() => {
     const prev = document.title;
@@ -1150,7 +1163,7 @@ export const ValencyChargeLab: React.FC = () => {
       </header>
 
       {/* Mode Switcher */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div ref={modeTabsRef} className="scroll-mt-24 flex flex-wrap items-center gap-2">
         {(
           [
             { id: 'explore', label: 'Explore Mode', icon: Atom },
@@ -1164,7 +1177,7 @@ export const ValencyChargeLab: React.FC = () => {
             <button
               key={tab.id}
               type="button"
-              onClick={() => setMode(tab.id)}
+              onClick={() => handleModeChange(tab.id)}
               className={`min-h-[42px] px-4 py-2 rounded-full text-xs font-mono font-semibold border inline-flex items-center gap-2 transition-colors cursor-pointer ${
                 active
                   ? 'bg-[#1A1918] text-white border-[#1A1918] dark:bg-[#F5F3EF] dark:text-[#121316]'
@@ -1218,7 +1231,13 @@ export const ValencyChargeLab: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div
+              className={
+                group === 'main'
+                  ? 'grid grid-cols-5 md:grid-cols-10 gap-1.5'
+                  : 'grid grid-cols-4 sm:grid-cols-7 gap-1.5'
+              }
+            >
               {catalog.map((el) => {
                 const active = el.id === element.id;
                 return (
@@ -1227,7 +1246,7 @@ export const ValencyChargeLab: React.FC = () => {
                     type="button"
                     onClick={() => handleSelectElement(el)}
                     aria-pressed={active}
-                    className={`min-w-[48px] px-2 py-1.5 rounded-xl border text-center transition-all cursor-pointer ${
+                    className={`w-full min-w-0 px-2 py-1.5 rounded-xl border text-center transition-all cursor-pointer ${
                       active
                         ? 'bg-[#1A1918] text-white border-[#1A1918] dark:bg-[#F5F3EF] dark:text-[#121316] shadow-sm scale-[1.03]'
                         : 'bg-[#FAF8F6] dark:bg-[#121316] text-[#1A1918] dark:text-[#F5F3EF] border-[#E5E0D8] dark:border-[#2E323B] hover:border-stone-400'
@@ -1325,7 +1344,7 @@ export const ValencyChargeLab: React.FC = () => {
                 {/* Live Charge Balance Meter */}
                 <div className="rounded-[20px] bg-[#FAF8F6] dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] p-4 space-y-3">
                   <div className="text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400 font-semibold">
-                    Live Charge Balance Meter (p⁺ − e⁻)
+                    Live Charge Balance Meter <span className="normal-case">(p⁺ − e⁻)</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-center font-mono tabular-nums">
                     <div className="rounded-2xl bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] p-3">

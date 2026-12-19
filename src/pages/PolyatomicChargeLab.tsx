@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -156,6 +156,80 @@ function getFormalChargeBadgeColors(fc: number): {
   };
 }
 
+function extractAtomIndex(atom: LewisAtom): string | null {
+  if (!atom.label) return null;
+  if (atom.label === 'O_b') return 'b';
+  if (atom.label.length > atom.symbol.length && atom.label.startsWith(atom.symbol)) {
+    return atom.label.slice(atom.symbol.length);
+  }
+  return null;
+}
+
+function renderAtomLabelHtml(label?: string, fallback?: string): React.ReactNode {
+  const raw = label || fallback || '';
+  if (raw === 'O_b') {
+    return (
+      <>
+        O<sub>b</sub>
+      </>
+    );
+  }
+  return raw;
+}
+
+function angularDistance(a: number, b: number): number {
+  const diff = Math.abs(a - b) % (Math.PI * 2);
+  return diff > Math.PI ? Math.PI * 2 - diff : diff;
+}
+
+function getBestIndexPosition(
+  atom: LewisAtom,
+  r: number,
+  lpAngles: number[],
+  allAtoms: LewisAtom[],
+  bonds: LewisBond[],
+  hasFcPill: boolean
+): { x: number; y: number } {
+  const obstacles: number[] = [...lpAngles];
+  for (const b of bonds) {
+    if (b.from === atom.id || b.to === atom.id) {
+      const otherId = b.from === atom.id ? b.to : b.from;
+      const other = allAtoms.find((a) => a.id === otherId);
+      if (other) {
+        obstacles.push(Math.atan2(other.y - atom.y, other.x - atom.x));
+      }
+    }
+  }
+  if (hasFcPill) {
+    obstacles.push(-Math.PI / 4);
+  }
+
+  // Prefer bottom-right first when tied, then bottom-left, top-left, top-right
+  const candidates = [
+    Math.PI / 4,
+    (3 * Math.PI) / 4,
+    (-3 * Math.PI) / 4,
+    -Math.PI / 4,
+  ];
+  let bestAngle = Math.PI / 4;
+  let bestScore = -1;
+  for (const cand of candidates) {
+    const minSep =
+      obstacles.length === 0
+        ? Math.PI
+        : Math.min(...obstacles.map((o) => angularDistance(cand, o)));
+    if (minSep > bestScore + 0.05) {
+      bestScore = minSep;
+      bestAngle = cand;
+    }
+  }
+  const dist = r + 8;
+  return {
+    x: atom.x + Math.cos(bestAngle) * dist,
+    y: atom.y + Math.sin(bestAngle) * dist + 3.5,
+  };
+}
+
 // =========================================================================
 // 2D LEWIS STRUCTURE SVG
 // =========================================================================
@@ -175,14 +249,14 @@ const LewisStructureSVG: React.FC<{
 
   return (
     <svg
-      viewBox="0 0 420 280"
+      viewBox="0 -16 420 312"
       className="w-full h-auto max-w-[460px] mx-auto block select-none"
       role="img"
       aria-label={`Lewis structure of ${ion.name} (${ion.formulaPlain}), ${form.label}`}
     >
       {/* Subtle Square Ion Brackets */}
       <path
-        d="M 28 32 L 16 32 L 16 248 L 28 248"
+        d="M 28 20 L 16 20 L 16 262 L 28 262"
         fill="none"
         className={
           isBalanced
@@ -194,7 +268,7 @@ const LewisStructureSVG: React.FC<{
         strokeLinejoin="round"
       />
       <path
-        d="M 374 32 L 386 32 L 386 248 L 374 248"
+        d="M 374 20 L 386 20 L 386 262 L 374 262"
         fill="none"
         className={
           isBalanced
@@ -208,7 +282,7 @@ const LewisStructureSVG: React.FC<{
       {/* Superscript Net Charge outside right bracket */}
       <text
         x="394"
-        y="46"
+        y="36"
         textAnchor="start"
         className={`font-mono text-[18px] font-bold ${
           !isBalanced
@@ -286,12 +360,17 @@ const LewisStructureSVG: React.FC<{
         );
       })}
 
-      {/* Clickable / Hoverable Atoms + Formal Charge Badges */}
+      {/* Clickable / Hoverable Atoms + Index Subscripts + Formal Charge Badges */}
       {form.atoms.map((atom) => {
         const { FC } = computeAtomFormalCharge(atom, form.bonds);
         const colors = getFormalChargeBadgeColors(FC);
         const selected = atom.id === selectedAtomId;
         const r = atom.symbol === 'H' ? 16 : atom.symbol.length > 1 ? 22 : 20;
+        const idxSub = extractAtomIndex(atom);
+        const lpAngles = idxSub ? getLonePairAngles(atom, form.atoms, form.bonds) : [];
+        const idxPos = idxSub
+          ? getBestIndexPosition(atom, r, lpAngles, form.atoms, form.bonds, FC !== 0)
+          : null;
 
         return (
           <g
@@ -301,7 +380,7 @@ const LewisStructureSVG: React.FC<{
             className="cursor-pointer group"
             role="button"
             tabIndex={0}
-            aria-label={`${atom.label || atom.symbol} atom, formal charge ${FC > 0 ? `+${FC}` : FC}`}
+            aria-label={`${atom.label === 'O_b' ? 'O bridging' : atom.label || atom.symbol} atom, formal charge ${FC > 0 ? `+${FC}` : FC < 0 ? `−${Math.abs(FC)}` : '0'}`}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
@@ -348,6 +427,27 @@ const LewisStructureSVG: React.FC<{
               {atom.symbol}
             </text>
 
+            {/* Subtle muted atom index matching Σ FC pills (O₁, O₂, O₃, O₄, H₁–H₄, C₁/C₂, Cr₁/Cr₂, b) */}
+            {idxSub && idxPos && (
+              <text
+                x={idxPos.x}
+                y={idxPos.y}
+                textAnchor="middle"
+                style={{ paintOrder: 'stroke' }}
+                strokeWidth="3"
+                strokeLinejoin="round"
+                className={`font-mono font-bold stroke-[#FAF8F6] dark:stroke-[#121316] ${
+                  idxSub === 'b' ? 'text-[9.5px] italic' : 'text-[11px]'
+                } ${
+                  selected
+                    ? 'fill-[#1D4ED8] dark:fill-[#60A5FA]'
+                    : 'fill-stone-500 dark:fill-stone-400'
+                }`}
+              >
+                {idxSub}
+              </text>
+            )}
+
             {/* Formal Charge mini pill when FC != 0 */}
             {FC !== 0 && (
               <g transform={`translate(${atom.x + r - 3}, ${atom.y - r + 2})`}>
@@ -390,7 +490,7 @@ const TiltBalanceMeter: React.FC<{
   return (
     <div className="space-y-2">
       <svg
-        viewBox="0 0 360 92"
+        viewBox="0 -14 360 116"
         className="w-full h-auto max-w-[360px] mx-auto block"
         role="img"
         aria-label={`Electron ledger balance meter showing ${suppliedV} supplied versus ${placedE} placed electrons`}
@@ -423,9 +523,9 @@ const TiltBalanceMeter: React.FC<{
           }}
         >
           <line
-            x1="56"
+            x1="48"
             y1="46"
-            x2="304"
+            x2="312"
             y2="46"
             className={
               isBalanced
@@ -437,16 +537,16 @@ const TiltBalanceMeter: React.FC<{
           />
           {/* Left Pan: ΣV */}
           <rect
-            x="24"
+            x="14"
             y="14"
-            width="84"
+            width="102"
             height="28"
             rx="10"
             className="fill-[#EFF6FF] dark:fill-[#162235] stroke-[#1D4ED8]/70 dark:stroke-[#60A5FA]/70"
             strokeWidth="1.5"
           />
           <text
-            x="66"
+            x="65"
             y="32"
             textAnchor="middle"
             className="fill-[#1D4ED8] dark:fill-[#93C5FD] font-mono text-[10.5px] font-bold"
@@ -456,9 +556,9 @@ const TiltBalanceMeter: React.FC<{
 
           {/* Right Pan: Placed */}
           <rect
-            x="252"
+            x="244"
             y="14"
-            width="84"
+            width="102"
             height="28"
             rx="10"
             className={
@@ -469,7 +569,7 @@ const TiltBalanceMeter: React.FC<{
             strokeWidth="1.5"
           />
           <text
-            x="294"
+            x="295"
             y="32"
             textAnchor="middle"
             className={
@@ -478,7 +578,7 @@ const TiltBalanceMeter: React.FC<{
                 : 'fill-[#9A4B16] dark:fill-amber-300 font-mono text-[10.5px] font-bold'
             }
           >
-            Placed = {placedE}
+            Placed = {placedE} e⁻
           </text>
         </g>
 
@@ -731,6 +831,20 @@ export const PolyatomicChargeLab: React.FC = () => {
   const [selectedAtomId, setSelectedAtomId] = useState<string>('S');
   const [userElectronDelta, setUserElectronDelta] = useState<number>(0);
   const [oxStates, setOxStates] = useState<Record<string, number>>({});
+  const [revealedHints, setRevealedHints] = useState<Record<string, boolean>>({});
+  const modeTabsRef = useRef<HTMLDivElement | null>(null);
+
+  const handleTabChange = (nextTab: LabTab) => {
+    setActiveTab(nextTab);
+    requestAnimationFrame(() => {
+      const el = modeTabsRef.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      if (top < 72) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  };
 
   useEffect(() => {
     const prev = document.title;
@@ -764,6 +878,7 @@ export const PolyatomicChargeLab: React.FC = () => {
       initialOx[term.id] = term.correctState;
     }
     setOxStates(initialOx);
+    setRevealedHints({});
   }, [ion]);
 
   const activeForms = useMemo(() => {
@@ -808,7 +923,7 @@ export const PolyatomicChargeLab: React.FC = () => {
     const map: Record<PolyatomicGroup, PolyatomicIon[]> = {
       Cations: [],
       'Common Oxyanions': [],
-      'Halogen / Carbon / Nitrogen': [],
+      'Nitrogen, Carbon & Halogen Ions': [],
       'Transition-Metal Oxyanions': [],
     };
     for (const entry of POLYATOMIC_IONS) {
@@ -865,7 +980,7 @@ export const PolyatomicChargeLab: React.FC = () => {
       </header>
 
       {/* Primary Mode Tabs */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div ref={modeTabsRef} className="scroll-mt-24 flex flex-wrap items-center gap-2">
         {(
           [
             { id: 'lewis', label: 'A · Lewis Formal Charge', icon: Atom },
@@ -879,7 +994,7 @@ export const PolyatomicChargeLab: React.FC = () => {
             <button
               key={tab.id}
               type="button"
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => handleTabChange(tab.id)}
               className={`min-h-[42px] px-4 py-2 rounded-full text-xs font-mono font-semibold border inline-flex items-center gap-2 transition-colors cursor-pointer ${
                 active
                   ? 'bg-[#1A1918] text-white border-[#1A1918] dark:bg-[#F5F3EF] dark:text-[#121316]'
@@ -938,6 +1053,9 @@ export const PolyatomicChargeLab: React.FC = () => {
                 <div>
                   <div className="text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">
                     {ion.group} · {ion.geometry}
+                    <span className="normal-case tracking-normal text-stone-400 dark:text-stone-500">
+                      {' '}(2D Lewis projection)
+                    </span>
                   </div>
                   <h2 className="text-xl sm:text-2xl font-display font-bold text-[#1A1918] dark:text-[#F5F3EF]">
                     {ion.name} ({ion.formulaPlain})
@@ -1034,7 +1152,10 @@ export const PolyatomicChargeLab: React.FC = () => {
                 <div className={`rounded-[20px] border p-4 space-y-2.5 ${badgeStyle.bg} ${badgeStyle.border}`}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="text-xs font-mono uppercase tracking-wider font-bold text-[#1A1918] dark:text-[#F5F3EF]">
-                      Selected Atom: {inspectedAtom.label || inspectedAtom.symbol}
+                      Selected Atom:{' '}
+                      <span className="normal-case">
+                        {renderAtomLabelHtml(inspectedAtom.label, inspectedAtom.symbol)}
+                      </span>
                     </div>
                     <span className={`px-3 py-0.5 rounded-full border font-mono text-xs font-bold ${badgeStyle.bg} ${badgeStyle.text} ${badgeStyle.border}`}>
                       FC = {inspectedFC.FC > 0 ? `+${inspectedFC.FC}` : inspectedFC.FC < 0 ? `−${Math.abs(inspectedFC.FC)}` : '0'}
@@ -1096,11 +1217,11 @@ export const PolyatomicChargeLab: React.FC = () => {
                       <strong>{electronTotals.placedE} e⁻</strong>
                     </span>
                   </div>
-                  <div className="pt-2 border-t border-[#E5E0D8] dark:border-[#2E323B] flex items-center justify-between text-base">
-                    <span className="text-[#1A1918] dark:text-[#F5F3EF] font-semibold">
-                      Net Charge = Supplied − Placed
+                  <div className="pt-2 border-t border-[#E5E0D8] dark:border-[#2E323B] flex items-center justify-between gap-2 whitespace-nowrap">
+                    <span className="text-[#1A1918] dark:text-[#F5F3EF] text-xs sm:text-sm font-semibold">
+                      Net Charge (ΣV − Placed)
                     </span>
-                    <strong className="text-[#047857] dark:text-emerald-400">
+                    <strong className="text-[#047857] dark:text-emerald-400 text-sm sm:text-base">
                       {electronTotals.suppliedV} − {livePlacedE} = {formatSignedChargePill(liveNetCharge)}
                     </strong>
                   </div>
@@ -1163,7 +1284,8 @@ export const PolyatomicChargeLab: React.FC = () => {
                         onClick={() => setSelectedAtomId(a.id)}
                         className={`px-2.5 py-1 rounded-lg border text-[11px] font-mono font-semibold cursor-pointer ${s.bg} ${s.text} ${s.border}`}
                       >
-                        {a.label || a.symbol}: {FC > 0 ? `+${FC}` : FC < 0 ? `−${Math.abs(FC)}` : '0'}
+                        {renderAtomLabelHtml(a.label, a.symbol)}:{' '}
+                        {FC > 0 ? `+${FC}` : FC < 0 ? `−${Math.abs(FC)}` : '0'}
                       </button>
                     );
                   })}
@@ -1309,9 +1431,26 @@ export const PolyatomicChargeLab: React.FC = () => {
                       </button>
                     </div>
 
-                    <p className="text-[11.5px] text-stone-600 dark:text-stone-300 leading-relaxed">
-                      <strong>Hint:</strong> {term.hint}
-                    </p>
+                    <div className="space-y-1.5">
+                      <button
+                        type="button"
+                        aria-expanded={Boolean(revealedHints[term.id])}
+                        onClick={() =>
+                          setRevealedHints((prev) => ({
+                            ...prev,
+                            [term.id]: !prev[term.id],
+                          }))
+                        }
+                        className="text-[11px] font-mono font-semibold text-[#1D4ED8] dark:text-[#60A5FA] hover:underline cursor-pointer"
+                      >
+                        {revealedHints[term.id] ? 'Hide Hint' : 'Show Hint'}
+                      </button>
+                      {revealedHints[term.id] && (
+                        <p className="text-[11.5px] text-stone-600 dark:text-stone-300 leading-relaxed">
+                          {term.hint}
+                        </p>
+                      )}
+                    </div>
                   </div>
                 );
               })}
@@ -1348,6 +1487,15 @@ export const PolyatomicChargeLab: React.FC = () => {
                   ? `Matches ${ion.formulaPlain} ✓`
                   : `Target Charge: ${formatSignedChargePill(ion.charge)}`}
               </div>
+            </div>
+
+            {/* Compact Formal Charge vs. Oxidation State Comparison Strip */}
+            <div className="rounded-2xl bg-[#FAF8F6] dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] px-4 py-2.5 text-xs font-mono text-stone-700 dark:text-stone-300 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="uppercase tracking-wider text-[10px] font-bold text-[#1D4ED8] dark:text-[#60A5FA]">
+                FC vs. OS
+              </span>
+              <span className="text-stone-400">·</span>
+              <span>{ion.fcVsOsSummary}</span>
             </div>
           </section>
 
