@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, FlaskConical, Box, Sliders, Calculator, Atom, Sparkles, Scale } from 'lucide-react';
+import { ArrowRight, FlaskConical, Box, Sliders, Calculator, Atom, Sparkles, Scale, Crosshair, Droplets, Sun } from 'lucide-react';
 import { SpecimenId } from '../types/chemistry';
 import { SPECIMEN_EXHIBITS } from '../data/specimenExhibits';
 import { PLAYABLE_WIDGET_META, PlayableWidgetId } from '../components/PlayableLabModal';
@@ -31,7 +31,7 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({
   onOpenSpecimen,
   onOpenPlayableWidget,
 }) => {
-  const [filter, setFilter] = useState<'all' | 'foundation' | 'studios' | 'widgets'>('all');
+  const [filter, setFilter] = useState<'all' | 'structure' | 'foundation' | 'studios' | 'widgets'>('all');
 
   return (
     <div className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-24 lg:pb-14 space-y-6">
@@ -39,28 +39,29 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({
       <div className="space-y-2">
         <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F2EFEA] dark:bg-[#1C1E24] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
           <FlaskConical className="w-3.5 h-3.5 text-[#047857] dark:text-emerald-400" />
-          <span>23 Interactive Chemistry Simulators</span>
+          <span>26 Interactive Chemistry Simulators</span>
         </span>
         <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#1A1918] dark:text-[#F5F3EF]">
           Interactive 2D &amp; 3D Chemistry Labs
         </h1>
         <p className="text-sm text-stone-600 dark:text-stone-300 max-w-2xl">
-          Launch Bohr-shell valency detectors, Lewis formal-charge simulators, Three.js molecular studios, Nernst cells, and CBSE Class IX–X hands-on micro-widgets.
+          Launch Rutherford scattering, Millikan’s oil drop, photoelectric effect, Bohr-shell valency detectors, Lewis formal-charge simulators, Three.js molecular studios, and CBSE Class IX–X micro-widgets.
         </p>
       </div>
 
       {/* Filter Pills */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
         {[
-          { id: 'all', label: 'All Simulators (23)' },
-          { id: 'foundation', label: 'New · Foundation (2)' },
+          { id: 'all', label: 'All Simulators (26)' },
+          { id: 'structure', label: 'New · Class XI Ch 2 (3)' },
+          { id: 'foundation', label: 'Foundation (2)' },
           { id: 'studios', label: '3D & Full Studios (8)' },
           { id: 'widgets', label: 'Class IX–X Micro-Labs (13)' },
         ].map((tab) => (
           <button
             key={tab.id}
             type="button"
-            onClick={() => setFilter(tab.id as 'all' | 'foundation' | 'studios' | 'widgets')}
+            onClick={() => setFilter(tab.id as 'all' | 'structure' | 'foundation' | 'studios' | 'widgets')}
             className={`min-h-[42px] px-4 py-2 rounded-full text-xs font-semibold border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
               filter === tab.id
                 ? 'bg-[#1A1918] text-white border-[#1A1918] dark:bg-[#F5F3EF] dark:text-[#121316]'
@@ -71,6 +72,116 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({
           </button>
         ))}
       </div>
+
+      {/* New Phase 2: Class XI Chapter 2 (Structure of Atom) Interactive Labs */}
+      {(filter === 'all' || filter === 'structure') && (
+        <section className="space-y-3.5">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#9A4B16] dark:text-amber-300 font-semibold">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>New · Class XI · Ch 2 · Structure of Atom</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Link
+              to="/labs/rutherford-scattering"
+              className="group rounded-[26px] bg-gradient-to-br from-[#FFF9F2] via-[#FEF3E7] to-[#FCE9D4] dark:from-[#231910] dark:via-[#1E160F] dark:to-[#19120C] border border-[#F1D5B5] dark:border-[#533822] hover:border-[#D97706] dark:hover:border-amber-400 p-5 flex flex-col justify-between gap-4 transition-colors"
+            >
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-[#2F2116] border border-[#F1D5B5] dark:border-[#533822] text-[10px] font-mono font-bold text-[#9A4B16] dark:text-amber-300">
+                    Class XI · Ch 2
+                  </span>
+                  <span className="text-[10.5px] font-mono text-stone-600 dark:text-stone-300">
+                    Structure of Atom
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <span className="w-9 h-9 rounded-full bg-[#D97706]/15 dark:bg-amber-400/20 text-[#9A4B16] dark:text-amber-300 flex items-center justify-center shrink-0">
+                    <Crosshair className="w-4 h-4" />
+                  </span>
+                  <h2 className="text-base sm:text-lg font-display font-bold text-[#1A1918] dark:text-[#F5F3EF] group-hover:text-[#9A4B16] dark:group-hover:text-amber-300 transition-colors">
+                    Rutherford Gold-Foil Scattering Lab
+                  </h2>
+                </div>
+                <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+                  Exact Coulomb hyperbolic α-scattering, closest approach r₀ caliper, Rutherford vs. Thomson comparison, and 1911 ZnS screen scintillation counter.
+                </p>
+              </div>
+              <div className="flex items-center justify-between pt-2.5 border-t border-[#F1D5B5] dark:border-[#533822] text-xs font-semibold text-[#9A4B16] dark:text-amber-300">
+                <span>Launch Scattering Lab</span>
+                <span className="w-8 h-8 rounded-full bg-[#D97706] text-white dark:bg-amber-400 dark:text-[#121316] flex items-center justify-center">
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              to="/labs/millikan-oil-drop"
+              className="group rounded-[26px] bg-gradient-to-br from-[#F7FAFF] via-[#EFF6FF] to-[#E6F0FD] dark:from-[#131B26] dark:via-[#121923] dark:to-[#10161F] border border-[#BFDBFE] dark:border-[#2C4A70] hover:border-[#1D4ED8] dark:hover:border-[#60A5FA] p-5 flex flex-col justify-between gap-4 transition-colors"
+            >
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-[#192838] border border-[#BFDBFE] dark:border-[#2C4A70] text-[10px] font-mono font-bold text-[#1D4ED8] dark:text-[#93C5FD]">
+                    Class XI · Ch 2
+                  </span>
+                  <span className="text-[10.5px] font-mono text-stone-600 dark:text-stone-300">
+                    Structure of Atom
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <span className="w-9 h-9 rounded-full bg-[#1D4ED8]/12 dark:bg-[#60A5FA]/20 text-[#1D4ED8] dark:text-[#93C5FD] flex items-center justify-center shrink-0">
+                    <Droplets className="w-4 h-4" />
+                  </span>
+                  <h2 className="text-base sm:text-lg font-display font-bold text-[#1A1918] dark:text-[#F5F3EF] group-hover:text-[#1D4ED8] dark:group-hover:text-[#93C5FD] transition-colors">
+                    Millikan’s Oil Drop Experiment
+                  </h2>
+                </div>
+                <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+                  Balance mg and Fₑ = qE with X-ray ionizer pulses, log suspended droplets, and uncover charge quantization (q = ne, e = 1.602 × 10⁻¹⁹ C).
+                </p>
+              </div>
+              <div className="flex items-center justify-between pt-2.5 border-t border-[#C9DCF0] dark:border-[#2C4663] text-xs font-semibold text-[#1D4ED8] dark:text-[#93C5FD]">
+                <span>Launch Oil Drop Lab</span>
+                <span className="w-8 h-8 rounded-full bg-[#1D4ED8] text-white dark:bg-[#60A5FA] dark:text-[#121316] flex items-center justify-center">
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              to="/labs/photoelectric-effect"
+              className="group rounded-[26px] bg-gradient-to-br from-[#FAF8FF] via-[#F5F3FF] to-[#EDE9FE] dark:from-[#1E152E] dark:via-[#1A1326] dark:to-[#151020] border border-[#DDD6FE] dark:border-[#4C3275] hover:border-[#6D28D9] dark:hover:border-violet-400 p-5 flex flex-col justify-between gap-4 transition-colors"
+            >
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-[#241938] border border-[#DDD6FE] dark:border-[#4C3275] text-[10px] font-mono font-bold text-[#6D28D9] dark:text-violet-300">
+                    Class XI · Ch 2
+                  </span>
+                  <span className="text-[10.5px] font-mono text-stone-600 dark:text-stone-300">
+                    Structure of Atom
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <span className="w-9 h-9 rounded-full bg-[#6D28D9]/12 dark:bg-violet-400/20 text-[#6D28D9] dark:text-violet-300 flex items-center justify-center shrink-0">
+                    <Sun className="w-4 h-4" />
+                  </span>
+                  <h2 className="text-base sm:text-lg font-display font-bold text-[#1A1918] dark:text-[#F5F3EF] group-hover:text-[#6D28D9] dark:group-hover:text-violet-300 transition-colors">
+                    Photoelectric Effect Lab
+                  </h2>
+                </div>
+                <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+                  Six NCERT Table 2.2 metals, spectrum-accurate UV–IR phototube, stopping potential −V₀ control, and synchronized Kₘₐₓ vs. ν and I vs. V graphs.
+                </p>
+              </div>
+              <div className="flex items-center justify-between pt-2.5 border-t border-[#DDD6FE] dark:border-[#4C3275] text-xs font-semibold text-[#6D28D9] dark:text-violet-300">
+                <span>Launch Photoelectric Lab</span>
+                <span className="w-8 h-8 rounded-full bg-[#6D28D9] text-white dark:bg-violet-400 dark:text-[#121316] flex items-center justify-center">
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </div>
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* New Foundation Interactive Labs (Phase 1 Upgrade) */}
       {(filter === 'all' || filter === 'foundation') && (

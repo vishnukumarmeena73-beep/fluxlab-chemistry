@@ -35,6 +35,15 @@ const LazyValencyChargeLab = React.lazy(() =>
 const LazyPolyatomicChargeLab = React.lazy(() =>
   import('./pages/PolyatomicChargeLab').then((m) => ({ default: m.PolyatomicChargeLab }))
 );
+const LazyRutherfordLab = React.lazy(() =>
+  import('./pages/RutherfordLab').then((m) => ({ default: m.RutherfordLab }))
+);
+const LazyMillikanLab = React.lazy(() =>
+  import('./pages/MillikanLab').then((m) => ({ default: m.MillikanLab }))
+);
+const LazyPhotoelectricLab = React.lazy(() =>
+  import('./pages/PhotoelectricLab').then((m) => ({ default: m.PhotoelectricLab }))
+);
 const LazySpecimenStudioModal = React.lazy(() =>
   import('./components/specimens/SpecimenStudioModal').then((m) => ({
     default: m.SpecimenStudioModal,
@@ -194,6 +203,18 @@ export default function App() {
               <Route
                 path="/labs/polyatomic-charges"
                 element={<LazyPolyatomicChargeLab />}
+              />
+              <Route
+                path="/labs/rutherford-scattering"
+                element={<LazyRutherfordLab />}
+              />
+              <Route
+                path="/labs/millikan-oil-drop"
+                element={<LazyMillikanLab />}
+              />
+              <Route
+                path="/labs/photoelectric-effect"
+                element={<LazyPhotoelectricLab />}
               />
               <Route
                 path="/atlas"

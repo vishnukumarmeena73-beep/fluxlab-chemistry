@@ -21,6 +21,9 @@ import {
   ArrowRight,
   Atom,
   Scale,
+  Crosshair,
+  Droplets,
+  Sun,
 } from 'lucide-react';
 import { ClassId, SpecimenId } from '../types/chemistry';
 import { getChaptersByClass, getWingMeta, WINGS_METADATA } from '../data/wingsIndex';
@@ -711,6 +714,39 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
                     </span>
                   </React.Fragment>
                 ))}
+              </div>
+            )}
+
+            {/* Quick-Launch Interactive Labs for Class XI · Chapter 2 (Structure of Atom) */}
+            {activeChapter.id === 'c11-ch2' && (
+              <div className="no-print mt-4 flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400 mr-1">
+                  Interactive Ch 2 Labs:
+                </span>
+                <Link
+                  to="/labs/rutherford-scattering"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#FEF3E7] dark:bg-[#2F2116] border border-[#F1D5B5] dark:border-[#533822] text-xs font-mono font-semibold text-[#9A4B16] dark:text-amber-300 hover:border-[#D97706] dark:hover:border-amber-400 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Crosshair className="w-3.5 h-3.5" />
+                  <span>Rutherford Scattering</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+                <Link
+                  to="/labs/millikan-oil-drop"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#EFF6FF] dark:bg-[#162235] border border-[#BFDBFE] dark:border-[#2C4A70] text-xs font-mono font-semibold text-[#1D4ED8] dark:text-[#93C5FD] hover:border-[#1D4ED8] dark:hover:border-[#60A5FA] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Droplets className="w-3.5 h-3.5" />
+                  <span>Millikan Oil Drop</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+                <Link
+                  to="/labs/photoelectric-effect"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#F5F3FF] dark:bg-[#241938] border border-[#DDD6FE] dark:border-[#4C3275] text-xs font-mono font-semibold text-[#6D28D9] dark:text-violet-300 hover:border-[#6D28D9] dark:hover:border-violet-400 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Sun className="w-3.5 h-3.5" />
+                  <span>Photoelectric Effect</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
               </div>
             )}
 
