@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import {
   AtomicModel,
+  BeamMode,
   EnergySnapshot,
   Rutherford3DHandle,
   Rutherford3DScene,
@@ -231,8 +232,10 @@ export const RutherfordLab: React.FC = () => {
   const [mode, setMode] = useState<RutherfordMode>('nucleus');
   const [targetId, setTargetId] = useState<TargetMetalId>('Au');
   const [model, setModel] = useState<AtomicModel>('rutherford');
+  const [beamMode, setBeamMode] = useState<BeamMode>('plane');
+  const [showGuideCurves, setShowGuideCurves] = useState<boolean>(true);
   const [kAlphaMeV, setKAlphaMeV] = useState<number>(5.5);
-  const [probeBFm, setProbeBFm] = useState<number>(60);
+  const [probeBFm, setProbeBFm] = useState<number>(32);
   const [detectorAngleDeg, setDetectorAngleDeg] = useState<number>(45);
   const [slowMo, setSlowMo] = useState<boolean>(false);
   const [showTrails, setShowTrails] = useState<boolean>(true);
@@ -399,7 +402,7 @@ export const RutherfordLab: React.FC = () => {
           Rutherford Gold-Foil Scattering Lab
         </h1>
         <p className="text-sm sm:text-base text-stone-600 dark:text-stone-300 max-w-3xl leading-relaxed">
-          Orbit freely in 360° around a metallic 3D nucleon cluster, a 3×3×2 gold crystal lattice, and the 1911 Geiger–Marsden apparatus. Compare Rutherford’s nuclear core against Thomson’s plum pudding model and fire precision slow-motion α-probes (He²⁺).
+          Watch a parallel beam of α-particles (He²⁺) bend along exact hyperbolic Coulomb paths around a tiny positive nucleus—or pass straight through Thomson’s diffuse sphere. Switch freely between the single-nucleus plane, 2-layer gold lattice, and 1911 Geiger–Marsden apparatus.
         </p>
       </header>
 
@@ -443,9 +446,9 @@ export const RutherfordLab: React.FC = () => {
       <div className="flex flex-wrap items-center gap-2">
         {(
           [
-            { id: 'nucleus', label: '1 · 3D Atomic Nucleus & Field', icon: Atom },
-            { id: 'lattice', label: '2 · 3D Gold Foil Crystal Lattice', icon: Grid3x3 },
-            { id: 'apparatus', label: '3 · 1911 3D Geiger–Marsden Apparatus', icon: Box },
+            { id: 'nucleus', label: '1 · Single Nucleus Scattering', icon: Atom },
+            { id: 'lattice', label: '2 · Gold Foil Lattice', icon: Grid3x3 },
+            { id: 'apparatus', label: '3 · 1911 Apparatus', icon: Box },
           ] as const
         ).map((tab) => {
           const Icon = tab.icon;
@@ -477,6 +480,8 @@ export const RutherfordLab: React.FC = () => {
             mode={mode}
             targetId={targetId}
             model={model}
+            beamMode={beamMode}
+            showGuideCurves={showGuideCurves}
             kAlphaMeV={kAlphaMeV}
             probeBFm={probeBFm}
             detectorAngleDeg={detectorAngleDeg}
@@ -638,73 +643,125 @@ export const RutherfordLab: React.FC = () => {
               />
             </div>
 
-            {/* Impact Parameter b */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="font-semibold text-stone-700 dark:text-stone-200">
-                  Impact Parameter b
-                </span>
-                <span className="font-bold text-[#DB2777] dark:text-pink-400 tabular-nums">
-                  {probeBFm} fm
-                </span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={150}
-                step={1}
-                value={probeBFm}
-                onChange={(e) => setProbeBFm(Number(e.target.value))}
-                aria-label="Impact parameter b in femtometres"
-                className="w-full accent-[#DB2777] dark:accent-pink-400"
-              />
-              <div className="grid grid-cols-2 gap-1.5">
-                {[0, 20, 60, 120].map((v) => (
+            {/* Beam Mode & Guide Curves (Mode 1 only) */}
+            {mode === 'nucleus' && (
+              <div className="space-y-2">
+                <div className="text-[10.5px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400 font-semibold">
+                  Beam Pattern
+                </div>
+                <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
                   <button
-                    key={v}
                     type="button"
-                    onClick={() => setProbeBFm(v)}
-                    className="px-2 py-1 rounded-lg bg-[#FAF8F6] dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] text-[10px] font-mono text-stone-700 dark:text-stone-300 hover:border-[#DB2777] cursor-pointer"
+                    onClick={() => {
+                      setBeamMode('plane');
+                      sceneRef.current?.resetParticles();
+                    }}
+                    className={`px-2.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${
+                      beamMode === 'plane'
+                        ? 'bg-[#EFF6FF] dark:bg-[#162235] border-[#BFDBFE] dark:border-[#2C4A70] text-[#1D4ED8] dark:text-[#93C5FD]'
+                        : 'bg-[#FAF8F6] dark:bg-[#121316] border-[#E5E0D8] dark:border-[#2E323B] text-stone-600 dark:text-stone-300'
+                    }`}
                   >
-                    {v === 0 ? 'Head-On 0' : `${v} fm`}
+                    Scattering Plane
                   </button>
-                ))}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBeamMode('cone');
+                      sceneRef.current?.resetParticles();
+                    }}
+                    className={`px-2.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${
+                      beamMode === 'cone'
+                        ? 'bg-[#EFF6FF] dark:bg-[#162235] border-[#BFDBFE] dark:border-[#2C4A70] text-[#1D4ED8] dark:text-[#93C5FD]'
+                        : 'bg-[#FAF8F6] dark:bg-[#121316] border-[#E5E0D8] dark:border-[#2E323B] text-stone-600 dark:text-stone-300'
+                    }`}
+                  >
+                    3D Cone
+                  </button>
+                </div>
+                <label className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#FAF8F6] dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-mono text-stone-700 dark:text-stone-300 cursor-pointer">
+                  <span>Show Guide Curves</span>
+                  <input
+                    type="checkbox"
+                    checked={showGuideCurves}
+                    onChange={(e) => setShowGuideCurves(e.target.checked)}
+                    className="accent-[#1D4ED8] dark:accent-[#60A5FA]"
+                  />
+                </label>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  if (mode !== 'nucleus') setMode('nucleus');
-                  window.setTimeout(() => sceneRef.current?.fireSingleProbe(), mode === 'nucleus' ? 0 : 80);
-                }}
-                className="w-full min-h-[40px] px-3 py-2 rounded-full bg-[#DB2777] text-white text-xs font-mono font-bold inline-flex items-center justify-center gap-1.5 hover:opacity-90 cursor-pointer"
-              >
-                <Zap className="w-3.5 h-3.5" />
-                <span>Fire Single α</span>
-              </button>
-            </div>
+            )}
 
-            {/* Detector Angle Slider (0°–170° physically clamped outside beam slit) */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="inline-flex items-center gap-1 font-semibold text-stone-700 dark:text-stone-200">
-                  <Compass className="w-3.5 h-3.5 text-[#047857] dark:text-emerald-400" />
-                  <span>Detector Angle θ</span>
-                </span>
-                <span className="font-bold text-[#047857] dark:text-emerald-400 tabular-nums">
-                  {detectorAngleDeg}°
-                </span>
+            {/* Impact Parameter b & Single-α Probe (Mode 1 only) */}
+            {mode === 'nucleus' && (
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-mono">
+                  <span className="font-semibold text-stone-700 dark:text-stone-200">
+                    Impact Parameter b
+                  </span>
+                  <span className="font-bold text-[#DB2777] dark:text-pink-400 tabular-nums">
+                    {probeBFm} fm
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={150}
+                  step={1}
+                  value={probeBFm}
+                  onChange={(e) => setProbeBFm(Number(e.target.value))}
+                  aria-label="Impact parameter b in femtometres"
+                  className="w-full accent-[#DB2777] dark:accent-pink-400"
+                />
+                <div className="grid grid-cols-2 gap-1.5">
+                  {[0, 20, 60, 120].map((v) => (
+                    <button
+                      key={v}
+                      type="button"
+                      onClick={() => setProbeBFm(v)}
+                      className="px-2 py-1 rounded-lg bg-[#FAF8F6] dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] text-[10px] font-mono text-stone-700 dark:text-stone-300 hover:border-[#DB2777] cursor-pointer"
+                    >
+                      {v === 0 ? 'Head-On 0' : `${v} fm`}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => sceneRef.current?.fireSingleProbe()}
+                  className="w-full min-h-[40px] px-3 py-2 rounded-full bg-[#DB2777] text-white text-xs font-mono font-bold inline-flex items-center justify-center gap-1.5 hover:opacity-90 cursor-pointer"
+                >
+                  <Zap className="w-3.5 h-3.5" />
+                  <span>Fire Single α</span>
+                </button>
               </div>
-              <input
-                type="range"
-                min={0}
-                max={170}
-                step={1}
-                value={detectorAngleDeg}
-                onChange={(e) => setDetectorAngleDeg(Number(e.target.value))}
-                aria-label="Brass microscope detector angle in degrees"
-                className="w-full accent-[#047857] dark:accent-emerald-400"
-              />
-            </div>
+            )}
+
+            {/* Detector Angle Slider — Context-Aware: shown ONLY in Mode 3 (1911 Apparatus) */}
+            {mode === 'apparatus' && (
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-mono">
+                  <span className="inline-flex items-center gap-1 font-semibold text-stone-700 dark:text-stone-200">
+                    <Compass className="w-3.5 h-3.5 text-[#047857] dark:text-emerald-400" />
+                    <span>Detector Angle θ</span>
+                  </span>
+                  <span className="font-bold text-[#047857] dark:text-emerald-400 tabular-nums">
+                    {detectorAngleDeg}°
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={170}
+                  step={1}
+                  value={detectorAngleDeg}
+                  onChange={(e) => setDetectorAngleDeg(Number(e.target.value))}
+                  aria-label="Brass microscope detector angle in degrees"
+                  className="w-full accent-[#047857] dark:accent-emerald-400"
+                />
+                <p className="text-[10.5px] font-mono text-stone-500 dark:text-stone-400">
+                  Clamped 0°–170° to stay clear of the collimator slit.
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Playback, Speed, Trails & Audio */}
