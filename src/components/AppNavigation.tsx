@@ -37,7 +37,8 @@ export const AppNavigation: React.FC<AppNavigationProps> = ({
     if (tabId === 'home') return location.pathname === '/';
     if (tabId === 'classes')
       return location.pathname === '/classes' || location.pathname.startsWith('/wing/');
-    if (tabId === 'labs') return location.pathname === '/labs';
+    if (tabId === 'labs')
+      return location.pathname === '/labs' || location.pathname.startsWith('/labs/');
     if (tabId === 'atlas') return location.pathname === '/atlas';
     if (tabId === 'notes') return location.pathname === '/notes';
     return false;

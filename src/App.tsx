@@ -29,6 +29,12 @@ const LazyPeriodicAtlasPage = React.lazy(() =>
 const LazyPhysicalChemDojoPage = React.lazy(() =>
   import('./pages/PhysicalChemDojoPage').then((m) => ({ default: m.PhysicalChemDojoPage }))
 );
+const LazyValencyChargeLab = React.lazy(() =>
+  import('./pages/ValencyChargeLab').then((m) => ({ default: m.ValencyChargeLab }))
+);
+const LazyPolyatomicChargeLab = React.lazy(() =>
+  import('./pages/PolyatomicChargeLab').then((m) => ({ default: m.PolyatomicChargeLab }))
+);
 const LazySpecimenStudioModal = React.lazy(() =>
   import('./components/specimens/SpecimenStudioModal').then((m) => ({
     default: m.SpecimenStudioModal,
@@ -180,6 +186,14 @@ export default function App() {
                     onOpenPlayableWidget={(id) => setActivePlayableWidgetId(id)}
                   />
                 }
+              />
+              <Route
+                path="/labs/valency-charge"
+                element={<LazyValencyChargeLab />}
+              />
+              <Route
+                path="/labs/polyatomic-charges"
+                element={<LazyPolyatomicChargeLab />}
               />
               <Route
                 path="/atlas"
