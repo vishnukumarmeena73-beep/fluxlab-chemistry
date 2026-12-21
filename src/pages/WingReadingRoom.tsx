@@ -24,6 +24,7 @@ import {
   Crosshair,
   Droplets,
   Sun,
+  Orbit,
 } from 'lucide-react';
 import { ClassId, SpecimenId } from '../types/chemistry';
 import { getChaptersByClass, getWingMeta, WINGS_METADATA } from '../data/wingsIndex';
@@ -745,6 +746,14 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
                 >
                   <Sun className="w-3.5 h-3.5" />
                   <span>Photoelectric Effect</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+                <Link
+                  to="/labs/orbitals-3d"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#F0F9FF] dark:bg-[#0F2433] border border-[#BAE6FD] dark:border-[#1E4B63] text-xs font-mono font-semibold text-[#0369A1] dark:text-sky-300 hover:border-[#0284C7] dark:hover:border-sky-400 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Orbit className="w-3.5 h-3.5" />
+                  <span>3D Orbitals Studio</span>
                   <ArrowRight className="w-3 h-3" />
                 </Link>
               </div>

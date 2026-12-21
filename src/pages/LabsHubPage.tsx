@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, FlaskConical, Box, Sliders, Calculator, Atom, Sparkles, Scale, Crosshair, Droplets, Sun } from 'lucide-react';
+import { ArrowRight, FlaskConical, Box, Sliders, Calculator, Atom, Sparkles, Scale, Crosshair, Droplets, Sun, Orbit } from 'lucide-react';
 import { SpecimenId } from '../types/chemistry';
 import { SPECIMEN_EXHIBITS } from '../data/specimenExhibits';
 import { PLAYABLE_WIDGET_META, PlayableWidgetId } from '../components/PlayableLabModal';
@@ -39,21 +39,21 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({
       <div className="space-y-2">
         <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F2EFEA] dark:bg-[#1C1E24] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
           <FlaskConical className="w-3.5 h-3.5 text-[#047857] dark:text-emerald-400" />
-          <span>26 Interactive Chemistry Simulators</span>
+          <span>27 Interactive Chemistry Simulators</span>
         </span>
         <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#1A1918] dark:text-[#F5F3EF]">
           Interactive 2D &amp; 3D Chemistry Labs
         </h1>
         <p className="text-sm text-stone-600 dark:text-stone-300 max-w-2xl">
-          Launch Rutherford scattering, Millikan’s oil drop, photoelectric effect, Bohr-shell valency detectors, Lewis formal-charge simulators, Three.js molecular studios, and CBSE Class IX–X micro-widgets.
+          Launch 3D atomic orbitals, Rutherford scattering, Millikan’s oil drop, photoelectric effect, Bohr-shell valency detectors, Lewis formal-charge simulators, Three.js molecular studios, and CBSE Class IX–X micro-widgets.
         </p>
       </div>
 
       {/* Filter Pills */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
         {[
-          { id: 'all', label: 'All Simulators (26)' },
-          { id: 'structure', label: 'New · Class XI Ch 2 (3)' },
+          { id: 'all', label: 'All Simulators (27)' },
+          { id: 'structure', label: 'New · Class XI Ch 2 (4)' },
           { id: 'foundation', label: 'Foundation (2)' },
           { id: 'studios', label: '3D & Full Studios (8)' },
           { id: 'widgets', label: 'Class IX–X Micro-Labs (13)' },
@@ -80,7 +80,7 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({
             <Sparkles className="w-3.5 h-3.5" />
             <span>New · Class XI · Ch 2 · Structure of Atom</span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
               to="/labs/rutherford-scattering"
               className="group rounded-[26px] bg-gradient-to-br from-[#FFF9F2] via-[#FEF3E7] to-[#FCE9D4] dark:from-[#231910] dark:via-[#1E160F] dark:to-[#19120C] border border-[#F1D5B5] dark:border-[#533822] hover:border-[#D97706] dark:hover:border-amber-400 p-5 flex flex-col justify-between gap-4 transition-colors"
@@ -175,6 +175,39 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({
               <div className="flex items-center justify-between pt-2.5 border-t border-[#DDD6FE] dark:border-[#4C3275] text-xs font-semibold text-[#6D28D9] dark:text-violet-300">
                 <span>Launch Photoelectric Lab</span>
                 <span className="w-8 h-8 rounded-full bg-[#6D28D9] text-white dark:bg-violet-400 dark:text-[#121316] flex items-center justify-center">
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              to="/labs/orbitals-3d"
+              className="group rounded-[26px] bg-gradient-to-br from-[#F4FBFF] via-[#ECFEFF] to-[#E0F2FE] dark:from-[#0E1E28] dark:via-[#0F1B24] dark:to-[#0C161E] border border-[#BAE6FD] dark:border-[#1E4B63] hover:border-[#0284C7] dark:hover:border-sky-400 p-5 flex flex-col justify-between gap-4 transition-colors"
+            >
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-[#132938] border border-[#BAE6FD] dark:border-[#1E4B63] text-[10px] font-mono font-bold text-[#0369A1] dark:text-sky-300">
+                    Class XI · Ch 2 · 3D WebGL
+                  </span>
+                  <span className="text-[10.5px] font-mono text-stone-600 dark:text-stone-300">
+                    Structure of Atom
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <span className="w-9 h-9 rounded-full bg-[#0284C7]/12 dark:bg-sky-400/20 text-[#0369A1] dark:text-sky-300 flex items-center justify-center shrink-0">
+                    <Orbit className="w-4 h-4" />
+                  </span>
+                  <h2 className="text-base sm:text-lg font-display font-bold text-[#1A1918] dark:text-[#F5F3EF] group-hover:text-[#0369A1] dark:group-hover:text-sky-300 transition-colors">
+                    3D <span className="normal-case">s, p &amp; d</span> Atomic Orbitals Studio
+                  </h2>
+                </div>
+                <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+                  Exact real spherical harmonics, Monte-Carlo |ψ|² probability clouds, concentric octant cutaways, nodal planes/cones, radial plots, and e<sub>g</sub> / t<sub>2g</sub> CFT comparison.
+                </p>
+              </div>
+              <div className="flex items-center justify-between pt-2.5 border-t border-[#BAE6FD] dark:border-[#1E4B63] text-xs font-semibold text-[#0369A1] dark:text-sky-300">
+                <span>Launch 3D Orbitals Studio</span>
+                <span className="w-8 h-8 rounded-full bg-[#0284C7] text-white dark:bg-sky-400 dark:text-[#121316] flex items-center justify-center">
                   <ArrowRight className="w-4 h-4" />
                 </span>
               </div>

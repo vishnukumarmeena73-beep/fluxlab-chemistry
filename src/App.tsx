@@ -44,6 +44,9 @@ const LazyMillikanLab = React.lazy(() =>
 const LazyPhotoelectricLab = React.lazy(() =>
   import('./pages/PhotoelectricLab').then((m) => ({ default: m.PhotoelectricLab }))
 );
+const LazyOrbitals3DLab = React.lazy(() =>
+  import('./pages/Orbitals3DLab').then((m) => ({ default: m.Orbitals3DLab }))
+);
 const LazySpecimenStudioModal = React.lazy(() =>
   import('./components/specimens/SpecimenStudioModal').then((m) => ({
     default: m.SpecimenStudioModal,
@@ -215,6 +218,10 @@ export default function App() {
               <Route
                 path="/labs/photoelectric-effect"
                 element={<LazyPhotoelectricLab />}
+              />
+              <Route
+                path="/labs/orbitals-3d"
+                element={<LazyOrbitals3DLab />}
               />
               <Route
                 path="/atlas"
