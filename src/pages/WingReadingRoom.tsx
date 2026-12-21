@@ -26,6 +26,7 @@ import {
   Sun,
   Orbit,
   LineChart,
+  BatteryCharging,
 } from 'lucide-react';
 import { ClassId, SpecimenId } from '../types/chemistry';
 import { getChaptersByClass, getWingMeta, WINGS_METADATA } from '../data/wingsIndex';
@@ -755,6 +756,23 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
                 >
                   <Orbit className="w-3.5 h-3.5" />
                   <span>3D Orbitals Studio</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
+            )}
+
+            {/* Quick-Launch Interactive Lab for Class XII · Chapter 2 (Electrochemistry) */}
+            {activeChapter.id === 'c12-ch2' && (
+              <div className="no-print mt-4 flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400 mr-1">
+                  Interactive Ch 2 Lab:
+                </span>
+                <Link
+                  to="/labs/she-half-cell-emf"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#EFF6FF] dark:bg-[#162235] border border-[#BFDBFE] dark:border-[#2C4A70] text-xs font-mono font-semibold text-[#1D4ED8] dark:text-[#93C5FD] hover:border-[#1D4ED8] dark:hover:border-[#60A5FA] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <BatteryCharging className="w-3.5 h-3.5" />
+                  <span>SHE Half-Cell EMF &amp; Nernst Lab</span>
                   <ArrowRight className="w-3 h-3" />
                 </Link>
               </div>

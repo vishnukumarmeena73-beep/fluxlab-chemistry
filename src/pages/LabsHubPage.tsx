@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, FlaskConical, Box, Sliders, Calculator, Atom, Sparkles, Scale, Crosshair, Droplets, Sun, Orbit, LineChart } from 'lucide-react';
+import { ArrowRight, FlaskConical, Box, Sliders, Calculator, Atom, Sparkles, Scale, Crosshair, Droplets, Sun, Orbit, LineChart, BatteryCharging } from 'lucide-react';
 import { SpecimenId } from '../types/chemistry';
 import { SPECIMEN_EXHIBITS } from '../data/specimenExhibits';
 import { PLAYABLE_WIDGET_META, PlayableWidgetId } from '../components/PlayableLabModal';
@@ -39,21 +39,21 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({
       <div className="space-y-2">
         <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F2EFEA] dark:bg-[#1C1E24] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
           <FlaskConical className="w-3.5 h-3.5 text-[#047857] dark:text-emerald-400" />
-          <span>28 Interactive Chemistry Simulators</span>
+          <span>29 Interactive Chemistry Simulators</span>
         </span>
         <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#1A1918] dark:text-[#F5F3EF]">
           Interactive 2D &amp; 3D Chemistry Labs
         </h1>
         <p className="text-sm text-stone-600 dark:text-stone-300 max-w-2xl">
-          Launch Chemical Kinetics graph drills, 3D atomic orbitals, Rutherford scattering, Millikan’s oil drop, photoelectric effect, Bohr-shell valency detectors, Lewis formal-charge simulators, Three.js molecular studios, and CBSE Class IX–X micro-widgets.
+          Launch SHE electrochemistry &amp; Nernst labs, Chemical Kinetics graph drills, 3D atomic orbitals, Rutherford scattering, Millikan’s oil drop, photoelectric effect, Bohr-shell valency detectors, Lewis formal-charge simulators, Three.js molecular studios, and CBSE Class IX–X micro-widgets.
         </p>
       </div>
 
       {/* Filter Pills */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
         {[
-          { id: 'all', label: 'All Simulators (28)' },
-          { id: 'kinetics', label: 'New · Class XII Ch 3 (1)' },
+          { id: 'all', label: 'All Simulators (29)' },
+          { id: 'kinetics', label: 'New · Class XII Ch 2–3 (2)' },
           { id: 'structure', label: 'Class XI Ch 2 (4)' },
           { id: 'foundation', label: 'Foundation (2)' },
           { id: 'studios', label: '3D & Full Studios (8)' },
@@ -74,20 +74,53 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({
         ))}
       </div>
 
-      {/* New Phase 4A: Class XII Chapter 3 (Chemical Kinetics) Graph-Based Lab */}
+      {/* New Phase 4A & 4B: Class XII Chapters 2 & 3 Interactive Labs */}
       {(filter === 'all' || filter === 'kinetics') && (
         <section className="space-y-3.5">
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#047857] dark:text-emerald-400 font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>New · Class XII · Ch 3 · Chemical Kinetics</span>
+            <span>New · Class XII · Ch 2 &amp; Ch 3 · Physical Chemistry</span>
           </div>
-          <Link
-            to="/labs/chemical-kinetics-graphs"
-            className="group block rounded-[26px] bg-gradient-to-br from-[#F3FDF8] via-[#ECFDF5] to-[#E0F5EC] dark:from-[#0F211B] dark:via-[#101C18] dark:to-[#0C1613] border border-[#A7F3D0] dark:border-[#245746] hover:border-[#047857] dark:hover:border-emerald-400 p-5 sm:p-6 transition-colors"
-          >
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="space-y-2.5 max-w-3xl">
-                <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Link
+              to="/labs/she-half-cell-emf"
+              className="group rounded-[26px] bg-gradient-to-br from-[#F4F8FF] via-[#EFF6FF] to-[#E5EEFD] dark:from-[#101B2C] dark:via-[#111926] dark:to-[#0E1520] border border-[#BFDBFE] dark:border-[#2C4A70] hover:border-[#1D4ED8] dark:hover:border-[#60A5FA] p-5 flex flex-col justify-between gap-4 transition-colors"
+            >
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-[#192838] border border-[#BFDBFE] dark:border-[#2C4A70] text-[10px] font-mono font-bold text-[#1D4ED8] dark:text-[#93C5FD]">
+                    Class XII · Ch 2 · SHE &amp; Nernst Lab
+                  </span>
+                  <span className="text-[10.5px] font-mono text-stone-600 dark:text-stone-300">
+                    Electrochemistry
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <span className="w-9 h-9 rounded-full bg-[#1D4ED8]/12 dark:bg-[#60A5FA]/20 text-[#1D4ED8] dark:text-[#93C5FD] flex items-center justify-center shrink-0">
+                    <BatteryCharging className="w-4 h-4" />
+                  </span>
+                  <h2 className="text-base sm:text-lg font-display font-bold text-[#1A1918] dark:text-[#F5F3EF] group-hover:text-[#1D4ED8] dark:group-hover:text-[#93C5FD] transition-colors">
+                    Electrochemistry SHE Half-Cell EMF Lab
+                  </h2>
+                </div>
+                <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+                  10 NCERT Table 2.1 half-cells vs. Standard Hydrogen Electrode (SHE), animated H₂ bubbling, e⁻ flow &amp; salt-bridge ion migration, galvanic cell builder, Nernst sliders, and 10 board EMF problems.
+                </p>
+              </div>
+              <div className="flex items-center justify-between pt-2.5 border-t border-[#C9DCF0] dark:border-[#2C4663] text-xs font-semibold text-[#1D4ED8] dark:text-[#93C5FD]">
+                <span>Launch SHE EMF Lab</span>
+                <span className="w-8 h-8 rounded-full bg-[#1D4ED8] text-white dark:bg-[#60A5FA] dark:text-[#121316] flex items-center justify-center">
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              to="/labs/chemical-kinetics-graphs"
+              className="group rounded-[26px] bg-gradient-to-br from-[#F3FDF8] via-[#ECFDF5] to-[#E0F5EC] dark:from-[#0F211B] dark:via-[#101C18] dark:to-[#0C1613] border border-[#A7F3D0] dark:border-[#245746] hover:border-[#047857] dark:hover:border-emerald-400 p-5 flex flex-col justify-between gap-4 transition-colors"
+            >
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-[#152D25] border border-[#A7F3D0] dark:border-[#245746] text-[10px] font-mono font-bold text-[#047857] dark:text-emerald-300">
                     Class XII · Ch 3 · Graph Studio + 12 Qs
                   </span>
@@ -99,22 +132,22 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({
                   <span className="w-9 h-9 rounded-full bg-[#047857]/12 dark:bg-emerald-400/20 text-[#047857] dark:text-emerald-300 flex items-center justify-center shrink-0">
                     <LineChart className="w-4 h-4" />
                   </span>
-                  <h2 className="text-lg sm:text-xl font-display font-bold text-[#1A1918] dark:text-[#F5F3EF] group-hover:text-[#047857] dark:group-hover:text-emerald-300 transition-colors">
+                  <h2 className="text-base sm:text-lg font-display font-bold text-[#1A1918] dark:text-[#F5F3EF] group-hover:text-[#047857] dark:group-hover:text-emerald-300 transition-colors">
                     Chemical Kinetics Graph-Based Lab &amp; Exam Drill
                   </h2>
                 </div>
-                <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
                   Zero vs. first-order rate &amp; half-life plots with tangent calipers, draggable Arrhenius slope triangles, catalyst energy profiles, normalized Maxwell–Boltzmann curves, and 12 interactive CBSE graph-reading problems.
                 </p>
               </div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#047857] dark:text-emerald-300 shrink-0">
+              <div className="flex items-center justify-between pt-2.5 border-t border-[#A7F3D0] dark:border-[#245746] text-xs font-semibold text-[#047857] dark:text-emerald-300">
                 <span>Launch Graph Studio</span>
                 <span className="w-8 h-8 rounded-full bg-[#047857] text-white dark:bg-emerald-400 dark:text-[#121316] flex items-center justify-center">
                   <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
-            </div>
-          </Link>
+            </Link>
+          </div>
         </section>
       )}
 

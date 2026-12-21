@@ -52,6 +52,9 @@ const LazyChemicalKineticsGraphsLab = React.lazy(() =>
     default: m.ChemicalKineticsGraphsLab,
   }))
 );
+const LazySheHalfCellLab = React.lazy(() =>
+  import('./pages/SheHalfCellLab').then((m) => ({ default: m.SheHalfCellLab }))
+);
 const LazySpecimenStudioModal = React.lazy(() =>
   import('./components/specimens/SpecimenStudioModal').then((m) => ({
     default: m.SpecimenStudioModal,
@@ -231,6 +234,10 @@ export default function App() {
               <Route
                 path="/labs/chemical-kinetics-graphs"
                 element={<LazyChemicalKineticsGraphsLab />}
+              />
+              <Route
+                path="/labs/she-half-cell-emf"
+                element={<LazySheHalfCellLab />}
               />
               <Route
                 path="/atlas"
