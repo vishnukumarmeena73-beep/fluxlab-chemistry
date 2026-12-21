@@ -624,99 +624,272 @@ interface ElectrodeOption {
   n: number;
 }
 
-const ELECTRODES: ElectrodeOption[] = [
-  { id: 'Mg', label: 'Mg²⁺ / Mg', ionLatex: '\\text{Mg}^{2+}', e0: -2.36, n: 2 },
-  { id: 'Zn', label: 'Zn²⁺ / Zn', ionLatex: '\\text{Zn}^{2+}', e0: -0.76, n: 2 },
-  { id: 'Fe', label: 'Fe²⁺ / Fe', ionLatex: '\\text{Fe}^{2+}', e0: -0.44, n: 2 },
-  { id: 'Cu', label: 'Cu²⁺ / Cu', ionLatex: '\\text{Cu}^{2+}', e0: +0.34, n: 2 },
-  { id: 'Ag', label: 'Ag⁺ / Ag (2e⁻ basis)', ionLatex: '\\text{Ag}^+', e0: +0.8, n: 2 },
+const ELECTRODES: Array<{
+  id: string;
+  label: string;
+  ionSymbol: string;
+  e0: number;
+  n: number;
+  solutionFillLight: string;
+  solutionFillDark: string;
+  electrodeFill: string;
+}> = [
+  { id: 'Mg', label: 'Mg²⁺ / Mg', ionSymbol: 'Mg²⁺', e0: -2.36, n: 2, solutionFillLight: 'rgba(226, 232, 240, 0.42)', solutionFillDark: 'rgba(148, 163, 184, 0.16)', electrodeFill: '#9CA3AF' },
+  { id: 'Zn', label: 'Zn²⁺ / Zn', ionSymbol: 'Zn²⁺', e0: -0.76, n: 2, solutionFillLight: 'rgba(219, 234, 254, 0.36)', solutionFillDark: 'rgba(148, 163, 184, 0.18)', electrodeFill: '#78716C' },
+  { id: 'Fe', label: 'Fe²⁺ / Fe', ionSymbol: 'Fe²⁺', e0: -0.44, n: 2, solutionFillLight: 'rgba(187, 247, 208, 0.48)', solutionFillDark: 'rgba(52, 211, 153, 0.22)', electrodeFill: '#6B7280' },
+  { id: 'Cu', label: 'Cu²⁺ / Cu', ionSymbol: 'Cu²⁺', e0: 0.34, n: 2, solutionFillLight: 'rgba(56, 189, 248, 0.40)', solutionFillDark: 'rgba(14, 165, 233, 0.30)', electrodeFill: '#B45309' },
+  { id: 'Ag', label: 'Ag⁺ / Ag', ionSymbol: 'Ag⁺', e0: 0.8, n: 1, solutionFillLight: 'rgba(226, 232, 240, 0.45)', solutionFillDark: 'rgba(203, 213, 225, 0.20)', electrodeFill: '#CBD5E1' },
 ];
+
+function eqGcd(a: number, b: number): number {
+  let x = Math.abs(a);
+  let y = Math.abs(b);
+  while (y !== 0) {
+    const t = y;
+    y = x % y;
+    x = t;
+  }
+  return x || 1;
+}
+
+function fmtSignedNum(val: number, decimals = 2): string {
+  const abs = Math.abs(val).toFixed(decimals);
+  if (Math.abs(val) < Math.pow(10, -(decimals + 1))) return (0).toFixed(decimals);
+  return val < 0 ? `−${abs}` : `+${abs}`;
+}
 
 export const GalvanicCellSimulator: React.FC = () => {
   const [anodeId, setAnodeId] = useState<string>('Zn');
   const [cathodeId, setCathodeId] = useState<string>('Cu');
   const [concAnode, setConcAnode] = useState<number>(0.1);
   const [concCathode, setConcCathode] = useState<number>(1.0);
+  const [ePhase, setEPhase] = useState<number>(0);
 
   const anode = ELECTRODES.find((e) => e.id === anodeId) || ELECTRODES[1];
   const cathode = ELECTRODES.find((e) => e.id === cathodeId) || ELECTRODES[3];
 
+  // Exact stoichiometric Nernst parameters
+  const nTotal = (anode.n * cathode.n) / eqGcd(anode.n, cathode.n);
+  const aPow = nTotal / anode.n; // exponent on [Anode ion]
+  const cPow = nTotal / cathode.n; // exponent on [Cathode ion]
+
   const e0Cell = cathode.e0 - anode.e0;
-  const qRatio = concAnode / Math.max(0.001, concCathode);
-  const eCell = e0Cell - (0.0591 / 2) * Math.log10(qRatio);
-  const deltaG = -2 * 96485 * eCell / 1000; // kJ/mol
+  const qRatio = Math.pow(concAnode, aPow) / Math.pow(Math.max(0.001, concCathode), cPow);
+  const eCell = e0Cell - (0.0591 / nTotal) * Math.log10(Math.max(1e-9, qRatio));
+  const deltaG = (-nTotal * 96485 * eCell) / 1000; // kJ mol⁻¹
+  const isNonSpontaneous = anode.id === cathode.id || eCell <= 0.0005;
+
+  // Animate glowing e⁻ beads along the external wire
+  useEffect(() => {
+    if (anode.id === cathode.id || Math.abs(eCell) < 0.005) return;
+    let rafId = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      setEPhase((p) => (p + dt * 0.34) % 1);
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [anode.id, cathode.id, eCell]);
+
+  const eFlowRight = eCell >= 0;
+  const wirePts: Array<[number, number]> = [
+    [136, 152],
+    [136, 66],
+    [252, 66],
+    [308, 66],
+    [424, 66],
+    [424, 152],
+  ];
+  const sampleWirePt = (tNorm: number): [number, number] => {
+    const lens: number[] = [];
+    let total = 0;
+    for (let i = 1; i < wirePts.length; i++) {
+      const d = Math.hypot(wirePts[i][0] - wirePts[i - 1][0], wirePts[i][1] - wirePts[i - 1][1]);
+      lens.push(d);
+      total += d;
+    }
+    let rem = Math.max(0, Math.min(1, tNorm)) * total;
+    for (let i = 0; i < lens.length; i++) {
+      if (rem <= lens[i] || i === lens.length - 1) {
+        const f = lens[i] > 0 ? rem / lens[i] : 0;
+        return [
+          wirePts[i][0] + (wirePts[i + 1][0] - wirePts[i][0]) * f,
+          wirePts[i][1] + (wirePts[i + 1][1] - wirePts[i][1]) * f,
+        ];
+      }
+      rem -= lens[i];
+    }
+    return wirePts[wirePts.length - 1];
+  };
+
+  const powSup = (p: number) => (p === 1 ? null : <sup>{p}</sup>);
+  const anodeOxHalf = `${anode.id} → ${anode.ionSymbol} + ${anode.n === 1 ? 'e⁻' : `${anode.n}e⁻`}`;
+  const cathodeRedHalf = `${cathode.ionSymbol} + ${cathode.n === 1 ? 'e⁻' : `${cathode.n}e⁻`} → ${cathode.id}`;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-6">
-        <div className="flex items-center justify-between mb-3">
+      <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-5 sm:p-6 flex flex-col justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400">
-            ELECTROCHEMICAL CELL SCHEMATIC &amp; SALT BRIDGE
+            Electrochemical Cell Schematic &amp; Salt Bridge
           </span>
-          <span className="font-mono text-xs font-semibold text-[#047857] dark:text-emerald-400">
-            <MathTex tex="E_{\text{cell}}" /> = {eCell >= 0 ? '+' : ''}
-            {eCell.toFixed(3)} V
+          <span
+            className={`font-mono text-xs font-bold tabular-nums ${
+              isNonSpontaneous ? 'text-[#B45309] dark:text-amber-300' : 'text-[#047857] dark:text-emerald-400'
+            }`}
+          >
+            E<sub>cell</sub> = {fmtSignedNum(eCell, 3)} V
           </span>
         </div>
 
-        <svg viewBox="0 0 420 230" className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B]">
-          {/* Voltmeter */}
-          <circle cx="210" cy="34" r="22" className="fill-[#FBF9F6] dark:fill-[#1B1D22] stroke-[#1D4ED8] dark:stroke-[#60A5FA]" strokeWidth="2" />
-          <text x="210" y="38" textAnchor="middle" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[11px] font-bold">
-            {eCell.toFixed(2)}V
+        {/* Clean Spaced 2D Galvanic Cell SVG (viewBox="0 0 560 320") */}
+        <svg
+          viewBox="0 0 560 320"
+          className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] rounded-xl select-none"
+          role="img"
+          aria-label="Spaced galvanic cell diagram with voltmeter, animated electron flow, U-tube salt bridge, and labeled half-reactions"
+        >
+          {/* Top External Wire (y = 66) */}
+          <polyline points="136,152 136,66 252,66" fill="none" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="2.4" strokeLinejoin="round" />
+          <polyline points="308,66 424,66 424,152" fill="none" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="2.4" strokeLinejoin="round" />
+
+          {/* Animated glowing yellow e⁻ beads */}
+          {anode.id !== cathode.id &&
+            Math.abs(eCell) >= 0.005 &&
+            [0, 0.25, 0.5, 0.75].map((off, idx) => {
+              const u = (ePhase + off) % 1;
+              const t = eFlowRight ? u : 1 - u;
+              const [bx, by] = sampleWirePt(t);
+              if (bx > 248 && bx < 312) return null;
+              return (
+                <g key={`eb-${idx}`}>
+                  <circle cx={bx} cy={by} r="6.5" fill="#FBBF24" fillOpacity="0.3" />
+                  <circle cx={bx} cy={by} r="3.6" fill="#F59E0B" stroke="#FEF3C7" strokeWidth="0.8" />
+                </g>
+              );
+            })}
+
+          {/* e⁻ flow label cleanly above wire (far left of voltmeter) */}
+          {anode.id !== cathode.id && Math.abs(eCell) >= 0.005 && (
+            <text x="150" y="44" textAnchor="middle" className="fill-[#B45309] dark:fill-amber-300 font-mono text-[10.5px] font-bold">
+              {eFlowRight ? 'e⁻ flow →' : '← e⁻ flow'}
+            </text>
+          )}
+
+          {/* Circular Digital Voltmeter centered at (280, 66), r = 28 */}
+          <circle
+            cx="280"
+            cy="66"
+            r="28"
+            className="fill-[#FBF9F6] dark:fill-[#1B1D22] stroke-[#1D4ED8] dark:stroke-[#60A5FA]"
+            strokeWidth="2.4"
+          />
+          <text
+            x="280"
+            y="64"
+            textAnchor="middle"
+            className={`font-mono text-[11px] font-bold ${
+              isNonSpontaneous ? 'fill-[#B45309] dark:fill-amber-300' : 'fill-[#1D4ED8] dark:fill-[#60A5FA]'
+            }`}
+          >
+            {fmtSignedNum(eCell, 2)} V
           </text>
-          {/* External Wire */}
-          <polyline points="105,80 105,34 188,34" fill="none" className="stroke-[#1A1918] dark:stroke-[#F5F3EF]" strokeWidth="1.8" />
-          <polyline points="232,34 315,34 315,80" fill="none" className="stroke-[#1A1918] dark:stroke-[#F5F3EF]" strokeWidth="1.8" />
-          <text x="142" y="25" className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[10px] font-semibold">
-            e⁻ flow →
+          <text x="280" y="77" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8px] font-semibold">
+            E(cell)
           </text>
 
-          {/* Left Beaker (Anode) */}
-          <rect x="55" y="105" width="105" height="95" fill="rgba(148, 163, 184, 0.18)" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="1.8" />
-          <rect x="92" y="75" width="24" height="100" fill="#78716C" className="stroke-stone-800 dark:stroke-stone-300" strokeWidth="1.5" />
-          <text x="104" y="192" textAnchor="middle" className="fill-stone-700 dark:fill-stone-200 font-mono text-[10px]">
-            Anode ({anode.id}) Oxidation
+          {/* Salt-bridge label centered in open gap at y = 114 (≥ 20px below voltmeter bottom 94) */}
+          <text x="280" y="114" textAnchor="middle" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[10px] font-bold">
+            {eFlowRight ? '← NO₃⁻   KNO₃ Salt Bridge   K⁺ →' : '← K⁺   KNO₃ Salt Bridge   NO₃⁻ →'}
           </text>
 
-          {/* Right Beaker (Cathode) */}
-          <rect x="260" y="105" width="105" height="95" fill="rgba(29, 78, 216, 0.16)" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="1.8" />
-          <rect x="304" y="75" width="24" height="100" fill="#C2410C" className="stroke-stone-800 dark:stroke-stone-300" strokeWidth="1.5" />
-          <text x="312" y="192" textAnchor="middle" className="fill-stone-700 dark:fill-stone-200 font-mono text-[10px]">
-            Cathode ({cathode.id}) Reduction
-          </text>
-
-          {/* inverted U-Tube Salt Bridge */}
+          {/* Inverted U-Tube Salt Bridge (top arch at y = 128, ≥ 34px below voltmeter bottom) */}
           <path
-            d="M142 155 L142 82 Q142 68 158 68 L262 68 Q278 68 278 82 L278 155"
+            d="M 192 232 L 192 142 Q 192 128 206 128 L 354 128 Q 368 128 368 142 L 368 232"
             fill="none"
             stroke="#047857"
-            strokeWidth="12"
-            strokeOpacity="0.28"
+            strokeWidth="16"
+            strokeOpacity="0.22"
+            strokeLinecap="round"
           />
           <path
-            d="M142 155 L142 82 Q142 68 158 68 L262 68 Q278 68 278 82 L278 155"
+            d="M 192 232 L 192 142 Q 192 128 206 128 L 354 128 Q 368 128 368 142 L 368 232"
             fill="none"
             stroke="#047857"
-            strokeWidth="1.5"
+            strokeWidth="1.8"
+            strokeLinecap="round"
           />
-          <text x="210" y="62" textAnchor="middle" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[10px] font-semibold">
-            ← NO₃⁻ · KNO₃ Salt Bridge · K⁺ →
+          {/* Cotton plugs */}
+          <rect x="184" y="226" width="16" height="8" rx="3" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="1" />
+          <rect x="360" y="226" width="16" height="8" rx="3" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="1" />
+
+          {/* Left Beaker (y = 158..264) */}
+          <rect x="74" y="182" width="144" height="82" rx="6" className="dark:hidden" fill={anode.solutionFillLight} />
+          <rect x="74" y="182" width="144" height="82" rx="6" className="hidden dark:block" fill={anode.solutionFillDark} />
+          <path d="M 74 158 L 74 260 Q 74 264 78 264 L 214 264 Q 218 264 218 260 L 218 158" fill="none" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="2.2" />
+          {/* Left Electrode */}
+          <rect x="122" y="148" width="28" height="96" rx="3" fill={anode.electrodeFill} className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="1.6" />
+          <text x="136" y="172" textAnchor="middle" fill="#0F172A" className="font-mono text-[10px] font-bold">
+            {anode.id}
+          </text>
+          {/* Polarity badge beside electrode top */}
+          <circle cx="104" cy="146" r="10" className="fill-amber-100 dark:fill-amber-900/60 stroke-amber-600 dark:stroke-amber-400" strokeWidth="1.2" />
+          <text x="104" y="150" textAnchor="middle" className="fill-amber-800 dark:fill-amber-200 font-mono text-[11px] font-bold">
+            {eFlowRight ? '−' : '+'}
+          </text>
+
+          {/* Right Beaker (y = 158..264) */}
+          <rect x="342" y="182" width="144" height="82" rx="6" className="dark:hidden" fill={cathode.solutionFillLight} />
+          <rect x="342" y="182" width="144" height="82" rx="6" className="hidden dark:block" fill={cathode.solutionFillDark} />
+          <path d="M 342 158 L 342 260 Q 342 264 346 264 L 482 264 Q 486 264 486 260 L 486 158" fill="none" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="2.2" />
+          {/* Right Electrode */}
+          <rect x="410" y="148" width="28" height="96" rx="3" fill={cathode.electrodeFill} className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="1.6" />
+          <text x="424" y="172" textAnchor="middle" fill="#0F172A" className="font-mono text-[10px] font-bold">
+            {cathode.id}
+          </text>
+          {/* Polarity badge beside electrode top */}
+          <circle cx="456" cy="146" r="10" className="fill-emerald-100 dark:fill-emerald-900/60 stroke-emerald-600 dark:stroke-emerald-400" strokeWidth="1.2" />
+          <text x="456" y="150" textAnchor="middle" className="fill-emerald-800 dark:fill-emerald-200 font-mono text-[11px] font-bold">
+            {eFlowRight ? '+' : '−'}
+          </text>
+
+          {/* Labels cleanly BELOW both beakers (zero beaker-wall overlap) */}
+          <text x="146" y="286" textAnchor="middle" className="fill-stone-800 dark:fill-stone-100 font-mono text-[11px] font-bold">
+            Anode ({anode.id}) · Oxidation
+          </text>
+          <text x="146" y="304" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[10px]">
+            {anodeOxHalf}
+          </text>
+
+          <text x="414" y="286" textAnchor="middle" className="fill-stone-800 dark:fill-stone-100 font-mono text-[11px] font-bold">
+            Cathode ({cathode.id}) · Reduction
+          </text>
+          <text x="414" y="304" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[10px]">
+            {cathodeRedHalf}
           </text>
         </svg>
 
-        <div className="mt-4 pt-3 border-t border-[#E7E4DF] dark:border-[#2E323B] text-xs font-mono flex flex-wrap items-center justify-between gap-2">
-          <span className="text-stone-500 dark:text-stone-400">IUPAC Cell Representation:</span>
+        {isNonSpontaneous && (
+          <div className="rounded-lg bg-[#FFFBEB] dark:bg-[#2B1F11] border border-[#FDE68A] dark:border-[#5D411E] px-3 py-2 text-[11px] font-mono font-semibold text-[#92400E] dark:text-amber-200">
+            Non-spontaneous as wired (E<sub>cell</sub> ≤ 0) — reverse electrodes for a spontaneous galvanic cell.
+          </div>
+        )}
+
+        <div className="pt-2.5 border-t border-[#E7E4DF] dark:border-[#2E323B] text-xs font-mono flex flex-wrap items-center justify-between gap-2">
+          <span className="text-stone-500 dark:text-stone-400">IUPAC Cell Notation:</span>
           <span className="font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
-            {anode.id}(s) | {anode.id}²⁺({concAnode} M) || {cathode.id}²⁺({concCathode} M) | {cathode.id}(s)
+            {anode.id}(s) | {anode.ionSymbol}({concAnode.toFixed(2)} M) || {cathode.ionSymbol}({concCathode.toFixed(2)} M) | {cathode.id}(s)
           </span>
         </div>
       </div>
 
-      <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-6 flex flex-col justify-between">
+      <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-5 sm:p-6 flex flex-col justify-between gap-4">
         <div className="space-y-4">
           <div className="text-xs font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400">
-            NERNST EQUATION PARAMETERS (298 K)
+            Nernst Equation Parameters (298 K)
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -725,11 +898,11 @@ export const GalvanicCellSimulator: React.FC = () => {
               <select
                 value={anodeId}
                 onChange={(e) => setAnodeId(e.target.value)}
-                className="w-full px-2.5 py-1.5 text-xs font-mono bg-[#FBF9F6] dark:bg-[#121316] text-[#1A1918] dark:text-[#F5F3EF] border border-[#E7E4DF] dark:border-[#2E323B]"
+                className="w-full px-2.5 py-1.5 text-xs font-mono bg-[#FBF9F6] dark:bg-[#121316] text-[#1A1918] dark:text-[#F5F3EF] border border-[#E7E4DF] dark:border-[#2E323B] rounded-lg"
               >
                 {ELECTRODES.map((el) => (
                   <option key={el.id} value={el.id}>
-                    {el.label} ({el.e0}V)
+                    {el.label} ({fmtSignedNum(el.e0, 2)} V)
                   </option>
                 ))}
               </select>
@@ -739,11 +912,11 @@ export const GalvanicCellSimulator: React.FC = () => {
               <select
                 value={cathodeId}
                 onChange={(e) => setCathodeId(e.target.value)}
-                className="w-full px-2.5 py-1.5 text-xs font-mono bg-[#FBF9F6] dark:bg-[#121316] text-[#1A1918] dark:text-[#F5F3EF] border border-[#E7E4DF] dark:border-[#2E323B]"
+                className="w-full px-2.5 py-1.5 text-xs font-mono bg-[#FBF9F6] dark:bg-[#121316] text-[#1A1918] dark:text-[#F5F3EF] border border-[#E7E4DF] dark:border-[#2E323B] rounded-lg"
               >
                 {ELECTRODES.map((el) => (
                   <option key={el.id} value={el.id}>
-                    {el.label} ({el.e0}V)
+                    {el.label} ({fmtSignedNum(el.e0, 2)} V)
                   </option>
                 ))}
               </select>
@@ -752,8 +925,8 @@ export const GalvanicCellSimulator: React.FC = () => {
 
           <div>
             <label className="flex justify-between text-xs font-mono text-stone-700 dark:text-stone-300 mb-1">
-              <span>[Anode Ion] Molarity:</span>
-              <span className="tabular-nums">{concAnode.toFixed(2)} M</span>
+              <span>[{anode.ionSymbol}] Molarity (Anode):</span>
+              <span className="tabular-nums font-semibold">{concAnode.toFixed(2)} M</span>
             </label>
             <input
               type="range"
@@ -768,8 +941,8 @@ export const GalvanicCellSimulator: React.FC = () => {
 
           <div>
             <label className="flex justify-between text-xs font-mono text-stone-700 dark:text-stone-300 mb-1">
-              <span>[Cathode Ion] Molarity:</span>
-              <span className="tabular-nums">{concCathode.toFixed(2)} M</span>
+              <span>[{cathode.ionSymbol}] Molarity (Cathode):</span>
+              <span className="tabular-nums font-semibold">{concCathode.toFixed(2)} M</span>
             </label>
             <input
               type="range"
@@ -785,135 +958,310 @@ export const GalvanicCellSimulator: React.FC = () => {
           <dl className="divide-y divide-[#E7E4DF] dark:divide-[#2E323B] border-y border-[#E7E4DF] dark:border-[#2E323B] text-xs font-mono">
             <div className="py-2 flex justify-between items-center">
               <dt className="text-stone-500 dark:text-stone-400">
-                Standard EMF (<MathTex tex="E^\circ_{\text{cell}}" />)
+                Standard EMF (E°<sub>cell</sub>)
               </dt>
-              <dd className="tabular-nums text-[#1A1918] dark:text-[#F5F3EF]">{e0Cell.toFixed(3)} V</dd>
+              <dd className="tabular-nums font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
+                {fmtSignedNum(e0Cell, 3)} V
+              </dd>
             </div>
             <div className="py-2 flex justify-between items-center">
               <dt className="text-stone-500 dark:text-stone-400">
-                Reaction Quotient (<MathTex tex="Q" />)
+                Reaction Quotient (Q, n = {nTotal})
               </dt>
-              <dd className="tabular-nums text-[#1A1918] dark:text-[#F5F3EF]">{qRatio.toFixed(3)}</dd>
+              <dd className="tabular-nums text-[#1A1918] dark:text-[#F5F3EF]">
+                {qRatio >= 100 ? qRatio.toFixed(0) : qRatio < 0.01 ? qRatio.toExponential(1).replace('-', '−') : qRatio.toFixed(3)}
+              </dd>
             </div>
             <div className="py-2 flex justify-between items-center">
               <dt className="text-stone-500 dark:text-stone-400">
-                Gibbs Energy (<MathTex tex="\Delta_r G" />)
+                Gibbs Energy (Δ<sub>r</sub>G)
               </dt>
-              <dd className="tabular-nums font-semibold text-[#1A1918] dark:text-[#F5F3EF]">{deltaG.toFixed(1)} kJ mol⁻¹</dd>
+              <dd className="tabular-nums font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
+                {fmtSignedNum(deltaG, 1)} kJ mol⁻¹
+              </dd>
             </div>
           </dl>
+
+          {/* Clean non-scrolling exact Nernst Formula */}
+          <div className="rounded-lg bg-[#F4F1EA] dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] px-3 py-2.5 text-[11.5px] font-mono text-[#1A1918] dark:text-[#F5F3EF] leading-relaxed">
+            <div>
+              E<sub>cell</sub> = E°<sub>cell</sub> − (0.0591 / {nTotal}) log<sub>10</sub> Q
+            </div>
+            <div className="text-stone-600 dark:text-stone-300 mt-0.5">
+              Q = [{anode.ionSymbol}]{powSup(aPow)} / [{cathode.ionSymbol}]{powSup(cPow)}
+            </div>
+          </div>
         </div>
 
-        <div className="pt-3 text-xs text-stone-600 dark:text-stone-400 overflow-x-auto">
-          <MathTex tex="E_{\text{cell}} = E^\circ_{\text{cell}} - \dfrac{0.059}{n}\log\dfrac{[\text{Anode}^{n+}]}{[\text{Cathode}^{n+}]}" />
-        </div>
+        <a
+          href="/chemistry/labs/she-half-cell-emf"
+          className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#1D4ED8] dark:text-[#60A5FA] hover:underline"
+        >
+          <span>Open Full SHE Half-Cell &amp; Nernst Lab →</span>
+        </a>
       </div>
     </div>
   );
 };
 
 // ============================================================================
-// 5. CHEMICAL KINETICS & ARRHENIUS ENERGY BARRIER
+// 5. CHEMICAL KINETICS & ARRHENIUS ENERGY BARRIER (EXACT CALIBRATION)
 // ============================================================================
+const R_KINETICS_KJ = 0.008314; // kJ mol⁻¹ K⁻¹
+const EA_REF_KJ = 65;
+const T_REF_K = 310;
+const K_REF_S = 0.05; // s⁻¹ at (65 kJ mol⁻¹, 310 K) → t₁/₂ = 13.9 s
+
+function evalCalibratedK(eaKj: number, tempK: number): number {
+  return K_REF_S * Math.exp(EA_REF_KJ / (R_KINETICS_KJ * T_REF_K) - eaKj / (R_KINETICS_KJ * tempK));
+}
+
+function fmtKineticsK(k: number): string {
+  if (k >= 100) return `${k.toPrecision(3)} s⁻¹`;
+  if (k >= 0.01) return `${k.toPrecision(3)} s⁻¹`;
+  return `${k.toExponential(2).replace('-', '−')} s⁻¹`;
+}
+
+function fmtHalfLife(tHalf: number): string {
+  if (tHalf >= 100) return `${tHalf.toFixed(0)} s`;
+  if (tHalf >= 1) return `${tHalf.toPrecision(3)} s`;
+  if (tHalf >= 0.01) return `${tHalf.toFixed(3)} s`;
+  return `${(tHalf * 1000).toPrecision(3)} ms`;
+}
+
 export const KineticsArrheniusLab: React.FC = () => {
-  const [activationEa, setActivationEa] = useState<number>(65); // kJ/mol
+  const [activationEa, setActivationEa] = useState<number>(65); // kJ mol⁻¹
   const [tempK, setTempK] = useState<number>(310); // K
   const [catalystActive, setCatalystActive] = useState<boolean>(false);
 
-  const effectiveEa = catalystActive ? Math.max(25, activationEa - 22) : activationEa;
-  // Scaled rate constant k for clear visual decay curve
-  const rateK = 1.8e4 * Math.exp(-effectiveEa / (0.008314 * tempK * 12));
-  const halfLife = 0.693 / Math.max(0.01, rateK);
+  const effectiveEa = catalystActive ? Math.max(20, activationEa - 6) : activationEa;
+  const kUncat = evalCalibratedK(activationEa, tempK);
+  const kActive = evalCalibratedK(effectiveEa, tempK);
+  const tHalfUncat = 0.693147 / kUncat;
+  const tHalfActive = 0.693147 / kActive;
 
-  // Concentration decay points [R](t) = [R]0 * e^(-kt)
-  const decayPoints: string[] = [];
-  for (let t = 0; t <= 10; t += 0.25) {
-    const conc = 1.0 * Math.exp(-rateK * t * 0.4);
-    const x = 40 + (t / 10) * 140;
-    const y = 175 - conc * 135;
-    decayPoints.push(`${x.toFixed(1)},${y.toFixed(1)}`);
-  }
+  // Auto-adapt time window so both decay curve & t₁/₂ stay crisply legible
+  const tMax = useMemo(() => {
+    const base = Math.max(60, Math.ceil((4 * tHalfUncat) / 10) * 10);
+    return Math.min(240, base);
+  }, [tHalfUncat]);
 
-  const peakUncatY = 170 - (activationEa / 100) * 130;
-  const peakCatY = 170 - (effectiveEa / 100) * 130;
+  // Build smooth 100-point exponential curves for Right SVG (viewBox 0 0 280 260)
+  const makeDecayPts = (kRate: number) => {
+    const pts: string[] = [];
+    for (let i = 0; i <= 100; i++) {
+      const t = (i / 100) * tMax;
+      const conc = Math.exp(-kRate * t);
+      const x = 44 + (t / tMax) * 214;
+      const y = 216 - conc * 172;
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    return pts.join(' ');
+  };
+
+  const decayActivePts = useMemo(() => makeDecayPts(kActive), [kActive, tMax]);
+  const decayUncatPts = useMemo(() => makeDecayPts(kUncat), [kUncat, tMax]);
+
+  // Left SVG coordinates (viewBox 0 0 280 260)
+  const yReact = 148;
+  const yProd = 192;
+  const peakUncatY = Math.max(36, yReact - ((activationEa - 20) / 80) * 102 - 14);
+  const peakCatY = Math.max(36, yReact - ((effectiveEa - 20) / 80) * 102 - 14);
+  const peakCtrlUncat = 2 * peakUncatY - (yReact + yProd) / 2;
+  const peakCtrlCat = 2 * peakCatY - (yReact + yProd) / 2;
+
+  const tHalfX = 44 + (Math.min(tMax, tHalfActive) / tMax) * 214;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-6">
-        <div className="text-xs font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-3">
-          REACTION COORDINATE PROFILE &amp; FIRST-ORDER DECAY [R] vs. t
+      <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-5 sm:p-6 flex flex-col justify-between gap-3">
+        <div className="text-xs font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400">
+          Reaction Coordinate Profile &amp; First-Order Decay{' '}
+          <span className="normal-case">[R] vs. t</span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {/* Potential Energy Barrier */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {/* LEFT SVG: Reaction Coordinate Energy Profile (viewBox 0 0 280 260) */}
           <svg
-            viewBox="0 0 210 200"
-            className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B]"
+            viewBox="0 0 280 260"
+            className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] rounded-xl select-none"
             role="img"
-            aria-label="Interactive reaction coordinate potential energy barrier showing uncatalysed and catalysed activation energy"
+            aria-label="Reaction coordinate potential energy barrier showing uncatalysed and catalysed pathways"
           >
-            <line x1="30" y1="20" x2="30" y2="180" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="1.2" />
-            <line x1="30" y1="180" x2="195" y2="180" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="1.2" />
-            {/* Uncatalyzed Curve */}
+            {/* Axes */}
+            <line x1="40" y1="224" x2="40" y2="26" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="1.5" />
+            <polygon points="40,19 36,27 44,27" className="fill-stone-500 dark:fill-stone-400" />
+            <line x1="40" y1="224" x2="264" y2="224" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="1.5" />
+
+            <text
+              x="16"
+              y="126"
+              textAnchor="middle"
+              transform="rotate(-90, 16, 126)"
+              className="fill-stone-500 dark:fill-stone-400 font-mono text-[9.5px] font-semibold"
+            >
+              Potential Energy ↑
+            </text>
+            <text x="152" y="246" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[9.5px] font-semibold">
+              Reaction Coordinate →
+            </text>
+
+            {/* Horizontal dashed Reactants & Products extensions */}
+            <line x1="44" y1={yReact} x2="252" y2={yReact} className="stroke-stone-300 dark:stroke-stone-700" strokeWidth="1" strokeDasharray="3 3" />
+            <line x1="186" y1={yProd} x2="252" y2={yProd} className="stroke-stone-300 dark:stroke-stone-700" strokeWidth="1" strokeDasharray="3 3" />
+
+            {/* Uncatalysed Curve */}
             <path
-              d={`M 35 135 L 65 135 Q 110 ${peakUncatY} 150 155 L 185 155`}
+              d={`M 44 ${yReact} L 92 ${yReact} Q 146 ${peakCtrlUncat.toFixed(1)} 200 ${yProd} L 252 ${yProd}`}
               fill="none"
-              className="stroke-stone-500 dark:stroke-stone-400"
-              strokeDasharray={catalystActive ? '4 3' : 'none'}
-              strokeWidth="2"
+              className={catalystActive ? 'stroke-slate-400 dark:stroke-slate-500' : 'stroke-[#1D4ED8] dark:stroke-[#60A5FA]'}
+              strokeWidth={catalystActive ? 1.8 : 2.6}
             />
-            {/* Catalyzed Curve */}
+
+            {/* Catalysed Pathway (dashed emerald) */}
             {catalystActive && (
               <path
-                d={`M 35 135 L 65 135 Q 110 ${peakCatY} 150 155 L 185 155`}
+                d={`M 44 ${yReact} L 92 ${yReact} Q 146 ${peakCtrlCat.toFixed(1)} 200 ${yProd} L 252 ${yProd}`}
                 fill="none"
                 className="stroke-[#047857] dark:stroke-emerald-400"
-                strokeWidth="2.4"
+                strokeWidth="2.6"
+                strokeDasharray="5 3"
               />
             )}
-            <text x="38" y="128" className="fill-stone-600 dark:fill-stone-300 font-mono text-[9px]">
+
+            {/* Vertical double-headed blue arrow for Eₐ (uncatalysed) */}
+            <line x1="138" y1={yReact - 5} x2="138" y2={peakUncatY + 12} stroke="#1D4ED8" strokeWidth="1.6" />
+            <polygon points={`138,${yReact - 1} 134.5,${yReact - 8} 141.5,${yReact - 8}`} fill="#1D4ED8" />
+            <polygon points={`138,${peakUncatY + 7} 134.5,${peakUncatY + 14} 141.5,${peakUncatY + 14}`} fill="#1D4ED8" />
+            <text x="131" y={(yReact + peakUncatY + 8) / 2} textAnchor="end" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[9.5px] font-bold">
+              E<tspan dy="2" fontSize="7">a</tspan>
+              <tspan dy="-2" />
+            </text>
+
+            {/* Shorter emerald Eₐ(cat) arrow when catalyst is ON */}
+            {catalystActive && (
+              <g>
+                <line x1="154" y1={yReact - 5} x2="154" y2={peakCatY + 12} stroke="#047857" strokeWidth="1.6" />
+                <polygon points={`154,${yReact - 1} 150.5,${yReact - 8} 157.5,${yReact - 8}`} fill="#047857" />
+                <polygon points={`154,${peakCatY + 7} 150.5,${peakCatY + 14} 157.5,${peakCatY + 14}`} fill="#047857" />
+                <text x="160" y={(yReact + peakCatY + 10) / 2} className="fill-[#047857] dark:fill-emerald-400 font-mono text-[8.5px] font-bold">
+                  E<tspan dy="2" fontSize="6.5">a</tspan>
+                  <tspan dy="-2">(cat)</tspan>
+                </text>
+              </g>
+            )}
+
+            {/* Vertical ΔH < 0 dimension bracket */}
+            <line x1="242" y1={yReact + 5} x2="242" y2={yProd - 5} stroke="#D97706" strokeWidth="1.7" />
+            <polygon points={`242,${yReact + 1} 238.5,${yReact + 8} 245.5,${yReact + 8}`} fill="#D97706" />
+            <polygon points={`242,${yProd - 1} 238.5,${yProd - 8} 245.5,${yProd - 8}`} fill="#D97706" />
+            <text x="236" y={(yReact + yProd) / 2 + 3} textAnchor="end" className="fill-[#B45309] dark:fill-amber-300 font-mono text-[8.5px] font-bold">
+              ΔH &lt; 0
+            </text>
+
+            {/* Cleanly placed Reactants & Products labels */}
+            <text x="68" y={yReact - 10} textAnchor="middle" className="fill-stone-700 dark:fill-stone-200 font-mono text-[9.5px] font-bold">
               Reactants
             </text>
-            <text x="145" y="170" className="fill-stone-600 dark:fill-stone-300 font-mono text-[9px]">
+            <text x="226" y={yProd + 16} textAnchor="middle" className="fill-stone-700 dark:fill-stone-200 font-mono text-[9.5px] font-bold">
               Products
-            </text>
-            <text x="58" y="28" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10px] font-semibold">
-              E<tspan dy="2" fontSize="7.5">a</tspan><tspan dy="-2"> = {effectiveEa} kJ mol</tspan><tspan dy="-3" fontSize="7">−1</tspan>
             </text>
           </svg>
 
-          {/* [R] vs Time First Order */}
+          {/* RIGHT SVG: First-Order Decay [R] vs. t (viewBox 0 0 280 260) */}
           <svg
-            viewBox="0 0 210 200"
-            className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B]"
+            viewBox="0 0 280 260"
+            className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] rounded-xl select-none"
             role="img"
-            aria-label="Interactive first-order concentration exponential decay curve"
+            aria-label="First-order exponential concentration decay curve showing half-life"
           >
-            <line x1="40" y1="20" x2="40" y2="175" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="1.2" />
-            <line x1="40" y1="175" x2="190" y2="175" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="1.2" />
-            <polyline fill="none" className="stroke-[#C2410C] dark:stroke-amber-400" strokeWidth="2.2" points={decayPoints.join(' ')} />
-            <text x="55" y="32" className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[10px] font-semibold">
-              [R]<tspan dy="2" fontSize="7.5">t</tspan><tspan dy="-2"> = [R]</tspan><tspan dy="2" fontSize="7.5">0</tspan><tspan dy="-2"> e</tspan><tspan dy="-3" fontSize="7.5">−kt</tspan>
+            {/* Grid lines */}
+            {[0, 0.5, 1.0].map((f) => {
+              const gy = 216 - f * 172;
+              return (
+                <g key={f}>
+                  <line x1="44" y1={gy} x2="258" y2={gy} className="stroke-stone-200 dark:stroke-stone-800" strokeWidth="1" />
+                  <text x="38" y={gy + 3.5} textAnchor="end" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8.5px]">
+                    {f === 1 ? '[R]₀' : f === 0.5 ? '½[R]₀' : '0'}
+                  </text>
+                </g>
+              );
+            })}
+            {[0, 0.5, 1.0].map((f) => {
+              const gx = 44 + f * 214;
+              return (
+                <g key={`x-${f}`}>
+                  <line x1={gx} y1="36" x2={gx} y2="216" className="stroke-stone-200 dark:stroke-stone-800" strokeWidth="1" />
+                  <text x={gx} y="230" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8.5px]">
+                    {Math.round(tMax * f)}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Axes */}
+            <line x1="44" y1="216" x2="44" y2="26" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="1.5" />
+            <polygon points="44,19 40,27 48,27" className="fill-stone-500 dark:fill-stone-400" />
+            <line x1="44" y1="216" x2="262" y2="216" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="1.5" />
+
+            <text x="151" y="248" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[9.5px] font-semibold">
+              Time t (s) →
             </text>
-            <text x="75" y="192" className="fill-stone-500 dark:fill-stone-400 font-mono text-[9px]">
-              Time (t) →
+
+            {/* Uncatalysed dashed ghost curve when Catalyst is ON */}
+            {catalystActive && (
+              <polyline
+                fill="none"
+                className="stroke-slate-400 dark:stroke-slate-500"
+                strokeWidth="1.8"
+                strokeDasharray="4 3"
+                points={decayUncatPts}
+              />
+            )}
+
+            {/* Active exponential decay curve */}
+            <polyline
+              fill="none"
+              className={catalystActive ? 'stroke-[#047857] dark:stroke-emerald-400' : 'stroke-[#C2410C] dark:stroke-amber-400'}
+              strokeWidth="2.5"
+              points={decayActivePts}
+            />
+
+            {/* Dashed half-life marker */}
+            {tHalfActive <= tMax && (
+              <g>
+                <line x1={tHalfX} y1={130} x2={tHalfX} y2={216} className="stroke-[#1D4ED8] dark:stroke-[#60A5FA]" strokeWidth="1.2" strokeDasharray="3 3" />
+                <circle cx={tHalfX} cy={130} r="3.8" className="fill-[#1D4ED8] dark:fill-[#60A5FA]" />
+                <text
+                  x={Math.min(252, tHalfX + 5)}
+                  y={124}
+                  textAnchor={tHalfX > 205 ? 'end' : 'start'}
+                  className="fill-[#1D4ED8] dark:fill-[#93C5FD] font-mono text-[8.5px] font-bold"
+                >
+                  t₁/₂ = {fmtHalfLife(tHalfActive)}
+                </text>
+              </g>
+            )}
+
+            <text x="252" y="34" textAnchor="end" className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[9.5px] font-bold">
+              [R](t) = [R]₀ e⁻ᵏᵗ
             </text>
           </svg>
         </div>
       </div>
 
-      <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-6 flex flex-col justify-between">
+      <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-5 sm:p-6 flex flex-col justify-between gap-4">
         <div className="space-y-4">
           <span className="text-xs font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400">
-            ARRHENIUS PARAMETERS
+            Arrhenius Parameters
           </span>
 
           <div>
             <label className="flex justify-between items-center text-xs font-mono mb-1 text-stone-700 dark:text-stone-300">
               <span>
-                Uncatalysed Activation Energy (<MathTex tex="E_a" />):
+                Uncatalysed Activation Energy (E<sub>a</sub>):
               </span>
-              <span className="font-semibold">{activationEa} kJ mol⁻¹</span>
+              <span className="font-semibold tabular-nums">{activationEa} kJ mol⁻¹</span>
             </label>
             <input
               type="range"
@@ -928,7 +1276,7 @@ export const KineticsArrheniusLab: React.FC = () => {
           <div>
             <label className="flex justify-between items-center text-xs font-mono mb-1 text-stone-700 dark:text-stone-300">
               <span>Absolute Temperature (T):</span>
-              <span className="font-semibold">
+              <span className="font-semibold tabular-nums">
                 {tempK} K ({(tempK - 273).toFixed(0)} °C)
               </span>
             </label>
@@ -945,36 +1293,48 @@ export const KineticsArrheniusLab: React.FC = () => {
           <button
             type="button"
             onClick={() => setCatalystActive((c) => !c)}
-            className={`w-full py-2 px-3 text-xs font-mono border transition-colors cursor-pointer ${
+            className={`w-full py-2.5 px-3 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
               catalystActive
                 ? 'bg-[#047857] text-white border-[#047857]'
                 : 'border-[#E7E4DF] dark:border-[#2E323B] text-stone-800 dark:text-stone-200 hover:border-[#047857]/60'
             }`}
           >
-            {catalystActive ? (
-              'Positive Catalyst Active (−22 kJ mol⁻¹ alternate pathway)'
-            ) : (
-              <>
-                Introduce Positive Catalyst (Lower <MathTex tex="E_a" />)
-              </>
-            )}
+            {catalystActive
+              ? 'Positive Catalyst Active (−6 kJ mol⁻¹ alternate pathway)'
+              : 'Introduce Positive Catalyst (Lower Eₐ by 6 kJ mol⁻¹)'}
           </button>
 
           <dl className="divide-y divide-[#E7E4DF] dark:divide-[#2E323B] border-y border-[#E7E4DF] dark:border-[#2E323B] text-xs font-mono">
             <div className="py-2 flex justify-between">
               <dt className="text-stone-500 dark:text-stone-400">Rate Constant (k)</dt>
-              <dd className="tabular-nums font-semibold text-[#1A1918] dark:text-[#F5F3EF]">{rateK.toFixed(3)} s⁻¹</dd>
+              <dd className="tabular-nums font-semibold text-[#1A1918] dark:text-[#F5F3EF]">{fmtKineticsK(kActive)}</dd>
             </div>
             <div className="py-2 flex justify-between">
               <dt className="text-stone-500 dark:text-stone-400">First-Order Half-Life (t₁/₂)</dt>
-              <dd className="tabular-nums text-[#1A1918] dark:text-[#F5F3EF]">{halfLife.toFixed(2)} s</dd>
+              <dd className="tabular-nums font-semibold text-[#1A1918] dark:text-[#F5F3EF]">{fmtHalfLife(tHalfActive)}</dd>
+            </div>
+            <div className="py-2 flex justify-between">
+              <dt className="text-stone-500 dark:text-stone-400">Effective Barrier (E<sub>a</sub>)</dt>
+              <dd className="tabular-nums text-[#047857] dark:text-emerald-400 font-semibold">{effectiveEa} kJ mol⁻¹</dd>
             </div>
           </dl>
+
+          {/* Clean non-scrolling formula box */}
+          <div className="rounded-lg bg-[#F4F1EA] dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] px-3 py-2.5 text-xs font-mono text-[#1A1918] dark:text-[#F5F3EF] flex flex-wrap items-center justify-between gap-2">
+            <span>
+              k = A e<sup>−Eₐ / RT</sup>
+            </span>
+            <span className="text-stone-400">·</span>
+            <span>t₁/₂ = 0.693 / k</span>
+          </div>
         </div>
 
-        <div className="pt-3 text-xs text-stone-500 dark:text-stone-400 overflow-x-auto">
-          <MathTex tex="\log\dfrac{k_2}{k_1} = \dfrac{E_a}{2.303R}\left[\dfrac{T_2 - T_1}{T_1 T_2}\right]" />
-        </div>
+        <a
+          href="/chemistry/labs/chemical-kinetics-graphs"
+          className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#047857] dark:text-emerald-400 hover:underline"
+        >
+          <span>Open Full Kinetics Graph Studio &amp; 12 CBSE Qs →</span>
+        </a>
       </div>
     </div>
   );
