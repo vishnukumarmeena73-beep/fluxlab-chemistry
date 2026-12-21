@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { MathTex } from '../MathTex';
 
 // ============================================================================
@@ -981,167 +981,886 @@ export const KineticsArrheniusLab: React.FC = () => {
 };
 
 // ============================================================================
-// 6. LE CHATELIER'S EQUILIBRIUM BALANCE
+// 6. LE CHATELIER'S EQUILIBRIUM BALANCE (EXACT VAN 'T HOFF + PISTON REACTOR)
 // ============================================================================
+type ReactionId = 'haber' | 'no2';
+
+const R_KJ_EQ = 0.008314; // kJ mol⁻¹ K⁻¹
+
+function fmtEqVal(val: number): string {
+  if (!Number.isFinite(val)) return '—';
+  if (val >= 100) return val.toFixed(0);
+  if (val >= 10) return val.toFixed(1);
+  if (val >= 0.01) return val.toFixed(2);
+  return val.toExponential(1).replace('-', '−');
+}
+
+function solveHaberExtent(n2: number, h2: number, nh3: number, f: number, kc: number): number {
+  const eps = 1e-5;
+  let lo = -nh3 / 2 + eps;
+  let hi = Math.min(n2, h2 / 3) - eps;
+  if (lo >= hi) return 0;
+  const lnKc = Math.log(Math.max(1e-12, kc));
+  const lnRatio = (x: number) => {
+    const en2 = Math.max(eps, f * (n2 - x));
+    const eh2 = Math.max(eps, f * (h2 - 3 * x));
+    const enh3 = Math.max(eps, f * (nh3 + 2 * x));
+    return Math.log((enh3 * enh3) / (en2 * eh2 * eh2 * eh2)) - lnKc;
+  };
+  if (lnRatio(lo) > 0) return lo;
+  if (lnRatio(hi) < 0) return hi;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) * 0.5;
+    if (lnRatio(mid) < 0) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) * 0.5;
+}
+
+function solveNo2Extent(n2o4: number, no2: number, f: number, kc: number): number {
+  const eps = 1e-5;
+  let lo = -no2 / 2 + eps;
+  let hi = n2o4 - eps;
+  if (lo >= hi) return 0;
+  const lnKc = Math.log(Math.max(1e-12, kc));
+  const lnRatio = (x: number) => {
+    const en2o4 = Math.max(eps, f * (n2o4 - x));
+    const eno2 = Math.max(eps, f * (no2 + 2 * x));
+    return Math.log((eno2 * eno2) / en2o4) - lnKc;
+  };
+  if (lnRatio(lo) > 0) return lo;
+  if (lnRatio(hi) < 0) return hi;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) * 0.5;
+    if (lnRatio(mid) < 0) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) * 0.5;
+}
+
+// Deterministic pseudo-random particle seeds so molecules drift smoothly without jitter
+function seededCoord(i: number, salt: number): number {
+  const v = Math.sin((i + 1) * 12.9898 + salt * 78.233) * 43758.5453;
+  return v - Math.floor(v);
+}
+
 export const LeChatelierLab: React.FC = () => {
+  const [rxn, setRxn] = useState<ReactionId>('haber');
+
+  // Haber–Bosch state (base molarity at V₀)
   const [n2Conc, setN2Conc] = useState<number>(1.0);
   const [h2Conc, setH2Conc] = useState<number>(1.0);
   const [nh3Conc, setNh3Conc] = useState<number>(1.0);
-  const [tempC, setTempC] = useState<number>(450);
-  const [pressureFactor, setPressureFactor] = useState<number>(1.0);
+  const [haberTempC, setHaberTempC] = useState<number>(450);
 
-  // Haber process: N2 + 3H2 <=> 2NH3 (4 mol gas -> 2 mol gas; Exothermic)
-  // Increasing pressure by factor P scales every concentration by P, so Qc scales by P^(2-4) = 1/P^2
-  const kc = +(1.0 * Math.exp((450 - tempC) * 0.012)).toFixed(2);
+  // N₂O₄ / NO₂ state (base molarity at V₀)
+  const [n2o4Conc, setN2o4Conc] = useState<number>(1.0);
+  const [no2Conc, setNo2Conc] = useState<number>(1.0);
+  const [no2TempC, setNo2TempC] = useState<number>(25);
+
+  const [pressureFactor, setPressureFactor] = useState<number>(1.0);
+  const [catalystOn, setCatalystOn] = useState<boolean>(false);
+  const [inertGasOn, setInertGasOn] = useState<boolean>(false);
+  const [lastShiftMsg, setLastShiftMsg] = useState<string | null>(null);
+  const [animTime, setAnimTime] = useState<number>(0);
+
+  const reEqRafRef = useRef<number | null>(null);
+
+  // Gentle gas molecule thermal drift loop (faster with higher T)
+  const activeTempC = rxn === 'haber' ? haberTempC : no2TempC;
+  const activeT0C = rxn === 'haber' ? 450 : 25;
+  const speedScale = Math.max(0.55, Math.min(2.1, 0.7 + ((activeTempC - activeT0C) / 220) * 0.8 + (catalystOn ? 0.3 : 0)));
+
+  useEffect(() => {
+    let rafId = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      setAnimTime((t) => t + dt * speedScale);
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [speedScale]);
+
+  const cancelReEq = () => {
+    if (reEqRafRef.current !== null) {
+      cancelAnimationFrame(reEqRafRef.current);
+      reEqRafRef.current = null;
+    }
+  };
+
+  useEffect(() => cancelReEq, []);
+
+  // Exact van 't Hoff Kc(T)
+  const tempK = activeTempC + 273.15;
+  const t0K = activeT0C + 273.15;
+  const deltaH = rxn === 'haber' ? -92.4 : 57.2; // kJ mol⁻¹
+  const deltaNg = rxn === 'haber' ? -2 : 1;
+
+  const kc = useMemo(
+    () => Math.exp((-deltaH / R_KJ_EQ) * (1 / tempK - 1 / t0K)),
+    [deltaH, tempK, t0K]
+  );
+
+  // Effective concentrations under isothermal volume compression (V = V₀ / f)
   const effN2 = n2Conc * pressureFactor;
   const effH2 = h2Conc * pressureFactor;
   const effNh3 = nh3Conc * pressureFactor;
-  const qc = +((effNh3 * effNh3) / Math.max(0.01, effN2 * Math.pow(effH2, 3))).toFixed(2);
+  const effN2o4 = n2o4Conc * pressureFactor;
+  const effNo2 = no2Conc * pressureFactor;
 
-  const shiftDirection =
-    Math.abs(qc - kc) < 0.08
-      ? 'At Dynamic Equilibrium (Q_c ≈ K_c)'
-      : qc < kc
-      ? 'Net Forward Shift → (Synthesizing NH₃)'
-      : 'Net Reverse Shift ← (Decomposing to N₂ + 3H₂)';
+  const qc = useMemo(() => {
+    if (rxn === 'haber') {
+      return (effNh3 * effNh3) / Math.max(1e-6, effN2 * Math.pow(effH2, 3));
+    }
+    return (effNo2 * effNo2) / Math.max(1e-6, effN2o4);
+  }, [rxn, effN2, effH2, effNh3, effN2o4, effNo2]);
+
+  const lnRatio = Math.log(Math.max(1e-9, qc) / Math.max(1e-9, kc));
+  const shiftState: 'forward' | 'reverse' | 'eq' =
+    Math.abs(lnRatio) < 0.04 ? 'eq' : lnRatio < 0 ? 'forward' : 'reverse';
+
+  // Relative forward vs. reverse rate bars (equal at eq; both boosted equally by catalyst)
+  const catalystBoost = catalystOn ? 1.55 : 1.0;
+  const asym = Math.max(-0.42, Math.min(0.42, (-lnRatio / 4) * 0.42));
+  const rfPct = Math.min(100, Math.max(14, Math.round((0.52 + asym) * catalystBoost * 100)));
+  const rbPct = Math.min(100, Math.max(14, Math.round((0.52 - asym) * catalystBoost * 100)));
+
+  const tiltDeg = Math.max(-18, Math.min(18, Math.log10(Math.max(1e-6, qc) / Math.max(1e-6, kc)) * 14));
+
+  // Smooth animated re-equilibration solving exact Q_c(x) = K_c via bisection
+  const handleReEquilibrate = () => {
+    cancelReEq();
+    if (shiftState === 'eq') return;
+
+    const startTime = performance.now();
+    const duration = 900;
+
+    if (rxn === 'haber') {
+      const sN2 = n2Conc;
+      const sH2 = h2Conc;
+      const sNh3 = nh3Conc;
+      const x = solveHaberExtent(sN2, sH2, sNh3, pressureFactor, kc);
+      const tN2 = sN2 - x;
+      const tH2 = sH2 - 3 * x;
+      const tNh3 = sNh3 + 2 * x;
+      const verb = tNh3 >= sNh3 ? 'increased' : 'decreased';
+      setLastShiftMsg(
+        `NH₃ yield ${verb}: ${(sNh3 * pressureFactor).toFixed(2)} M → ${(tNh3 * pressureFactor).toFixed(2)} M (Qc restored to Kc)`
+      );
+
+      const step = (now: number) => {
+        const u = Math.min(1, (now - startTime) / duration);
+        const e = 1 - Math.pow(1 - u, 3);
+        setN2Conc(+(sN2 + (tN2 - sN2) * e).toFixed(4));
+        setH2Conc(+(sH2 + (tH2 - sH2) * e).toFixed(4));
+        setNh3Conc(+(sNh3 + (tNh3 - sNh3) * e).toFixed(4));
+        if (u < 1) reEqRafRef.current = requestAnimationFrame(step);
+        else reEqRafRef.current = null;
+      };
+      reEqRafRef.current = requestAnimationFrame(step);
+    } else {
+      const sN2o4 = n2o4Conc;
+      const sNo2 = no2Conc;
+      const x = solveNo2Extent(sN2o4, sNo2, pressureFactor, kc);
+      const tN2o4 = sN2o4 - x;
+      const tNo2 = sNo2 + 2 * x;
+      const verb = tNo2 >= sNo2 ? 'deepened (brown ↑)' : 'paled (colourless ↑)';
+      setLastShiftMsg(
+        `NO₂ ${verb}: ${(sNo2 * pressureFactor).toFixed(2)} M → ${(tNo2 * pressureFactor).toFixed(2)} M (Qc restored to Kc)`
+      );
+
+      const step = (now: number) => {
+        const u = Math.min(1, (now - startTime) / duration);
+        const e = 1 - Math.pow(1 - u, 3);
+        setN2o4Conc(+(sN2o4 + (tN2o4 - sN2o4) * e).toFixed(4));
+        setNo2Conc(+(sNo2 + (tNo2 - sNo2) * e).toFixed(4));
+        if (u < 1) reEqRafRef.current = requestAnimationFrame(step);
+        else reEqRafRef.current = null;
+      };
+      reEqRafRef.current = requestAnimationFrame(step);
+    }
+  };
+
+  const handleRestore = () => {
+    cancelReEq();
+    setPressureFactor(1.0);
+    setCatalystOn(false);
+    setInertGasOn(false);
+    setLastShiftMsg(null);
+    if (rxn === 'haber') {
+      setN2Conc(1.0);
+      setH2Conc(1.0);
+      setNh3Conc(1.0);
+      setHaberTempC(450);
+    } else {
+      setN2o4Conc(1.0);
+      setNo2Conc(1.0);
+      setNo2TempC(25);
+    }
+  };
+
+  const handleSwitchRxn = (next: ReactionId) => {
+    cancelReEq();
+    setRxn(next);
+    setPressureFactor(1.0);
+    setLastShiftMsg(null);
+  };
+
+  // Piston chamber geometry (SVG viewBox="0 0 540 218")
+  const cylLeft = 74;
+  const cylRight = 466;
+  const cylW = cylRight - cylLeft;
+  const cylBottom = 186;
+  const minPistonY = 26; // at P = 0.5× (largest V = 2.0 V₀)
+  const maxPistonY = 122; // at P = 2.5× (smallest V = 0.4 V₀)
+  // Smooth mapping by volume fraction V / V₀ = 1 / f
+  const volFrac = Math.min(2.0, Math.max(0.4, 1 / pressureFactor));
+  const pistonY = cylBottom - (volFrac / 2.0) * (cylBottom - minPistonY);
+  const clampedPistonY = Math.max(minPistonY, Math.min(maxPistonY, pistonY));
+  const chamberH = cylBottom - clampedPistonY;
+
+  // Dynamic thermal base glow
+  const thermalColor =
+    activeTempC < activeT0C - 8
+      ? '#38BDF8' // icy cool blue
+      : activeTempC > activeT0C + 8
+        ? '#F97316' // warm flame orange
+        : '#94A3B8'; // neutral slate
+
+  // Dynamic NO₂ reddish-brown gas tint opacity (pale cream → deep amber-brown)
+  const no2BrownAlpha =
+    rxn === 'no2' ? Math.max(0.06, Math.min(0.68, effNo2 / 3.4)) : 0;
+
+  // Molecule counts scaled from current effective molarities
+  const countN2 = Math.max(1, Math.min(10, Math.round(n2Conc * 4)));
+  const countH2 = Math.max(1, Math.min(12, Math.round(h2Conc * 5)));
+  const countNh3 = Math.max(1, Math.min(12, Math.round(nh3Conc * 4)));
+  const countN2o4 = Math.max(1, Math.min(10, Math.round(n2o4Conc * 4)));
+  const countNo2 = Math.max(1, Math.min(16, Math.round(no2Conc * 5)));
+
+  const driftPos = (idx: number, salt: number, padX = 18, padY = 14) => {
+    const usableW = Math.max(40, cylW - padX * 2);
+    const usableH = Math.max(24, chamberH - padY * 2);
+    const sx = seededCoord(idx, salt);
+    const sy = seededCoord(idx, salt + 19);
+    const vx = 0.25 + seededCoord(idx, salt + 37) * 0.45;
+    const vy = 0.2 + seededCoord(idx, salt + 53) * 0.4;
+    const px = cylLeft + padX + ((Math.sin(animTime * vx + sx * 6.28) * 0.5 + 0.5) * usableW);
+    const py = clampedPistonY + padY + ((Math.cos(animTime * vy + sy * 6.28) * 0.5 + 0.5) * usableH);
+    return { x: px, y: py };
+  };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-6 flex flex-col justify-between">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-mono uppercase tracking-widest text-stone-500">
-            HABER-BOSCH REACTION QUOTIENT BALANCE
-          </span>
-          <span className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
-            {shiftDirection}
-          </span>
+    <div className="space-y-4">
+      {/* 2-Reaction Switcher Header Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7E4DF] dark:border-[#2E323B] pb-3.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => handleSwitchRxn('haber')}
+            className={`px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors cursor-pointer ${
+              rxn === 'haber'
+                ? 'bg-[#1D4ED8] text-white'
+                : 'bg-white dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300 hover:border-[#1D4ED8]'
+            }`}
+          >
+            Haber–Bosch (N<sub>2</sub> + 3H<sub>2</sub> ⇌ 2NH<sub>3</sub>)
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSwitchRxn('no2')}
+            className={`px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors cursor-pointer ${
+              rxn === 'no2'
+                ? 'bg-[#C2410C] text-white'
+                : 'bg-white dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300 hover:border-[#C2410C]'
+            }`}
+          >
+            N<sub>2</sub>O<sub>4</sub> / 2NO<sub>2</sub> Colour-Shift Tube
+          </button>
         </div>
 
-        {/* Visual Fulcrum Balance SVG */}
-        <svg viewBox="0 0 360 190" className="w-full h-auto my-4">
-          {/* Fulcrum triangle */}
-          <polygon points="180,120 155,165 205,165" fill="#44403C" />
-          {/* Balance beam tilted by log(Qc/Kc) */}
-          <g
-            transform={`rotate(${Math.max(-18, Math.min(18, Math.log10(qc / kc) * 14))} 180 120)`}
-          >
-            <line x1="65" y1="120" x2="295" y2="120" stroke="#1A1918" strokeWidth="4" />
-            <rect x="65" y="78" width="76" height="38" fill="#1D4ED8" />
-            <text x="103" y="101" textAnchor="middle" className="fill-white font-mono text-xs font-bold">
-              Q<tspan dy="2" fontSize="8">c</tspan><tspan dy="-2"> = {qc}</tspan>
-            </text>
-            <rect x="219" y="78" width="76" height="38" fill="#047857" />
-            <text x="257" y="101" textAnchor="middle" className="fill-white font-mono text-xs font-bold">
-              K<tspan dy="2" fontSize="8">c</tspan><tspan dy="-2"> = {kc}</tspan>
-            </text>
-          </g>
-        </svg>
+        <span className="text-[11px] font-mono text-stone-500 dark:text-stone-400">
+          Only Temperature changes K<sub>c</sub> (exact van ’t Hoff)
+        </span>
+      </div>
 
-        <div className="border-t border-[#E7E4DF] dark:border-[#2E323B] pt-3 text-xs font-mono text-stone-600 dark:text-stone-300">
-          <MathTex tex="Q_c = \frac{[\text{NH}_3]^2}{[\text{N}_2][\text{H}_2]^3}, \quad \Delta n_g = -2, \quad \Delta H^\circ = -92.4\;\text{kJ mol}^{-1}" />
+      {/* Equation Banner + Thermodynamic Badges */}
+      <div className="rounded-xl bg-white dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2E323B] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="text-sm sm:text-base font-mono font-bold text-[#1A1918] dark:text-[#F5F3EF]">
+          {rxn === 'haber' ? (
+            <>
+              N<sub>2</sub>(g) + 3H<sub>2</sub>(g) ⇌ 2NH<sub>3</sub>(g) + Heat
+            </>
+          ) : (
+            <>
+              N<sub>2</sub>O<sub>4</sub>(g, colourless) + Heat ⇌ 2NO<sub>2</sub>(g, reddish-brown)
+            </>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+          <span
+            className={`px-2.5 py-1 rounded-full font-semibold border ${
+              rxn === 'haber'
+                ? 'bg-[#FEF3C7] dark:bg-[#33220E] border-[#FCD34D] dark:border-[#6B4616] text-[#92400E] dark:text-amber-300'
+                : 'bg-[#FEF2F2] dark:bg-[#2A1418] border-[#FECACA] dark:border-[#5D2930] text-[#B91C1C] dark:text-rose-300'
+            }`}
+          >
+            {rxn === 'haber' ? 'Exothermic (ΔH° = −92.4 kJ mol⁻¹)' : 'Endothermic (ΔH° = +57.2 kJ mol⁻¹)'}
+          </span>
+          <span className="px-2.5 py-1 rounded-full font-semibold border bg-[#F4F1EA] dark:bg-[#121316] border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300">
+            {rxn === 'haber' ? (
+              <>
+                4 mol gas ⇌ 2 mol gas (Δn<sub>g</sub> = −2)
+              </>
+            ) : (
+              <>
+                1 mol gas ⇌ 2 mol gas (Δn<sub>g</sub> = +1)
+              </>
+            )}
+          </span>
         </div>
       </div>
 
-      <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-6 space-y-3.5">
-        <div className="text-xs font-mono uppercase tracking-widest text-stone-500">
-          APPLY T, P &amp; CONCENTRATION STRESS
+      {/* Main Split Stage */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* LEFT: Animated Piston Reactor + Shift Banner & Rates + Logarithmic Beam */}
+        <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-4 sm:p-5 flex flex-col justify-between gap-4">
+          {/* 1. Animated Glass Piston Reactor SVG */}
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-stone-600 dark:text-stone-300">
+              <span className="uppercase tracking-widest font-semibold text-stone-500 dark:text-stone-400">
+                Isothermal Piston Reactor
+              </span>
+              <span className="tabular-nums font-bold text-[#047857] dark:text-emerald-400">
+                V = {(1 / pressureFactor).toFixed(2)} V<sub>0</sub> · P = {pressureFactor.toFixed(1)}× P<sub>0</sub>
+              </span>
+            </div>
+
+            <svg
+              viewBox="0 0 540 218"
+              className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] rounded-xl select-none"
+              role="img"
+              aria-label="Animated gas-piston equilibrium reactor chamber showing moving molecules and thermal plate"
+            >
+              {/* Cylinder interior gas atmosphere */}
+              <rect
+                x={cylLeft}
+                y={clampedPistonY}
+                width={cylW}
+                height={chamberH}
+                fill={rxn === 'no2' ? `rgba(180, 83, 9, ${no2BrownAlpha.toFixed(3)})` : 'rgba(56, 189, 248, 0.06)'}
+              />
+
+              {/* Moving Gas Molecules inside chamber */}
+              {rxn === 'haber' ? (
+                <g>
+                  {/* N₂ (navy diatomic pair) */}
+                  {Array.from({ length: countN2 }, (_, i) => {
+                    const p = driftPos(i, 1);
+                    return (
+                      <g key={`n2-${i}`}>
+                        <circle cx={p.x - 3.5} cy={p.y} r="4.2" fill="#1E3A8A" />
+                        <circle cx={p.x + 3.5} cy={p.y} r="4.2" fill="#1E3A8A" />
+                      </g>
+                    );
+                  })}
+                  {/* H₂ (pale-cyan small pair) */}
+                  {Array.from({ length: countH2 }, (_, i) => {
+                    const p = driftPos(i, 7);
+                    return (
+                      <g key={`h2-${i}`}>
+                        <circle cx={p.x - 2.3} cy={p.y} r="2.6" fill="#06B6D4" />
+                        <circle cx={p.x + 2.3} cy={p.y} r="2.6" fill="#06B6D4" />
+                      </g>
+                    );
+                  })}
+                  {/* NH₃ (emerald cluster) */}
+                  {Array.from({ length: countNh3 }, (_, i) => {
+                    const p = driftPos(i, 13);
+                    return (
+                      <g key={`nh3-${i}`}>
+                        <circle cx={p.x} cy={p.y - 1.5} r="4.4" fill="#059669" />
+                        <circle cx={p.x - 3.5} cy={p.y + 3} r="2.1" fill="#A7F3D0" />
+                        <circle cx={p.x + 3.5} cy={p.y + 3} r="2.1" fill="#A7F3D0" />
+                        <circle cx={p.x} cy={p.y + 4} r="2.0" fill="#A7F3D0" />
+                      </g>
+                    );
+                  })}
+                </g>
+              ) : (
+                <g>
+                  {/* N₂O₄ (translucent grey dimer) */}
+                  {Array.from({ length: countN2o4 }, (_, i) => {
+                    const p = driftPos(i, 3);
+                    return (
+                      <g key={`n2o4-${i}`} opacity="0.82">
+                        <rect x={p.x - 7} y={p.y - 4.5} width="14" height="9" rx="4.5" fill="#94A3B8" stroke="#475569" strokeWidth="1" />
+                      </g>
+                    );
+                  })}
+                  {/* NO₂ (warm amber/reddish-brown monomer) */}
+                  {Array.from({ length: countNo2 }, (_, i) => {
+                    const p = driftPos(i, 11);
+                    return (
+                      <circle key={`no2-${i}`} cx={p.x} cy={p.y} r="4.4" fill="#B45309" stroke="#FEF3C7" strokeWidth="0.9" />
+                    );
+                  })}
+                </g>
+              )}
+
+              {/* Inert Argon (Ar) atoms when constant-volume inert gas trap is ON */}
+              {inertGasOn &&
+                Array.from({ length: 8 }, (_, i) => {
+                  const p = driftPos(i, 29);
+                  return (
+                    <g key={`ar-${i}`} opacity="0.85">
+                      <circle cx={p.x} cy={p.y} r="4.5" fill="#8B5CF6" fillOpacity="0.4" stroke="#7C3AED" strokeWidth="1.2" />
+                    </g>
+                  );
+                })}
+
+              {/* Glass Cylinder Walls */}
+              <path
+                d={`M ${cylLeft} 22 L ${cylLeft} ${cylBottom} L ${cylRight} ${cylBottom} L ${cylRight} 22`}
+                fill="none"
+                className="stroke-slate-500 dark:stroke-slate-400"
+                strokeWidth="3"
+              />
+
+              {/* Movable Metallic Top Piston & Rod */}
+              <rect x="262" y="4" width="16" height={Math.max(4, clampedPistonY - 12)} fill="#64748B" />
+              <rect x="242" y="2" width="56" height="6" rx="2" fill="#475569" />
+              <rect
+                x={cylLeft + 2}
+                y={clampedPistonY - 12}
+                width={cylW - 4}
+                height="12"
+                rx="3"
+                fill="#475569"
+                stroke="#94A3B8"
+                strokeWidth="1.2"
+              />
+              {/* Pressure Force Arrow above piston */}
+              <text x={cylRight + 10} y={clampedPistonY - 2} className="fill-[#047857] dark:fill-emerald-400 font-mono text-[9.5px] font-bold">
+                P = {pressureFactor.toFixed(1)}×
+              </text>
+
+              {/* Subtle Bottom Thermal Plate Glow */}
+              <rect
+                x={cylLeft - 4}
+                y={cylBottom + 2}
+                width={cylW + 8}
+                height="10"
+                rx="4"
+                fill={thermalColor}
+                fillOpacity="0.85"
+              />
+              <text
+                x="270"
+                y="211"
+                textAnchor="middle"
+                className="fill-stone-600 dark:fill-stone-300 font-mono text-[9.5px] font-semibold"
+              >
+                Thermal Bath: {activeTempC} °C ({Math.round(tempK)} K)
+                {activeTempC < activeT0C - 8 ? ' · Cooling' : activeTempC > activeT0C + 8 ? ' · Heating' : ' · Reference T₀'}
+              </text>
+            </svg>
+
+            {/* Compact Legend Chip Row */}
+            <div className="flex flex-wrap items-center gap-3 text-[10.5px] font-mono text-stone-600 dark:text-stone-300">
+              {rxn === 'haber' ? (
+                <>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#1E3A8A]" /> N<sub>2</sub> ({effN2.toFixed(2)} M)
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#06B6D4]" /> H<sub>2</sub> ({effH2.toFixed(2)} M)
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#059669]" /> NH<sub>3</sub> ({effNh3.toFixed(2)} M)
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-3 h-2 rounded-full bg-[#94A3B8] border border-slate-600" /> N<sub>2</sub>O<sub>4</sub> ({effN2o4.toFixed(2)} M)
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#B45309]" /> NO<sub>2</sub> ({effNo2.toFixed(2)} M)
+                  </span>
+                </>
+              )}
+              {inertGasOn && (
+                <span className="inline-flex items-center gap-1.5 text-violet-700 dark:text-violet-300 font-semibold">
+                  <span className="w-2.5 h-2.5 rounded-full bg-violet-500/60 border border-violet-700" /> Inert Ar
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* 2. Live Equilibrium Shift Banner & Rate Comparison Bars */}
+          <div className="space-y-2.5 pt-2 border-t border-[#E7E4DF] dark:border-[#2E323B]">
+            <div
+              className={`rounded-xl px-3.5 py-2 border font-mono text-xs font-bold flex flex-wrap items-center justify-between gap-2 ${
+                shiftState === 'eq'
+                  ? 'bg-[#EFF6FF] dark:bg-[#162235] border-[#BFDBFE] dark:border-[#2C4A70] text-[#1D4ED8] dark:text-[#93C5FD]'
+                  : shiftState === 'forward'
+                    ? 'bg-[#ECFDF5] dark:bg-[#112620] border-[#A7F3D0] dark:border-[#245746] text-[#047857] dark:text-emerald-300'
+                    : 'bg-[#FFFBEB] dark:bg-[#2B1F11] border-[#FDE68A] dark:border-[#5D411E] text-[#B45309] dark:text-amber-300'
+              }`}
+            >
+              <span>
+                {shiftState === 'eq' ? (
+                  <>
+                    Dynamic Equilibrium (Q<sub>c</sub> = K<sub>c</sub>) · r<sub>f</sub> = r<sub>b</sub>
+                  </>
+                ) : shiftState === 'forward' ? (
+                  <>
+                    Shifts Forward (→ Products) · r<sub>f</sub> &gt; r<sub>b</sub>
+                  </>
+                ) : (
+                  <>
+                    Shifts Backward (← Reactants) · r<sub>b</sub> &gt; r<sub>f</sub>
+                  </>
+                )}
+              </span>
+              {catalystOn && (
+                <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/80 dark:bg-black/30">
+                  Catalyst Boosted
+                </span>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 font-mono text-[10.5px]">
+              <div className="space-y-1">
+                <div className="flex justify-between text-stone-600 dark:text-stone-300">
+                  <span>
+                    Forward Rate (r<sub>f</sub>)
+                  </span>
+                  <span className="font-bold tabular-nums">{rfPct}%</span>
+                </div>
+                <div className="h-2 rounded-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-[#047857] dark:bg-emerald-400 transition-all duration-300"
+                    style={{ width: `${rfPct}%` }}
+                  />
+                </div>
+              </div>
+              <div className="space-y-1">
+                <div className="flex justify-between text-stone-600 dark:text-stone-300">
+                  <span>
+                    Reverse Rate (r<sub>b</sub>)
+                  </span>
+                  <span className="font-bold tabular-nums">{rbPct}%</span>
+                </div>
+                <div className="h-2 rounded-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-[#D97706] dark:bg-amber-400 transition-all duration-300"
+                    style={{ width: `${rbPct}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 3. Sleek Logarithmic Qc vs Kc Balance Beam */}
+          <div className="pt-2 border-t border-[#E7E4DF] dark:border-[#2E323B] space-y-2">
+            <svg viewBox="0 0 420 96" className="w-full h-auto select-none" role="img" aria-label="Logarithmic balance scale comparing Qc and Kc">
+              <polygon points="210,58 194,86 226,86" className="fill-stone-600 dark:fill-stone-400" />
+              <g
+                style={{
+                  transform: `rotate(${tiltDeg.toFixed(1)}deg)`,
+                  transformOrigin: '210px 58px',
+                  transition: 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+              >
+                <line x1="70" y1="58" x2="350" y2="58" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="3.5" strokeLinecap="round" />
+                <rect x="64" y="22" width="96" height="30" rx="8" fill="#1D4ED8" />
+                <text x="112" y="41" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[11px] font-bold">
+                  Q<tspan dy="2.5" fontSize="8">c</tspan>
+                  <tspan dy="-2.5"> = {fmtEqVal(qc)}</tspan>
+                </text>
+                <rect x="260" y="22" width="96" height="30" rx="8" fill="#047857" />
+                <text x="308" y="41" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[11px] font-bold">
+                  K<tspan dy="2.5" fontSize="8">c</tspan>
+                  <tspan dy="-2.5"> = {fmtEqVal(kc)}</tspan>
+                </text>
+              </g>
+            </svg>
+
+            <div className="text-center text-xs font-mono text-stone-600 dark:text-stone-300">
+              {rxn === 'haber' ? (
+                <>
+                  Q<sub>c</sub> = [NH<sub>3</sub>]<sup>2</sup> / ([N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup>) · Δn<sub>g</sub> = −2 · ΔH° = −92.4 kJ mol<sup>−1</sup>
+                </>
+              ) : (
+                <>
+                  Q<sub>c</sub> = [NO<sub>2</sub>]<sup>2</sup> / [N<sub>2</sub>O<sub>4</sub>] · Δn<sub>g</sub> = +1 · ΔH° = +57.2 kJ mol<sup>−1</sup>
+                </>
+              )}
+            </div>
+          </div>
         </div>
 
-        <div>
-          <label className="flex justify-between text-xs font-mono mb-1">
-            <span>Reactor Pressure (Δn_g = −2):</span>
-            <span className="font-semibold text-[#047857] dark:text-emerald-400">
-              {pressureFactor.toFixed(1)}× P₀
-            </span>
-          </label>
-          <input
-            type="range"
-            min={0.5}
-            max={2.5}
-            step={0.1}
-            value={pressureFactor}
-            onChange={(e) => setPressureFactor(parseFloat(e.target.value))}
-            className="w-full accent-[#047857]"
-          />
-        </div>
+        {/* RIGHT: Sliders, Re-Equilibrate Action, CBSE Exam Trap Strip */}
+        <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div className="space-y-3.5">
+            <div className="text-xs font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400">
+              Apply T, P &amp; Concentration Stress
+            </div>
 
-        <div>
-          <label className="flex justify-between text-xs font-mono mb-1">
-            <span>Reactor Temperature (Exothermic):</span>
-            <span className="font-semibold text-[#C2410C]">{tempC} °C</span>
-          </label>
-          <input
-            type="range"
-            min={350}
-            max={550}
-            step={10}
-            value={tempC}
-            onChange={(e) => setTempC(parseInt(e.target.value, 10))}
-            className="w-full accent-[#C2410C]"
-          />
-        </div>
+            {/* Pressure Slider */}
+            <div>
+              <label className="flex justify-between text-xs font-mono mb-1">
+                <span>
+                  Reactor Pressure (Δn<sub>g</sub> = {deltaNg < 0 ? '−2' : '+1'}):
+                </span>
+                <span className="font-semibold text-[#047857] dark:text-emerald-400 tabular-nums">
+                  {pressureFactor.toFixed(1)}× P<sub>0</sub>
+                </span>
+              </label>
+              <input
+                type="range"
+                min={0.5}
+                max={2.5}
+                step={0.1}
+                value={pressureFactor}
+                onChange={(e) => {
+                  cancelReEq();
+                  setLastShiftMsg(null);
+                  setPressureFactor(parseFloat(e.target.value));
+                }}
+                aria-label="Reactor pressure multiplier"
+                className="w-full accent-[#047857]"
+              />
+            </div>
 
-        <div>
-          <label className="flex justify-between text-xs font-mono mb-1">
-            <span>[N₂] Reactant Concentration:</span>
-            <span>{n2Conc.toFixed(2)} M</span>
-          </label>
-          <input
-            type="range"
-            min={0.3}
-            max={2.5}
-            step={0.1}
-            value={n2Conc}
-            onChange={(e) => setN2Conc(parseFloat(e.target.value))}
-            className="w-full accent-[#1D4ED8]"
-          />
-        </div>
+            {/* Temperature Slider */}
+            <div>
+              <label className="flex justify-between text-xs font-mono mb-1">
+                <span>
+                  Temperature ({rxn === 'haber' ? 'Exothermic' : 'Endothermic'}):
+                </span>
+                <span className="font-semibold text-[#C2410C] dark:text-amber-400 tabular-nums">
+                  {activeTempC} °C ({Math.round(tempK)} K)
+                </span>
+              </label>
+              <input
+                type="range"
+                min={rxn === 'haber' ? 250 : 0}
+                max={rxn === 'haber' ? 650 : 90}
+                step={rxn === 'haber' ? 10 : 5}
+                value={activeTempC}
+                onChange={(e) => {
+                  cancelReEq();
+                  setLastShiftMsg(null);
+                  const val = parseInt(e.target.value, 10);
+                  if (rxn === 'haber') setHaberTempC(val);
+                  else setNo2TempC(val);
+                }}
+                aria-label="Reactor temperature in Celsius"
+                className="w-full accent-[#C2410C]"
+              />
+              {rxn === 'no2' && (
+                <div className="flex justify-between text-[10px] font-mono text-stone-400 mt-0.5">
+                  <span>0 °C (Ice Bath)</span>
+                  <span>25 °C (T₀)</span>
+                  <span>90 °C (Hot Bath)</span>
+                </div>
+              )}
+            </div>
 
-        <div>
-          <label className="flex justify-between text-xs font-mono mb-1">
-            <span>[H₂] Reactant Concentration:</span>
-            <span>{h2Conc.toFixed(2)} M</span>
-          </label>
-          <input
-            type="range"
-            min={0.5}
-            max={2.0}
-            step={0.1}
-            value={h2Conc}
-            onChange={(e) => setH2Conc(parseFloat(e.target.value))}
-            className="w-full accent-[#1D4ED8]"
-          />
-        </div>
+            {/* Active Reaction Concentration Sliders */}
+            {rxn === 'haber' ? (
+              <>
+                <div>
+                  <label className="flex justify-between text-xs font-mono mb-1">
+                    <span>
+                      [N<sub>2</sub>] Reactant (at V<sub>0</sub>):
+                    </span>
+                    <span className="tabular-nums font-semibold">{n2Conc.toFixed(2)} M</span>
+                  </label>
+                  <input
+                    type="range"
+                    min={0.3}
+                    max={2.5}
+                    step={0.05}
+                    value={n2Conc}
+                    onChange={(e) => {
+                      cancelReEq();
+                      setLastShiftMsg(null);
+                      setN2Conc(parseFloat(e.target.value));
+                    }}
+                    className="w-full accent-[#1D4ED8]"
+                  />
+                </div>
+                <div>
+                  <label className="flex justify-between text-xs font-mono mb-1">
+                    <span>
+                      [H<sub>2</sub>] Reactant (at V<sub>0</sub>):
+                    </span>
+                    <span className="tabular-nums font-semibold">{h2Conc.toFixed(2)} M</span>
+                  </label>
+                  <input
+                    type="range"
+                    min={0.5}
+                    max={2.5}
+                    step={0.05}
+                    value={h2Conc}
+                    onChange={(e) => {
+                      cancelReEq();
+                      setLastShiftMsg(null);
+                      setH2Conc(parseFloat(e.target.value));
+                    }}
+                    className="w-full accent-[#1D4ED8]"
+                  />
+                </div>
+                <div>
+                  <label className="flex justify-between text-xs font-mono mb-1">
+                    <span>
+                      [NH<sub>3</sub>] Product (at V<sub>0</sub>):
+                    </span>
+                    <span className="tabular-nums font-semibold">{nh3Conc.toFixed(2)} M</span>
+                  </label>
+                  <input
+                    type="range"
+                    min={0.3}
+                    max={2.5}
+                    step={0.05}
+                    value={nh3Conc}
+                    onChange={(e) => {
+                      cancelReEq();
+                      setLastShiftMsg(null);
+                      setNh3Conc(parseFloat(e.target.value));
+                    }}
+                    className="w-full accent-[#047857]"
+                  />
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <label className="flex justify-between text-xs font-mono mb-1">
+                    <span>
+                      [N<sub>2</sub>O<sub>4</sub>] Colourless (at V<sub>0</sub>):
+                    </span>
+                    <span className="tabular-nums font-semibold">{n2o4Conc.toFixed(2)} M</span>
+                  </label>
+                  <input
+                    type="range"
+                    min={0.2}
+                    max={2.5}
+                    step={0.05}
+                    value={n2o4Conc}
+                    onChange={(e) => {
+                      cancelReEq();
+                      setLastShiftMsg(null);
+                      setN2o4Conc(parseFloat(e.target.value));
+                    }}
+                    className="w-full accent-[#64748B]"
+                  />
+                </div>
+                <div>
+                  <label className="flex justify-between text-xs font-mono mb-1">
+                    <span>
+                      [NO<sub>2</sub>] Reddish-Brown (at V<sub>0</sub>):
+                    </span>
+                    <span className="tabular-nums font-semibold">{no2Conc.toFixed(2)} M</span>
+                  </label>
+                  <input
+                    type="range"
+                    min={0.2}
+                    max={2.5}
+                    step={0.05}
+                    value={no2Conc}
+                    onChange={(e) => {
+                      cancelReEq();
+                      setLastShiftMsg(null);
+                      setNo2Conc(parseFloat(e.target.value));
+                    }}
+                    className="w-full accent-[#B45309]"
+                  />
+                </div>
+              </>
+            )}
 
-        <div>
-          <label className="flex justify-between text-xs font-mono mb-1">
-            <span>[NH₃] Product Concentration:</span>
-            <span>{nh3Conc.toFixed(2)} M</span>
-          </label>
-          <input
-            type="range"
-            min={0.3}
-            max={2.5}
-            step={0.1}
-            value={nh3Conc}
-            onChange={(e) => setNh3Conc(parseFloat(e.target.value))}
-            className="w-full accent-[#1D4ED8]"
-          />
-        </div>
+            {/* Interactive Re-Equilibrate Action */}
+            <div className="space-y-2 pt-1">
+              <button
+                type="button"
+                disabled={shiftState === 'eq'}
+                onClick={handleReEquilibrate}
+                className={`w-full py-2.5 px-3 rounded-lg text-xs font-mono font-bold transition-colors ${
+                  shiftState !== 'eq'
+                    ? 'bg-[#047857] hover:bg-[#065F46] text-white cursor-pointer shadow-sm'
+                    : 'bg-stone-100 dark:bg-stone-800 text-stone-400 cursor-not-allowed'
+                }`}
+              >
+                {shiftState !== 'eq'
+                  ? 'Re-Equilibrate → Establish New Equilibrium'
+                  : 'Already at Equilibrium (Qc = Kc)'}
+              </button>
 
-        <button
-          type="button"
-          onClick={() => {
-            setN2Conc(1.0);
-            setH2Conc(1.0);
-            setNh3Conc(1.0);
-            setTempC(450);
-            setPressureFactor(1.0);
-          }}
-          className="w-full py-1.5 text-xs font-mono border border-[#E7E4DF] dark:border-[#2E323B] hover:bg-stone-100 dark:hover:bg-stone-800"
-        >
-          Restore Standard Equilibrium (Q_c = K_c = 1.00)
-        </button>
+              {lastShiftMsg && (
+                <div className="rounded-lg bg-[#ECFDF5] dark:bg-[#112620] border border-[#A7F3D0] dark:border-[#245746] px-3 py-2 text-[11px] font-mono text-[#065F46] dark:text-emerald-200">
+                  {lastShiftMsg}
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={handleRestore}
+                className="w-full py-2 rounded-lg text-xs font-mono border border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 cursor-pointer"
+              >
+                Restore Standard Equilibrium (Q<sub>c</sub> = K<sub>c</sub> = 1.00)
+              </button>
+            </div>
+          </div>
+
+          {/* CBSE Exam Trap Strip */}
+          <div className="pt-3 border-t border-[#E7E4DF] dark:border-[#2E323B] space-y-2">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400 font-bold">
+              CBSE Exam Trap Toggles (No Shift!)
+            </div>
+            <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
+              <button
+                type="button"
+                onClick={() => setCatalystOn((c) => !c)}
+                className={`py-2 px-2 rounded-lg border font-semibold cursor-pointer transition-colors ${
+                  catalystOn
+                    ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                    : 'bg-[#FAF8F6] dark:bg-[#121316] border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300'
+                }`}
+              >
+                Catalyst (Fe / Pt): {catalystOn ? 'ON' : 'OFF'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setInertGasOn((g) => !g)}
+                className={`py-2 px-2 rounded-lg border font-semibold cursor-pointer transition-colors ${
+                  inertGasOn
+                    ? 'bg-[#6D28D9] text-white border-[#6D28D9]'
+                    : 'bg-[#FAF8F6] dark:bg-[#121316] border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300'
+                }`}
+              >
+                + Inert Gas (Const V)
+              </button>
+            </div>
+            {catalystOn && (
+              <p className="text-[10.5px] text-stone-600 dark:text-stone-300 leading-snug">
+                Catalyst lowers E<sub>a</sub> for both directions equally — equilibrium is reached faster, <strong>NO shift</strong> in position.
+              </p>
+            )}
+            {inertGasOn && (
+              <p className="text-[10.5px] text-stone-600 dark:text-stone-300 leading-snug">
+                At constant volume, molar concentrations of reactants &amp; products are unchanged → <strong>NO shift</strong>.
+              </p>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
