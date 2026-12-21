@@ -406,206 +406,606 @@ export const QuantumOrbitalViewer: React.FC = () => {
 };
 
 // ============================================================================
-// 3. TITRATION CURVE & INDICATOR LAB
+// 3. TITRATION CURVE & INDICATOR LAB (EXACT CHARGE-BALANCE ENGINE)
 // ============================================================================
-export const TitrationCurveLab: React.FC = () => {
-  const [volumeNaOH, setVolumeNaOH] = useState<number>(24.5);
-  const [indicator, setIndicator] = useState<'phenolphthalein' | 'methyl-orange'>('phenolphthalein');
+type TitrationPresetId = 'sa-sb' | 'wa-sb' | 'wb-sa';
+type IndicatorId = 'phenolphthalein' | 'methyl-orange';
 
-  // Strong Acid (25 mL of 0.1 M HCl) titrated with 0.1 M NaOH
-  const computePH = (vB: number) => {
-    const vA = 25.0;
-    const mA = 0.1;
-    const mB = 0.1;
-    if (Math.abs(vB - vA) < 0.05) return 7.0;
-    if (vB < vA) {
-      const hPlus = (vA * mA - vB * mB) / (vA + vB);
-      return Math.max(1.0, -Math.log10(hPlus));
-    } else {
-      const ohMinus = (vB * mB - vA * mA) / (vA + vB);
-      const pOH = -Math.log10(ohMinus);
-      return Math.min(13.0, 14.0 - pOH);
-    }
-  };
-
-  const currentPH = computePH(volumeNaOH);
-
-  const getFlaskColor = () => {
-    if (indicator === 'phenolphthalein') {
-      if (currentPH < 8.2) return 'rgba(226, 232, 240, 0.45)';
-      if (currentPH < 9.8) return 'rgba(244, 114, 182, 0.55)';
-      return 'rgba(219, 39, 119, 0.78)';
-    } else {
-      if (currentPH < 3.1) return 'rgba(239, 68, 68, 0.75)';
-      if (currentPH < 4.4) return 'rgba(249, 115, 22, 0.72)';
-      return 'rgba(250, 204, 21, 0.68)';
-    }
-  };
-
-  // Build SVG path for titration curve (vB from 0 to 50 mL)
-  const points: string[] = [];
-  for (let v = 0; v <= 50; v += 0.5) {
-    const ph = computePH(v);
-    const x = 45 + (v / 50) * 280;
-    const y = 210 - (ph / 14) * 180;
-    points.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+const TITRATION_PRESETS: Record<
+  TitrationPresetId,
+  {
+    shortLabel: string;
+    headerDesc: string;
+    titrantName: string;
+    eqPh: number;
+    halfEqPh: number | null;
+    halfEqLabel: string | null;
+    suitable: Record<IndicatorId, boolean>;
+    suitabilityNote: Record<IndicatorId, string>;
   }
+> = {
+  'sa-sb': {
+    shortLabel: 'Strong Acid + Strong Base',
+    headerDesc: '25 mL 0.1 M HCl + 0.1 M NaOH',
+    titrantName: 'NaOH',
+    eqPh: 7.0,
+    halfEqPh: null,
+    halfEqLabel: null,
+    suitable: { phenolphthalein: true, 'methyl-orange': true },
+    suitabilityNote: {
+      phenolphthalein: 'Transition (8.2–10.0) sits inside the steep 3.7 → 10.3 jump.',
+      'methyl-orange': 'Transition (3.1–4.4) overlaps the bottom of the steep 3.7 → 10.3 jump.',
+    },
+  },
+  'wa-sb': {
+    shortLabel: 'Weak Acid + Strong Base',
+    headerDesc: '25 mL 0.1 M CH₃COOH + 0.1 M NaOH',
+    titrantName: 'NaOH',
+    eqPh: 8.72,
+    halfEqPh: 4.74,
+    halfEqLabel: 'Half-Eq (12.5 mL, pH = pKₐ = 4.74)',
+    suitable: { phenolphthalein: true, 'methyl-orange': false },
+    suitabilityNote: {
+      phenolphthalein: 'Transition (8.2–10.0) overlaps the steep 7.0 → 10.5 equivalence jump.',
+      'methyl-orange': 'Changes colour too early inside the acidic buffer region (before 25.0 mL)!',
+    },
+  },
+  'wb-sa': {
+    shortLabel: 'Weak Base + Strong Acid',
+    headerDesc: '25 mL 0.1 M NH₄OH + 0.1 M HCl',
+    titrantName: 'HCl',
+    eqPh: 5.28,
+    halfEqPh: 9.26,
+    halfEqLabel: 'Half-Eq (12.5 mL, pH = 9.26)',
+    suitable: { phenolphthalein: false, 'methyl-orange': true },
+    suitabilityNote: {
+      phenolphthalein: 'Changes colour too early in the basic buffer region (around pH 9)!',
+      'methyl-orange': 'Transition (3.1–4.4) falls inside the steep 7.0 → 3.5 equivalence drop.',
+    },
+  },
+};
 
-  const curX = 45 + (volumeNaOH / 50) * 280;
-  const curY = 210 - (currentPH / 14) * 180;
+function solveExactStrongPH(vB: number): number {
+  const vA = 25.0;
+  const m = 0.1;
+  const kw = 1e-14;
+  const delta = (vA * m - vB * m) / (vA + vB);
+  const h =
+    delta >= 0
+      ? 0.5 * (delta + Math.sqrt(delta * delta + 4 * kw))
+      : (2 * kw) / (-delta + Math.sqrt(delta * delta + 4 * kw));
+  return Math.max(0, Math.min(14, -Math.log10(h)));
+}
+
+function solveExactWeakAcidPH(vB: number): number {
+  const vA = 25.0;
+  const m = 0.1;
+  const ka = 1.8e-5;
+  const kw = 1e-14;
+  const vTot = vA + vB;
+  const ca = (vA * m) / vTot;
+  const cb = (vB * m) / vTot;
+  // Exact charge balance: f(pH) = [H⁺] + [Na⁺] − [OH⁻] − Ca * Ka/([H⁺] + Ka)
+  let lo = 0;
+  let hi = 14;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) * 0.5;
+    const h = Math.pow(10, -mid);
+    const f = h + cb - kw / h - (ca * ka) / (h + ka);
+    if (f > 0) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) * 0.5;
+}
+
+function computeTitrationPH(preset: TitrationPresetId, vTitrant: number): number {
+  if (preset === 'sa-sb') return solveExactStrongPH(vTitrant);
+  if (preset === 'wa-sb') return solveExactWeakAcidPH(vTitrant);
+  return 14 - solveExactWeakAcidPH(vTitrant); // exact symmetry for weak base + strong acid
+}
+
+function lerpChannel(a: number, b: number, t: number): number {
+  return Math.round(a + (b - a) * Math.max(0, Math.min(1, t)));
+}
+
+function getSmoothFlaskColor(indicator: IndicatorId, ph: number): string {
+  if (indicator === 'phenolphthalein') {
+    if (ph <= 8.2) return 'rgba(226, 232, 240, 0.38)';
+    if (ph >= 10.0) return 'rgba(219, 39, 119, 0.78)';
+    const t = (ph - 8.2) / 1.8;
+    const r = lerpChannel(244, 219, t);
+    const g = lerpChannel(180, 39, t);
+    const b = lerpChannel(210, 119, t);
+    const a = 0.24 + t * 0.54;
+    return `rgba(${r}, ${g}, ${b}, ${a.toFixed(2)})`;
+  }
+  // Methyl Orange: crimson-red (< 3.1) → bright orange (3.1–4.4) → golden yellow (> 4.4)
+  if (ph <= 3.1) return 'rgba(220, 38, 38, 0.78)';
+  if (ph >= 4.4) return 'rgba(234, 179, 8, 0.72)';
+  const t = (ph - 3.1) / 1.3;
+  if (t < 0.5) {
+    const u = t * 2;
+    return `rgba(${lerpChannel(220, 249, u)}, ${lerpChannel(38, 115, u)}, ${lerpChannel(38, 22, u)}, 0.76)`;
+  }
+  const u = (t - 0.5) * 2;
+  return `rgba(${lerpChannel(249, 234, u)}, ${lerpChannel(115, 179, u)}, ${lerpChannel(22, 8, u)}, 0.74)`;
+}
+
+export const TitrationCurveLab: React.FC = () => {
+  const [preset, setPreset] = useState<TitrationPresetId>('sa-sb');
+  const [volumeTitrant, setVolumeTitrant] = useState<number>(24.5);
+  const [indicator, setIndicator] = useState<IndicatorId>('phenolphthalein');
+  const [dropFlashKey, setDropFlashKey] = useState<number>(0);
+
+  const meta = TITRATION_PRESETS[preset];
+  const currentPH = useMemo(() => computeTitrationPH(preset, volumeTitrant), [preset, volumeTitrant]);
+  const isSuitable = meta.suitable[indicator];
+
+  const handleVolumeChange = (nextV: number) => {
+    const clamped = Math.max(0, Math.min(50, +nextV.toFixed(1)));
+    setVolumeTitrant(clamped);
+    setDropFlashKey((k) => k + 1);
+  };
+
+  // SVG dimensions (viewBox="0 0 500 320")
+  const W = 500;
+  const H = 320;
+  const L = 52;
+  const R = 22;
+  const T = 24;
+  const B = 46;
+  const iw = W - L - R;
+  const ih = H - T - B;
+  const xOf = (v: number) => L + (v / 50) * iw;
+  const yOf = (ph: number) => T + ih - (ph / 14) * ih;
+
+  // High-resolution titration curve (finer step around 24–26 mL for crisp vertical jump!)
+  const curvePts = useMemo(() => {
+    const vs: number[] = [];
+    for (let v = 0; v < 23.5; v += 0.5) vs.push(v);
+    for (let v = 23.5; v <= 26.5; v += 0.05) vs.push(+v.toFixed(2));
+    for (let v = 27; v <= 50; v += 0.5) vs.push(v);
+    return vs.map((v) => `${xOf(v).toFixed(1)},${yOf(computeTitrationPH(preset, v)).toFixed(1)}`).join(' ');
+  }, [preset]);
+
+  const phTicks = [0, 2, 4, 6, 7, 8, 10, 12, 14];
+  const volTicks = [0, 10, 20, 25, 30, 40, 50];
+
+  // Burette liquid height (50 mL full → 0 mL empty)
+  const buretteFillPct = Math.max(0, 1 - volumeTitrant / 50);
+  const meniscusY = 34 + (1 - buretteFillPct) * 86;
+
+  // Flask liquid level subtly rises from 25 mL → 75 mL total volume
+  const flaskFrac = volumeTitrant / 50;
+  const liqTopY = 212 - flaskFrac * 26;
+  const liqHalfW = 36 + (212 - liqTopY) * 0.14;
+  // Conical flask trapezoid side slope interpolation at liqTopY
+  const sideRatio = (liqTopY - 146) / (256 - 146);
+  const leftEdgeX = 114 - sideRatio * 56;
+  const rightEdgeX = 146 + sideRatio * 56;
+  void liqHalfW;
+
+  const bandTopPh = indicator === 'phenolphthalein' ? 10.0 : 4.4;
+  const bandBotPh = indicator === 'phenolphthalein' ? 8.2 : 3.1;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-6">
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-mono uppercase tracking-widest text-stone-500">
-            pH TITRATION CURVE (25 mL 0.1 M HCl + 0.1 M NaOH)
-          </span>
-          <span className="font-mono text-xs font-semibold text-[#1D4ED8] dark:text-[#60A5FA] tabular-nums">
-            pH = {currentPH.toFixed(2)}
-          </span>
-        </div>
-
-        <svg viewBox="0 0 360 245" className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B]">
-          {/* Indicator transition band */}
-          {indicator === 'phenolphthalein' ? (
-            <rect x="45" y={210 - (10.0 / 14) * 180} width="280" height={(1.8 / 14) * 180} fill="rgba(219, 39, 119, 0.14)" />
-          ) : (
-            <rect x="45" y={210 - (4.4 / 14) * 180} width="280" height={(1.3 / 14) * 180} fill="rgba(249, 115, 22, 0.18)" />
-          )}
-
-          {/* Axes */}
-          <line x1="45" y1="20" x2="45" y2="210" stroke="#78716C" strokeWidth="1.2" />
-          <line x1="45" y1="210" x2="330" y2="210" stroke="#78716C" strokeWidth="1.2" />
-          {/* Equivalence vertical line at 25 mL */}
-          <line x1="185" y1="20" x2="185" y2="210" stroke="#047857" strokeDasharray="3 3" strokeWidth="1" />
-          <text x="190" y="34" className="fill-[#047857] text-[9px] font-mono">
-            Equivalence (25.0 mL, pH 7.0)
-          </text>
-
-          {/* Curve */}
-          <polyline fill="none" stroke="#1D4ED8" strokeWidth="2.2" points={points.join(' ')} />
-
-          {/* Current Point */}
-          <circle cx={curX} cy={curY} r="5.5" fill="#C2410C" stroke="#FFFFFF" strokeWidth="1.5" />
-
-          <text x="14" y="120" className="fill-stone-500 text-[10px] font-mono">
-            pH
-          </text>
-          <text x="135" y="232" className="fill-stone-500 text-[10px] font-mono">
-            Volume of 0.1 M NaOH Added (mL)
-          </text>
-        </svg>
-
-        <div className="mt-4 flex flex-col gap-2">
-          <div className="flex items-center justify-between text-xs font-mono">
-            <span>Titrant Volume Added: {volumeNaOH.toFixed(1)} mL</span>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setVolumeNaOH((v) => Math.max(0, +(v - 0.5).toFixed(1)))}
-                className="px-2 py-0.5 border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800"
-              >
-                −0.5 mL
-              </button>
-              <button
-                type="button"
-                onClick={() => setVolumeNaOH(25.0)}
-                className="px-2 py-0.5 border border-[#047857] text-[#047857] font-semibold"
-              >
-                Equivalence (25.0 mL)
-              </button>
-              <button
-                type="button"
-                onClick={() => setVolumeNaOH((v) => Math.min(50, +(v + 0.5).toFixed(1)))}
-                className="px-2 py-0.5 border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800"
-              >
-                +0.5 mL
-              </button>
-            </div>
-          </div>
-          <input
-            type="range"
-            min={0}
-            max={50}
-            step={0.1}
-            value={volumeNaOH}
-            onChange={(e) => setVolumeNaOH(parseFloat(e.target.value))}
-            className="w-full accent-[#1D4ED8]"
-          />
-        </div>
+    <div className="space-y-4">
+      {/* Clean 3-Pill NCERT Titration Preset Bar */}
+      <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+        {(['sa-sb', 'wa-sb', 'wb-sa'] as TitrationPresetId[]).map((pid) => {
+          const active = preset === pid;
+          return (
+            <button
+              key={pid}
+              type="button"
+              onClick={() => {
+                setPreset(pid);
+                setVolumeTitrant(24.5);
+              }}
+              className={`px-3.5 py-2 rounded-lg font-semibold border transition-colors cursor-pointer ${
+                active
+                  ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                  : 'bg-white dark:bg-[#1B1D22] border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300 hover:border-[#1D4ED8]'
+              }`}
+            >
+              {TITRATION_PRESETS[pid].shortLabel}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Right: Erlenmeyer Flask Colorimeter & Indicator Selector */}
-      <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-6 flex flex-col justify-between">
-        <div>
-          <span className="text-xs font-mono uppercase tracking-widest text-stone-500">
-            COLORIMETRIC INDICATOR VESSEL
-          </span>
-          <div className="mt-3 flex gap-2">
-            <button
-              type="button"
-              onClick={() => setIndicator('phenolphthalein')}
-              className={`px-3 py-1.5 text-xs font-medium ${
-                indicator === 'phenolphthalein'
-                  ? 'bg-[#1A1918] text-white dark:bg-white dark:text-[#121316]'
-                  : 'border border-[#E7E4DF] dark:border-[#2E323B]'
-              }`}
-            >
-              Phenolphthalein (pH 8.2–10.0)
-            </button>
-            <button
-              type="button"
-              onClick={() => setIndicator('methyl-orange')}
-              className={`px-3 py-1.5 text-xs font-medium ${
-                indicator === 'methyl-orange'
-                  ? 'bg-[#1A1918] text-white dark:bg-white dark:text-[#121316]'
-                  : 'border border-[#E7E4DF] dark:border-[#2E323B]'
-              }`}
-            >
-              Methyl Orange (pH 3.1–4.4)
-            </button>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* LEFT: Upgraded Titration Curve SVG (viewBox="0 0 500 320") */}
+        <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-5 sm:p-6 space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-mono tracking-wider text-stone-500 dark:text-stone-400">
+              <span className="normal-case font-semibold">pH</span>{' '}
+              <span className="uppercase">Titration Curve</span> ·{' '}
+              <span className="normal-case font-medium text-stone-700 dark:text-stone-200">{meta.headerDesc}</span>
+            </span>
+            <span className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-[#60A5FA] tabular-nums">
+              pH = {currentPH.toFixed(2)}
+            </span>
           </div>
 
-          <div className="my-5 flex items-center justify-center">
-            <svg viewBox="0 0 180 180" className="w-40 h-40">
-              {/* Burette drop */}
-              <rect x="85" y="6" width="10" height="28" fill="none" stroke="#78716C" strokeWidth="1.5" />
-              <circle cx="90" cy="44" r="3.5" fill="#3B82F6" />
-              {/* Conical Flask outline */}
-              <path
-                d="M74 55 L74 82 L38 152 Q34 162 45 162 L135 162 Q146 162 142 152 L106 82 L106 55"
-                fill="none"
-                stroke="#44403C"
-                strokeWidth="2.2"
-              />
-              {/* Liquid inside flask */}
-              <path
-                d="M54 122 L39 152 Q36 160 45 160 L135 160 Q144 160 141 152 L126 122 Z"
-                fill={getFlaskColor()}
-                stroke="none"
-              />
-            </svg>
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] rounded-xl select-none"
+            role="img"
+            aria-label={`pH titration curve for ${meta.headerDesc}`}
+          >
+            {/* Indicator Transition Band */}
+            <rect
+              x={L}
+              y={yOf(bandTopPh)}
+              width={iw}
+              height={yOf(bandBotPh) - yOf(bandTopPh)}
+              fill={indicator === 'phenolphthalein' ? 'rgba(219, 39, 119, 0.14)' : 'rgba(249, 115, 22, 0.18)'}
+            />
+            <text
+              x={W - R - 6}
+              y={yOf((bandTopPh + bandBotPh) / 2) + 3}
+              textAnchor="end"
+              className={
+                indicator === 'phenolphthalein'
+                  ? 'fill-[#BE185D] dark:fill-pink-300 font-mono text-[9px] font-bold'
+                  : 'fill-[#C2410C] dark:fill-orange-300 font-mono text-[9px] font-bold'
+              }
+            >
+              {indicator === 'phenolphthalein' ? 'Phenolphthalein 8.2–10.0' : 'Methyl Orange 3.1–4.4'}
+            </text>
+
+            {/* Horizontal pH Gridlines & Ticks */}
+            {phTicks.map((ph) => (
+              <g key={`ph-${ph}`}>
+                <line
+                  x1={L}
+                  y1={yOf(ph)}
+                  x2={W - R}
+                  y2={yOf(ph)}
+                  className={ph === 7 ? 'stroke-stone-400/80 dark:stroke-stone-500/80' : 'stroke-stone-200 dark:stroke-stone-800'}
+                  strokeWidth={ph === 7 ? 1.1 : 0.9}
+                  strokeDasharray={ph === 7 ? '4 4' : undefined}
+                />
+                <text
+                  x={L - 8}
+                  y={yOf(ph) + 3.5}
+                  textAnchor="end"
+                  className={
+                    ph === 7
+                      ? 'fill-stone-700 dark:fill-stone-200 font-mono text-[9.5px] font-bold'
+                      : 'fill-stone-500 dark:fill-stone-400 font-mono text-[9.5px]'
+                  }
+                >
+                  {ph}
+                </text>
+              </g>
+            ))}
+
+            {/* Vertical Volume Gridlines & Ticks */}
+            {volTicks.map((v) => (
+              <g key={`vol-${v}`}>
+                <line
+                  x1={xOf(v)}
+                  y1={T}
+                  x2={xOf(v)}
+                  y2={H - B}
+                  className={v === 25 ? 'stroke-[#047857]/75 dark:stroke-emerald-400/75' : 'stroke-stone-200 dark:stroke-stone-800'}
+                  strokeWidth={v === 25 ? 1.2 : 0.9}
+                  strokeDasharray={v === 25 ? '4 3' : undefined}
+                />
+                <text
+                  x={xOf(v)}
+                  y={H - B + 16}
+                  textAnchor="middle"
+                  className={
+                    v === 25
+                      ? 'fill-[#047857] dark:fill-emerald-400 font-mono text-[9.5px] font-bold'
+                      : 'fill-stone-500 dark:fill-stone-400 font-mono text-[9.5px]'
+                  }
+                >
+                  {v}
+                </text>
+              </g>
+            ))}
+
+            {/* Axes */}
+            <line x1={L} y1={T} x2={L} y2={H - B} className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="1.5" />
+            <line x1={L} y1={H - B} x2={W - R} y2={H - B} className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="1.5" />
+
+            {/* Axis Titles */}
+            <text
+              x="16"
+              y={T + ih / 2}
+              textAnchor="middle"
+              transform={`rotate(-90, 16, ${T + ih / 2})`}
+              className="fill-stone-600 dark:fill-stone-300 font-mono text-[10.5px] font-semibold"
+            >
+              pH
+            </text>
+            <text x={L + iw / 2} y={H - 10} textAnchor="middle" className="fill-stone-600 dark:fill-stone-300 font-mono text-[10px] font-semibold">
+              Volume of 0.1 M {meta.titrantName} Added (mL)
+            </text>
+
+            {/* Half-Equivalence Point Marker (Weak Acid / Weak Base) */}
+            {meta.halfEqPh !== null && (
+              <g>
+                <line
+                  x1={L}
+                  y1={yOf(meta.halfEqPh)}
+                  x2={xOf(12.5)}
+                  y2={yOf(meta.halfEqPh)}
+                  className="stroke-[#6D28D9]/70 dark:stroke-violet-400/70"
+                  strokeWidth="1"
+                  strokeDasharray="3 3"
+                />
+                <circle cx={xOf(12.5)} cy={yOf(meta.halfEqPh)} r="4" className="fill-[#6D28D9] dark:fill-violet-400 stroke-white dark:stroke-[#121316]" strokeWidth="1.2" />
+                <text
+                  x={xOf(12.5)}
+                  y={preset === 'wa-sb' ? yOf(meta.halfEqPh) - 9 : yOf(meta.halfEqPh) + 15}
+                  textAnchor="middle"
+                  className="fill-[#6D28D9] dark:fill-violet-300 font-mono text-[8.5px] font-bold"
+                >
+                  {meta.halfEqLabel}
+                </text>
+              </g>
+            )}
+
+            {/* Titration Curve */}
+            <polyline fill="none" className="stroke-[#1D4ED8] dark:stroke-[#60A5FA]" strokeWidth="2.8" points={curvePts} />
+
+            {/* Equivalence Point Crosshair & Dot */}
+            <line
+              x1={L}
+              y1={yOf(meta.eqPh)}
+              x2={xOf(25)}
+              y2={yOf(meta.eqPh)}
+              className="stroke-[#047857]/75 dark:stroke-emerald-400/75"
+              strokeWidth="1.1"
+              strokeDasharray="4 3"
+            />
+            <circle cx={xOf(25)} cy={yOf(meta.eqPh)} r="4.5" className="fill-[#047857] dark:fill-emerald-400 stroke-white dark:stroke-[#121316]" strokeWidth="1.4" />
+            <text
+              x={xOf(25) + 7}
+              y={meta.eqPh > 8 ? yOf(meta.eqPh) + 15 : yOf(meta.eqPh) - 8}
+              className="fill-[#047857] dark:fill-emerald-300 font-mono text-[9px] font-bold"
+            >
+              Eq: 25.0 mL, pH {meta.eqPh.toFixed(2)}
+            </text>
+
+            {/* Current Operating Point */}
+            <circle cx={xOf(volumeTitrant)} cy={yOf(currentPH)} r="8" fill="#C2410C" fillOpacity="0.22" />
+            <circle
+              cx={xOf(volumeTitrant)}
+              cy={yOf(currentPH)}
+              r="5"
+              fill="#C2410C"
+              stroke="#FFFFFF"
+              strokeWidth="1.6"
+            />
+          </svg>
+
+          {/* Drop Steppers & Slider */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <span className="font-semibold text-[#1A1918] dark:text-[#F5F3EF] tabular-nums">
+                {meta.titrantName} Added: {volumeTitrant.toFixed(1)} mL
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handleVolumeChange(volumeTitrant - 0.5)}
+                  className="px-2 py-1 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 hover:border-[#1D4ED8] cursor-pointer"
+                >
+                  −0.5 mL
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleVolumeChange(volumeTitrant - 0.1)}
+                  className="px-2 py-1 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 hover:border-[#1D4ED8] cursor-pointer"
+                >
+                  −0.1 mL
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleVolumeChange(25.0)}
+                  className="px-2.5 py-1 rounded-md border border-[#047857] text-[#047857] dark:text-emerald-400 font-semibold hover:bg-emerald-50 dark:hover:bg-emerald-950/30 cursor-pointer"
+                >
+                  Equivalence (25.0 mL)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleVolumeChange(volumeTitrant + 0.1)}
+                  className="px-2 py-1 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 hover:border-[#1D4ED8] cursor-pointer"
+                >
+                  +0.1 mL
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleVolumeChange(volumeTitrant + 0.5)}
+                  className="px-2 py-1 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 hover:border-[#1D4ED8] cursor-pointer"
+                >
+                  +0.5 mL
+                </button>
+              </div>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={50}
+              step={0.1}
+              value={volumeTitrant}
+              onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
+              aria-label="Volume of titrant added in millilitres"
+              className="w-full accent-[#1D4ED8]"
+            />
           </div>
         </div>
 
-        <div className="border-t border-[#E7E4DF] dark:border-[#2E323B] pt-3 text-xs space-y-1.5">
-          <div className="flex justify-between font-mono">
-            <span className="text-stone-500">Observed Hue:</span>
-            <span className="font-semibold">
-              {indicator === 'phenolphthalein'
-                ? currentPH < 8.2
-                  ? 'Colorless (Benzenoid form)'
-                  : 'Magenta Pink (Quinonoid dianion)'
-                : currentPH < 3.1
-                ? 'Crimson Red (Acidic azo form)'
-                : currentPH < 4.4
-                ? 'Orange Transition'
-                : 'Golden Yellow (Alkaline form)'}
+        {/* RIGHT: Upgraded Burette + Stopcock + Graduated Conical Flask & Suitability */}
+        <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div className="space-y-3">
+            <span className="text-xs font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400">
+              Colorimetric Indicator Vessel
             </span>
+
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setIndicator('phenolphthalein')}
+                className={`px-2.5 py-2 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
+                  indicator === 'phenolphthalein'
+                    ? 'bg-[#BE185D] text-white border-[#BE185D]'
+                    : 'border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300'
+                }`}
+              >
+                Phenolphthalein (8.2–10.0)
+              </button>
+              <button
+                type="button"
+                onClick={() => setIndicator('methyl-orange')}
+                className={`px-2.5 py-2 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
+                  indicator === 'methyl-orange'
+                    ? 'bg-[#EA580C] text-white border-[#EA580C]'
+                    : 'border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300'
+                }`}
+              >
+                Methyl Orange (3.1–4.4)
+              </button>
+            </div>
+
+            {/* Large Crisp Burette + Stopcock + Graduated Conical Flask SVG */}
+            <div className="flex items-center justify-center rounded-xl bg-[#FAF8F6] dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] py-3">
+              <svg viewBox="0 0 260 280" className="w-full max-w-[235px] h-auto select-none" role="img" aria-label="Graduated burette dispensing titrant into colorimetric conical flask">
+                {/* Burette clamp arm */}
+                <line x1="22" y1="68" x2="112" y2="68" className="stroke-stone-400 dark:stroke-stone-600" strokeWidth="5" strokeLinecap="round" />
+                <rect x="18" y="18" width="8" height="252" rx="3" className="fill-stone-400 dark:fill-stone-600" />
+                <rect x="10" y="264" width="120" height="8" rx="3" className="fill-stone-400 dark:fill-stone-600" />
+
+                {/* Burette liquid fill (drops from 0 → 50 mL) */}
+                <rect
+                  x="119"
+                  y={meniscusY}
+                  width="22"
+                  height={Math.max(0, 120 - meniscusY)}
+                  fill="rgba(59, 130, 246, 0.34)"
+                />
+                <line x1="119" y1={meniscusY} x2="141" y2={meniscusY} stroke="#1D4ED8" strokeWidth="2" />
+
+                {/* Burette Glass Tube */}
+                <rect x="118" y="24" width="24" height="96" rx="2" fill="none" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="2" />
+                {[0, 10, 20, 30, 40, 50].map((mark) => {
+                  const my = 34 + (mark / 50) * 86;
+                  return (
+                    <g key={mark}>
+                      <line x1="118" y1={my} x2={mark % 20 === 0 ? 128 : 124} y2={my} className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="1" />
+                      {mark % 20 === 0 && (
+                        <text x="148" y={my + 3} className="fill-stone-500 dark:fill-stone-400 font-mono text-[8.5px]">
+                          {mark}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+                <text x="130" y="16" textAnchor="middle" className="fill-stone-600 dark:fill-stone-300 font-mono text-[9.5px] font-bold">
+                  0.1 M {meta.titrantName}
+                </text>
+
+                {/* Stopcock */}
+                <rect x="125" y="120" width="10" height="12" className="fill-stone-400 dark:stroke-stone-500" />
+                <rect x="112" y="124" width="36" height="6" rx="3" fill="#047857" />
+                <polygon points="128,132 132,132 130,144" className="fill-stone-500 dark:fill-stone-400" />
+
+                {/* Animated falling titrant droplet whenever V changes */}
+                <circle key={dropFlashKey} cx="130" cy="160" r="3.5" fill="#3B82F6" opacity="0.9">
+                  <animate attributeName="cy" from="146" to={liqTopY} dur="0.45s" repeatCount="1" fill="freeze" />
+                  <animate attributeName="opacity" from="0.95" to="0" dur="0.45s" repeatCount="1" fill="freeze" />
+                </circle>
+
+                {/* Flask liquid volume (smoothly tinted) */}
+                <path
+                  d={`M ${leftEdgeX.toFixed(1)} ${liqTopY.toFixed(1)} L 58 256 Q 55 264 64 264 L 196 264 Q 205 264 202 256 L ${rightEdgeX.toFixed(1)} ${liqTopY.toFixed(1)} Z`}
+                  fill={getSmoothFlaskColor(indicator, currentPH)}
+                  style={{ transition: 'fill 180ms ease' }}
+                />
+
+                {/* Conical Flask glass outline */}
+                <path
+                  d="M 114 146 L 114 166 L 56 254 Q 52 264 64 264 L 196 264 Q 208 264 204 254 L 146 166 L 146 146"
+                  fill="none"
+                  className="stroke-stone-600 dark:stroke-stone-300"
+                  strokeWidth="2.4"
+                />
+                <line x1="108" y1="146" x2="152" y2="146" className="stroke-stone-600 dark:stroke-stone-300" strokeWidth="2.4" />
+                <text x="130" y="246" textAnchor="middle" className="fill-stone-800 dark:fill-stone-100 font-mono text-[10.5px] font-bold">
+                  pH {currentPH.toFixed(2)}
+                </text>
+              </svg>
+            </div>
           </div>
-          <div className="text-stone-500">
-            <MathTex tex="\text{HIn}(aq) \rightleftharpoons \text{H}^+(aq) + \text{In}^-(aq)" />
+
+          <div className="space-y-3">
+            {/* Indicator Suitability Badge */}
+            <div
+              className={`rounded-xl px-3.5 py-2.5 border text-xs font-mono space-y-1 ${
+                isSuitable
+                  ? 'bg-[#ECFDF5] dark:bg-[#112620] border-[#A7F3D0] dark:border-[#245746] text-[#065F46] dark:text-emerald-200'
+                  : 'bg-[#FEF2F2] dark:bg-[#2A1418] border-[#FECACA] dark:border-[#5D2930] text-[#991B1B] dark:text-rose-200'
+              }`}
+            >
+              <div className="font-bold">
+                {isSuitable
+                  ? 'Suitable Indicator ✓ (Overlaps steep equivalence jump)'
+                  : 'Unsuitable Indicator ✗ (Changes colour outside equivalence!)'}
+              </div>
+              <div className="font-sans text-[11px] leading-snug opacity-90">
+                {meta.suitabilityNote[indicator]}
+              </div>
+            </div>
+
+            {/* Compact Colour Scale Strip */}
+            {indicator === 'phenolphthalein' ? (
+              <div className="grid grid-cols-3 gap-1 text-center font-mono text-[10px]">
+                <div className="rounded-md py-1.5 px-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300/70">
+                  &lt; 8.2 · Clear (HIn)
+                </div>
+                <div className="rounded-md py-1.5 px-1 bg-pink-200 dark:bg-pink-900/50 text-pink-900 dark:text-pink-200 border border-pink-300/70">
+                  8.2–10.0 · Pink
+                </div>
+                <div className="rounded-md py-1.5 px-1 bg-pink-600 text-white border border-pink-700">
+                  &gt; 10.0 · Magenta (In⁻)
+                </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-3 gap-1 text-center font-mono text-[10px]">
+                <div className="rounded-md py-1.5 px-1 bg-red-600 text-white border border-red-700">
+                  &lt; 3.1 · Red (HIn)
+                </div>
+                <div className="rounded-md py-1.5 px-1 bg-orange-500 text-white border border-orange-600">
+                  3.1–4.4 · Orange
+                </div>
+                <div className="rounded-md py-1.5 px-1 bg-yellow-400 text-stone-900 border border-yellow-500">
+                  &gt; 4.4 · Yellow (In⁻)
+                </div>
+              </div>
+            )}
+
+            <div className="pt-2 border-t border-[#E7E4DF] dark:border-[#2E323B] text-xs font-mono text-stone-600 dark:text-stone-300 flex items-center justify-between gap-2">
+              <span>HIn(aq) ⇌ H⁺(aq) + In⁻(aq)</span>
+              <span className="text-[11px] text-stone-500 dark:text-stone-400">
+                {indicator === 'phenolphthalein'
+                  ? currentPH < 8.2
+                    ? 'Colourless'
+                    : currentPH < 10.0
+                      ? 'Blush Pink'
+                      : 'Magenta Pink'
+                  : currentPH < 3.1
+                    ? 'Crimson Red'
+                    : currentPH < 4.4
+                      ? 'Orange'
+                      : 'Golden Yellow'}
+              </span>
+            </div>
           </div>
         </div>
       </div>

@@ -462,7 +462,8 @@ export const VseprStudio3D: React.FC<VseprStudio3DProps> = ({ initialMoleculeId 
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 1.8, 6.8);
+    // Offset off-axis (azimuth +26°, elevation +18°) so all CH₄/PCl₅/SF₄/SF₆/XeF₄ atoms are visible immediately
+    camera.position.set(2.92, 2.16, 5.99);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: !isSoftwareGl,
@@ -872,6 +873,15 @@ export const VseprStudio3D: React.FC<VseprStudio3DProps> = ({ initialMoleculeId 
               </span>
             )}
           </div>
+
+          {/* Subtle 1-line atom & lone-pair legend chip */}
+          {!(quizActive && !quizRevealed) && (
+            <div className="relative z-10 px-4 pt-1.5 flex justify-end pointer-events-none">
+              <span className="px-2.5 py-0.5 rounded-full bg-white/85 dark:bg-[#1B1D22]/85 border border-[#E5E0D8] dark:border-[#2E323B] text-[10px] font-mono text-stone-600 dark:text-stone-300">
+                Orange = Central Atom · Blue = Bonded Atom · Amber Lobe = Lone Pair
+              </span>
+            </div>
+          )}
 
           {/* Isolated Three.js Canvas Mount */}
           <div
