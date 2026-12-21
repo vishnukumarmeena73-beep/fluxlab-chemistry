@@ -35,7 +35,7 @@ export const Class9Ch5PlatesSVG: React.FC = () => {
 
         <div className="mt-4 bg-[#FBF9F6] dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] p-2.5 sm:p-4 max-w-full">
           <svg
-            viewBox="0 0 740 340"
+            viewBox="0 0 740 366"
             className="w-full max-w-full h-auto block"
             role="img"
             aria-label="Three-panel scientific comparison of True Solution, Colloid, and Suspension showing magnified microscopic particle insets and the glowing Tyndall light cone in the colloid beaker"
@@ -78,16 +78,16 @@ export const Class9Ch5PlatesSVG: React.FC = () => {
             {/* Subtle horizontal reference bench line */}
             <line
               x1="16"
-              y1="274"
+              y1="296"
               x2="724"
-              y2="274"
+              y2="296"
               className="stroke-stone-300 dark:stroke-stone-700"
               strokeWidth="1.2"
               strokeDasharray="4 4"
             />
 
             {/* Left Torch / Laser Source */}
-            <g transform="translate(14, 194)">
+            <g transform="translate(14, 216)">
               <rect x="0" y="0" width="54" height="30" rx="4" className="fill-[#1A1918] dark:fill-stone-700" />
               <rect x="54" y="6" width="9" height="18" rx="1.5" fill="#EA580C" />
               <text x="27" y="13" textAnchor="middle" fill="#F5F3EF" className="font-mono text-[7.5px] font-bold">
@@ -98,97 +98,32 @@ export const Class9Ch5PlatesSVG: React.FC = () => {
               </text>
             </g>
 
-            {/* ===============================================================
-                PANEL 1: TRUE SOLUTION (< 1 nm)
-               =============================================================== */}
-            <rect
-              x="92"
-              y="12"
-              width="196"
-              height="316"
-              rx="6"
-              className="fill-[#FFFFFF] dark:fill-[#1B1D22] stroke-[#E7E4DF] dark:stroke-[#2E323B]"
-              strokeWidth="1.1"
-            />
-            <text
-              x="190"
-              y="32"
-              textAnchor="middle"
-              className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10px] font-bold"
-            >
+            {/* PANEL 1: TRUE SOLUTION (< 1 nm) */}
+            <rect x="92" y="12" width="196" height="340" rx="6" className="fill-[#FFFFFF] dark:fill-[#1B1D22] stroke-[#E7E4DF] dark:stroke-[#2E323B]" strokeWidth="1.1" />
+            <text x="190" y="32" textAnchor="middle" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10px] font-bold">
               (1) TRUE SOLUTION
             </text>
-            <text
-              x="190"
-              y="45"
-              textAnchor="middle"
-              className="fill-stone-500 dark:fill-stone-400 font-mono text-[8.5px]"
-            >
+            <text x="190" y="45" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8.5px]">
               Aqueous NaCl / Sugar (&lt; 1 nm)
             </text>
 
-            {/* Magnified Circular Inset 1 */}
-            <g transform="translate(190, 95)">
-              <circle
-                cx="0"
-                cy="0"
-                r="36"
-                fill="#1D4ED8"
-                fillOpacity="0.06"
-                className="stroke-[#1D4ED8] dark:stroke-[#60A5FA]"
-                strokeWidth="1.5"
-                strokeDasharray="3 2"
-              />
-              {/* Straight un-deflected light ray through microscopic inset */}
+            <g transform="translate(190, 92)">
+              <circle cx="0" cy="0" r="36" fill="#1D4ED8" fillOpacity="0.06" className="stroke-[#1D4ED8] dark:stroke-[#60A5FA]" strokeWidth="1.5" strokeDasharray="3 2" />
               <line x1="-30" y1="0" x2="26" y2="0" stroke="#D97706" strokeWidth="1.4" markerEnd="url(#c9RayArrow)" opacity="0.7" />
-              {/* Tiny sub-nanometre dissolved ions */}
-              {[
-                [-18, -16],
-                [12, -18],
-                [-20, 14],
-                [16, 15],
-                [-4, -10],
-                [4, 12],
-                [-12, -2],
-                [20, -4],
-                [0, -22],
-                [-6, 22],
-              ].map(([px, py], i) => (
-                <circle
-                  key={`ts-${i}`}
-                  cx={px}
-                  cy={py}
-                  r="1.7"
-                  fill={i % 2 === 0 ? '#1D4ED8' : '#0284C7'}
-                />
+              {[[-18,-16],[12,-18],[-20,14],[16,15],[-4,-10],[4,12],[-12,-2],[20,-4],[0,-22],[-6,22]].map(([px, py], i) => (
+                <circle key={`ts-${i}`} cx={px} cy={py} r="1.7" fill={i % 2 === 0 ? '#1D4ED8' : '#0284C7'} />
               ))}
-              <text x="0" y="30" textAnchor="middle" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[7px] font-semibold">
-                Ions &lt; 10⁻⁹ m
-              </text>
             </g>
-            {/* Connector from inset to beaker */}
-            <line
-              x1="190"
-              y1="131"
-              x2="190"
-              y2="160"
-              className="stroke-[#1D4ED8]/50 dark:stroke-[#60A5FA]/50"
-              strokeWidth="1"
-              strokeDasharray="2 2"
-            />
+            <text x="190" y="144" textAnchor="middle" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[8px] font-semibold">
+              Ions &lt; 1 nm
+            </text>
+            <line x1="190" y1="150" x2="190" y2="180" className="stroke-[#1D4ED8]/50 dark:stroke-[#60A5FA]/50" strokeWidth="1" strokeDasharray="2 2" />
 
-            {/* Beaker 1 */}
-            <g transform="translate(126, 154)">
+            <g transform="translate(126, 176)">
               <rect x="6" y="20" width="116" height="96" fill="#1D4ED8" fillOpacity="0.07" />
               <line x1="6" y1="20" x2="122" y2="20" stroke="#1D4ED8" strokeWidth="1.1" opacity="0.45" />
-              <path
-                d="M 2 4 L 6 4 L 6 114 Q 6 118 10 118 L 118 118 Q 122 118 122 114 L 122 4 L 126 4"
-                fill="none"
-                className="stroke-stone-600 dark:stroke-stone-400"
-                strokeWidth="1.8"
-              />
-              {/* Invisible beam hint inside true solution */}
-              <line x1="6" y1="55" x2="122" y2="55" stroke="#EA580C" strokeWidth="1.1" strokeDasharray="3 5" opacity="0.26" />
+              <path d="M 2 4 L 6 4 L 6 114 Q 6 118 10 118 L 118 118 Q 122 118 122 114 L 122 4 L 126 4" fill="none" className="stroke-stone-600 dark:stroke-stone-400" strokeWidth="1.8" />
+              <line x1="6" y1="55" x2="122" y2="55" stroke="#EA580C" strokeWidth="1.1" strokeDasharray="3 5" opacity="0.28" />
               <circle cx="6" cy="55" r="2.8" fill="#EA580C" />
               <circle cx="122" cy="55" r="2.8" fill="#EA580C" />
               <text x="64" y="45" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8px] font-semibold">
@@ -199,129 +134,49 @@ export const Class9Ch5PlatesSVG: React.FC = () => {
               </text>
             </g>
 
-            {/* Footer specs Panel 1 */}
-            <text x="190" y="294" textAnchor="middle" className="fill-[#1A1918] dark:fill-[#F5F3EF] font-mono text-[8.5px] font-semibold">
+            <text x="190" y="317" textAnchor="middle" className="fill-[#1A1918] dark:fill-[#F5F3EF] font-mono text-[8.5px] font-semibold">
               Homogeneous · No Tyndall
             </text>
-            <text x="190" y="309" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8px]">
+            <text x="190" y="332" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8px]">
               Passes through filter paper
             </text>
 
-            {/* ===============================================================
-                PANEL 2: COLLOID (1–1000 nm) — TYNDALL CONE
-               =============================================================== */}
-            <rect
-              x="312"
-              y="12"
-              width="196"
-              height="316"
-              rx="6"
-              className="fill-[#FFFFFF] dark:fill-[#1B1D22] stroke-[#D97706]/55 dark:stroke-amber-500/45"
-              strokeWidth="1.3"
-            />
-            <text
-              x="410"
-              y="32"
-              textAnchor="middle"
-              className="fill-[#B45309] dark:fill-amber-400 font-mono text-[10px] font-bold"
-            >
+            {/* PANEL 2: COLLOID (1–1000 nm) */}
+            <rect x="312" y="12" width="196" height="340" rx="6" className="fill-[#FFFFFF] dark:fill-[#1B1D22] stroke-[#D97706]/55 dark:stroke-amber-500/45" strokeWidth="1.3" />
+            <text x="410" y="32" textAnchor="middle" className="fill-[#B45309] dark:fill-amber-400 font-mono text-[10px] font-bold">
               (2) COLLOIDAL SOL
             </text>
-            <text
-              x="410"
-              y="45"
-              textAnchor="middle"
-              className="fill-stone-500 dark:fill-stone-400 font-mono text-[8.5px]"
-            >
+            <text x="410" y="45" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8.5px]">
               Dilute Milk / Starch (1–1000 nm)
             </text>
 
-            {/* Magnified Circular Inset 2: Dispersed particles scattering rays */}
-            <g transform="translate(410, 95)">
-              <circle
-                cx="0"
-                cy="0"
-                r="36"
-                fill="#F59E0B"
-                fillOpacity="0.09"
-                stroke="#D97706"
-                strokeWidth="1.5"
-                strokeDasharray="3 2"
-              />
-              {/* Incident & laterally scattered rays */}
+            <g transform="translate(410, 92)">
+              <circle cx="0" cy="0" r="36" fill="#F59E0B" fillOpacity="0.09" stroke="#D97706" strokeWidth="1.5" strokeDasharray="3 2" />
               <line x1="-30" y1="0" x2="-4" y2="0" stroke="#D97706" strokeWidth="1.8" />
               <line x1="-2" y1="0" x2="22" y2="-16" stroke="#D97706" strokeWidth="1.3" markerEnd="url(#c9RayArrow)" />
               <line x1="-2" y1="0" x2="24" y2="14" stroke="#D97706" strokeWidth="1.3" markerEnd="url(#c9RayArrow)" />
               <line x1="-2" y1="0" x2="10" y2="-24" stroke="#F59E0B" strokeWidth="1.1" markerEnd="url(#c9RayArrow)" />
-              {/* Medium colloidal droplets */}
-              {[
-                [-16, -15],
-                [14, -14],
-                [-15, 16],
-                [15, 14],
-                [-2, 0],
-                [2, -20],
-              ].map(([px, py], i) => (
-                <circle
-                  key={`col-${i}`}
-                  cx={px}
-                  cy={py}
-                  r={i === 4 ? 4.4 : 3.4}
-                  fill="#D97706"
-                  fillOpacity={i === 4 ? 0.92 : 0.6}
-                />
+              {[[-16,-15],[14,-14],[-15,16],[15,14],[-2,0],[2,-20]].map(([px, py], i) => (
+                <circle key={`col-${i}`} cx={px} cy={py} r={i === 4 ? 4.4 : 3.4} fill="#D97706" fillOpacity={i === 4 ? 0.92 : 0.6} />
               ))}
-              <text x="0" y="30" textAnchor="middle" className="fill-[#B45309] dark:fill-amber-300 font-mono text-[7px] font-semibold">
-                Light Scattered!
-              </text>
             </g>
-            <line
-              x1="410"
-              y1="131"
-              x2="410"
-              y2="160"
-              stroke="#D97706"
-              strokeOpacity="0.55"
-              strokeWidth="1"
-              strokeDasharray="2 2"
-            />
+            <text x="410" y="144" textAnchor="middle" className="fill-[#B45309] dark:fill-amber-300 font-mono text-[8px] font-semibold">
+              Light Scattered!
+            </text>
+            <line x1="410" y1="150" x2="410" y2="180" stroke="#D97706" strokeOpacity="0.55" strokeWidth="1" strokeDasharray="2 2" />
 
-            {/* Beaker 2 */}
-            <g transform="translate(346, 154)">
+            <g transform="translate(346, 176)">
               <rect x="6" y="20" width="116" height="96" fill="#E7E4DF" fillOpacity="0.55" className="dark:fill-stone-400/20" />
               <line x1="6" y1="20" x2="122" y2="20" stroke="#94A3B8" strokeWidth="1.1" opacity="0.7" />
-              {/* Scattered background colloidal particles */}
-              {[
-                [22, 34],
-                [50, 38],
-                [88, 32],
-                [108, 42],
-                [26, 86],
-                [60, 94],
-                [96, 88],
-                [112, 76],
-              ].map(([cx, cy], i) => (
+              {[[22,34],[50,38],[88,32],[108,42],[26,86],[60,94],[96,88],[112,76]].map(([cx, cy], i) => (
                 <circle key={`cb-${i}`} cx={cx} cy={cy} r="2.1" fill="#78716C" opacity="0.45" />
               ))}
-              {/* Glowing Tyndall Light Cone */}
               <polygon points="6,48 122,42 122,68 6,62" fill="url(#c9TyndallGlow)" />
               <line x1="6" y1="55" x2="122" y2="55" stroke="#FEF9C3" strokeWidth="2.8" opacity="0.95" />
-              {[24, 46, 68, 90, 108].map((sx, i) => (
-                <circle
-                  key={`tyn-${i}`}
-                  cx={sx}
-                  cy={55 + (i % 2 === 0 ? -3 : 3)}
-                  r="2.6"
-                  fill="#FFFBEB"
-                  opacity="0.95"
-                />
+              {[24,46,68,90,108].map((sx, i) => (
+                <circle key={`tyn-${i}`} cx={sx} cy={55 + (i % 2 === 0 ? -3 : 3)} r="2.6" fill="#FFFBEB" opacity="0.95" />
               ))}
-              <path
-                d="M 2 4 L 6 4 L 6 114 Q 6 118 10 118 L 118 118 Q 122 118 122 114 L 122 4 L 126 4"
-                fill="none"
-                className="stroke-stone-600 dark:stroke-stone-400"
-                strokeWidth="1.8"
-              />
+              <path d="M 2 4 L 6 4 L 6 114 Q 6 118 10 118 L 118 118 Q 122 118 122 114 L 122 4 L 126 4" fill="none" className="stroke-stone-600 dark:stroke-stone-400" strokeWidth="1.8" />
               <text x="64" y="36" textAnchor="middle" className="fill-[#B45309] dark:fill-amber-300 font-mono text-[8px] font-bold">
                 TYNDALL CONE
               </text>
@@ -330,135 +185,70 @@ export const Class9Ch5PlatesSVG: React.FC = () => {
               </text>
             </g>
 
-            {/* Footer specs Panel 2 */}
-            <text x="410" y="294" textAnchor="middle" className="fill-[#B45309] dark:fill-amber-400 font-mono text-[8.5px] font-semibold">
+            <text x="410" y="317" textAnchor="middle" className="fill-[#B45309] dark:fill-amber-400 font-mono text-[8.5px] font-semibold">
               Heterogeneous · Vivid Beam
             </text>
-            <text x="410" y="309" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8px]">
+            <text x="410" y="332" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8px]">
               Separated by centrifugation
             </text>
 
-            {/* ===============================================================
-                PANEL 3: SUSPENSION (> 1000 nm)
-               =============================================================== */}
-            <rect
-              x="532"
-              y="12"
-              width="196"
-              height="316"
-              rx="6"
-              className="fill-[#FFFFFF] dark:fill-[#1B1D22] stroke-[#E7E4DF] dark:stroke-[#2E323B]"
-              strokeWidth="1.1"
-            />
-            <text
-              x="630"
-              y="32"
-              textAnchor="middle"
-              className="fill-stone-700 dark:fill-stone-200 font-mono text-[10px] font-bold"
-            >
+            {/* PANEL 3: SUSPENSION (> 1000 nm) */}
+            <rect x="532" y="12" width="196" height="340" rx="6" className="fill-[#FFFFFF] dark:fill-[#1B1D22] stroke-[#E7E4DF] dark:stroke-[#2E323B]" strokeWidth="1.1" />
+            <text x="630" y="32" textAnchor="middle" className="fill-stone-700 dark:fill-stone-200 font-mono text-[10px] font-bold">
               (3) SUSPENSION
             </text>
-            <text
-              x="630"
-              y="45"
-              textAnchor="middle"
-              className="fill-stone-500 dark:fill-stone-400 font-mono text-[8.5px]"
-            >
+            <text x="630" y="45" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8.5px]">
               Chalk / Mud in Water (&gt; 1000 nm)
             </text>
 
-            {/* Magnified Circular Inset 3: Coarse settling grains */}
-            <g transform="translate(630, 95)">
-              <circle
-                cx="0"
-                cy="0"
-                r="36"
-                fill="#64748B"
-                fillOpacity="0.09"
-                stroke="#64748B"
-                strokeWidth="1.5"
-                strokeDasharray="3 2"
-              />
-              {/* Large coarse visible grains */}
+            <g transform="translate(630, 92)">
+              <circle cx="0" cy="0" r="36" fill="#64748B" fillOpacity="0.09" stroke="#64748B" strokeWidth="1.5" strokeDasharray="3 2" />
               <polygon points="-18,-14 -8,-18 -4,-6 -16,-4" fill="#64748B" opacity="0.82" />
               <polygon points="8,-16 20,-10 16,2 4,-2" fill="#475569" opacity="0.82" />
               <polygon points="-14,6 -2,4 2,16 -12,18" fill="#64748B" opacity="0.78" />
               <polygon points="10,8 22,12 16,22 6,18" fill="#475569" opacity="0.78" />
-              {/* Downward gravity arrows */}
               <line x1="-11" y1="-2" x2="-11" y2="6" stroke="#64748B" strokeWidth="1.2" markerEnd="url(#c9GravArrow)" />
               <line x1="12" y1="2" x2="12" y2="10" stroke="#64748B" strokeWidth="1.2" markerEnd="url(#c9GravArrow)" />
-              <text x="0" y="30" textAnchor="middle" className="fill-stone-600 dark:fill-stone-300 font-mono text-[7px] font-semibold">
-                Settles Under Gravity
-              </text>
             </g>
-            <line
-              x1="630"
-              y1="131"
-              x2="630"
-              y2="160"
-              stroke="#64748B"
-              strokeOpacity="0.55"
-              strokeWidth="1"
-              strokeDasharray="2 2"
-            />
+            <text x="630" y="144" textAnchor="middle" className="fill-stone-600 dark:fill-stone-300 font-mono text-[8px] font-semibold">
+              Settles Under Gravity
+            </text>
+            <line x1="630" y1="150" x2="630" y2="180" stroke="#64748B" strokeOpacity="0.55" strokeWidth="1" strokeDasharray="2 2" />
 
-            {/* Beaker 3 */}
-            <g transform="translate(566, 154)">
+            <g transform="translate(566, 176)">
               <rect x="6" y="20" width="116" height="96" fill="#94A3B8" fillOpacity="0.16" />
               <line x1="6" y1="20" x2="122" y2="20" stroke="#64748B" strokeWidth="1.1" opacity="0.6" />
-              {/* Dimmed/blocked beam */}
               <polygon points="6,48 92,38 92,72 6,62" fill="url(#c9SuspBeam)" />
-              {/* Suspended visible coarse particles */}
-              {[
-                [26, 44],
-                [54, 54],
-                [84, 48],
-                [40, 74],
-                [72, 70],
-                [102, 78],
-                [30, 94],
-                [88, 92],
-              ].map(([cx, cy], i) => (
+              {[[26,44],[54,54],[84,48],[40,74],[72,70],[102,78],[30,94],[88,92]].map(([cx, cy], i) => (
                 <circle key={`sp-${i}`} cx={cx} cy={cy} r="3.8" fill="#64748B" opacity="0.72" />
               ))}
-              {/* Settled sediment pile at beaker bottom */}
-              <path
-                d="M 7 110 Q 38 102 64 107 Q 92 103 121 110 L 121 117 L 7 117 Z"
-                fill="#475569"
-                opacity="0.88"
-              />
-              <path
-                d="M 2 4 L 6 4 L 6 114 Q 6 118 10 118 L 118 118 Q 122 118 122 114 L 122 4 L 126 4"
-                fill="none"
-                className="stroke-stone-600 dark:stroke-stone-400"
-                strokeWidth="1.8"
-              />
+              <path d="M 7 110 Q 38 102 64 107 Q 92 103 121 110 L 121 117 L 7 117 Z" fill="#475569" opacity="0.88" />
+              <path d="M 2 4 L 6 4 L 6 114 Q 6 118 10 118 L 118 118 Q 122 118 122 114 L 122 4 L 126 4" fill="none" className="stroke-stone-600 dark:stroke-stone-400" strokeWidth="1.8" />
               <text x="64" y="36" textAnchor="middle" className="fill-stone-600 dark:fill-stone-300 font-mono text-[8px] font-semibold">
-                OPAQUE / BLOCKED
+                SCATTERED / ATTENUATED
               </text>
               <text x="64" y="102" textAnchor="middle" className="fill-stone-700 dark:fill-stone-200 font-mono text-[7px] font-semibold">
                 Settled Sediment
               </text>
             </g>
 
-            {/* Footer specs Panel 3 */}
-            <text x="630" y="294" textAnchor="middle" className="fill-[#1A1918] dark:fill-[#F5F3EF] font-mono text-[8.5px] font-semibold">
+            <text x="630" y="317" textAnchor="middle" className="fill-[#1A1918] dark:fill-[#F5F3EF] font-mono text-[8.5px] font-semibold">
               Unstable · Visible Grains
             </text>
-            <text x="630" y="309" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8px]">
+            <text x="630" y="332" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8px]">
               Retained on filter paper
             </text>
 
-            {/* Continuous Horizontal Laser Beam Connecting Torch → Beaker 1 → Beaker 2 → Beaker 3 */}
-            <line x1="77" y1="209" x2="132" y2="209" stroke="#EA580C" strokeWidth="2.6" />
-            <line x1="248" y1="209" x2="352" y2="209" stroke="#EA580C" strokeWidth="2.6" />
-            <line x1="468" y1="209" x2="572" y2="209" stroke="#EA580C" strokeWidth="2.1" opacity="0.75" />
+            {/* Continuous Horizontal Light Beam */}
+            <line x1="77" y1="231" x2="132" y2="231" stroke="#EA580C" strokeWidth="2.6" />
+            <line x1="248" y1="231" x2="352" y2="231" stroke="#EA580C" strokeWidth="2.6" />
+            <line x1="468" y1="231" x2="572" y2="231" stroke="#EA580C" strokeWidth="2.1" opacity="0.75" />
           </svg>
         </div>
 
         <figcaption className="mt-3 text-xs text-stone-600 dark:text-stone-400 leading-relaxed flex flex-wrap items-center justify-between gap-2">
           <span>
-            Optical diagnostic across particle regimes: True solutions (<MathTex tex="< 1\text{ nm}" />) transmit light invisibly; colloids (<MathTex tex="1\text{–}1000\text{ nm}" />) exhibit a persistent Tyndall cone; suspensions (<MathTex tex="> 1000\text{ nm}" />) settle out and are trapped by filter paper.
+            Optical diagnostic across particle regimes: True solutions (&lt; 1 nm) transmit light invisibly; colloids (1–1000 nm) exhibit a persistent Tyndall cone; suspensions (&gt; 1000 nm) settle out and are trapped by filter paper. <em>Freshly stirred suspensions also scatter light until particles settle.</em>
           </span>
         </figcaption>
       </figure>
@@ -483,7 +273,7 @@ export const Class9Ch5PlatesSVG: React.FC = () => {
 
         <div className="mt-4 bg-[#FBF9F6] dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] p-2.5 sm:p-4 max-w-full">
           <svg
-            viewBox="0 0 740 465"
+            viewBox="0 0 740 492"
             className="w-full max-w-full h-auto block"
             role="img"
             aria-label="Four-panel separation apparatus schematic showing Separating Funnel, Sublimation Setup, Paper Chromatography, and Simple Distillation"
@@ -598,11 +388,11 @@ export const Class9Ch5PlatesSVG: React.FC = () => {
                 Stopcock Valve
               </text>
 
-              <text x="208" y="180" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[8px] font-semibold">
+              <text x="196" y="180" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[7.6px] font-semibold">
                 Principle: Density difference
               </text>
-              <text x="208" y="192" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.5px]">
-                of two immiscible liquids
+              <text x="196" y="192" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.3px]">
+                of immiscible liquids
               </text>
             </g>
 
@@ -694,19 +484,9 @@ export const Class9Ch5PlatesSVG: React.FC = () => {
               </text>
             </g>
 
-            {/* ===============================================================
-                SUB-PANEL (c): PAPER CHROMATOGRAPHY (BOTTOM-LEFT)
-               =============================================================== */}
-            <g transform="translate(12, 238)">
-              <rect
-                x="0"
-                y="0"
-                width="350"
-                height="215"
-                rx="6"
-                className="fill-[#FFFFFF] dark:fill-[#1B1D22] stroke-[#E7E4DF] dark:stroke-[#2E323B]"
-                strokeWidth="1.1"
-              />
+            {/* SUB-PANEL (c): PAPER CHROMATOGRAPHY (BOTTOM-LEFT) */}
+            <g transform="translate(12, 240)">
+              <rect x="0" y="0" width="350" height="240" rx="6" className="fill-[#FFFFFF] dark:fill-[#1B1D22] stroke-[#E7E4DF] dark:stroke-[#2E323B]" strokeWidth="1.1" />
               <text x="14" y="22" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[10px] font-bold">
                 (c) PAPER CHROMATOGRAPHY
               </text>
@@ -714,188 +494,121 @@ export const Class9Ch5PlatesSVG: React.FC = () => {
                 Dyes in Black Ink
               </text>
 
-              {/* Glass Chromatography Jar */}
-              <rect
-                x="44"
-                y="44"
-                width="116"
-                height="152"
-                rx="3"
-                fill="none"
-                className="stroke-stone-600 dark:stroke-stone-400"
-                strokeWidth="1.7"
-              />
-              {/* Glass Rod & Clip */}
-              <line x1="36" y1="44" x2="168" y2="44" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="2.4" />
-              {/* Shallow Solvent Pool at Bottom */}
-              <rect x="45" y="172" width="114" height="23" fill="#0284C7" fillOpacity="0.22" />
-              <line x1="45" y1="172" x2="159" y2="172" stroke="#0284C7" strokeWidth="1.2" />
+              <rect x="44" y="42" width="112" height="136" rx="3" fill="none" className="stroke-stone-600 dark:stroke-stone-400" strokeWidth="1.7" />
+              <line x1="36" y1="42" x2="164" y2="42" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="2.4" />
+              <rect x="45" y="156" width="110" height="21" fill="#0284C7" fillOpacity="0.22" />
+              <line x1="45" y1="156" x2="155" y2="156" stroke="#0284C7" strokeWidth="1.2" />
 
-              {/* Filter Paper Strip */}
-              <rect
-                x="72"
-                y="46"
-                width="60"
-                height="136"
-                className="fill-[#FAF8F6] dark:fill-[#242830] stroke-stone-400 dark:stroke-stone-500"
-                strokeWidth="1.2"
-              />
+              <rect x="70" y="44" width="60" height="122" className="fill-[#FAF8F6] dark:fill-[#242830] stroke-stone-400 dark:stroke-stone-500" strokeWidth="1.2" />
+              <line x1="70" y1="64" x2="130" y2="64" stroke="#1D4ED8" strokeWidth="1.3" strokeDasharray="3 2" />
+              <line x1="70" y1="142" x2="130" y2="142" className="stroke-stone-600 dark:stroke-stone-400" strokeWidth="1.2" strokeDasharray="2 2" />
+              <circle cx="100" cy="142" r="2.8" className="fill-stone-400 dark:fill-stone-500" opacity="0.65" />
 
-              {/* Solvent Front Line */}
-              <line x1="72" y1="68" x2="132" y2="68" stroke="#1D4ED8" strokeWidth="1.3" strokeDasharray="3 2" />
-              {/* Pencil Baseline (above water surface!) */}
-              <line x1="72" y1="158" x2="132" y2="158" className="stroke-stone-600 dark:stroke-stone-400" strokeWidth="1.2" strokeDasharray="2 2" />
-              {/* Original Ink Spot faded marker */}
-              <circle cx="102" cy="158" r="2.8" className="fill-stone-400 dark:fill-stone-500" opacity="0.65" />
+              <ellipse cx="100" cy="80" rx="11" ry="5.5" fill="#F59E0B" fillOpacity="0.9" />
+              <ellipse cx="100" cy="103" rx="11" ry="5.5" fill="#1D4ED8" fillOpacity="0.86" />
+              <ellipse cx="100" cy="124" rx="11" ry="5.5" fill="#047857" fillOpacity="0.86" />
+              <line x1="58" y1="148" x2="58" y2="69" stroke="#1D4ED8" strokeWidth="1.4" markerEnd="url(#c9SepArrow)" />
 
-              {/* Separated Rising Dye Bands */}
-              <ellipse cx="102" cy="84" rx="11" ry="5.5" fill="#F59E0B" fillOpacity="0.9" />
-              <ellipse cx="102" cy="110" rx="11" ry="5.5" fill="#1D4ED8" fillOpacity="0.86" />
-              <ellipse cx="102" cy="136" rx="11" ry="5.5" fill="#047857" fillOpacity="0.86" />
-
-              {/* Capillary Rise Arrow */}
-              <line x1="60" y1="164" x2="60" y2="74" stroke="#1D4ED8" strokeWidth="1.4" markerEnd="url(#c9SepArrow)" />
-
-              {/* Callout Labels */}
-              <line x1="134" y1="68" x2="178" y2="68" stroke="#1D4ED8" strokeWidth="1" />
-              <text x="182" y="71" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[8px] font-bold">
+              <line x1="132" y1="64" x2="174" y2="64" stroke="#1D4ED8" strokeWidth="1" />
+              <text x="178" y="67" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[8px] font-bold">
                 Solvent Front (H₂O rises)
               </text>
-
-              <line x1="115" y1="84" x2="178" y2="94" stroke="#D97706" strokeWidth="1" />
-              <text x="182" y="96" className="fill-[#B45309] dark:fill-amber-400 font-mono text-[8px] font-bold">
+              <line x1="113" y1="80" x2="174" y2="88" stroke="#D97706" strokeWidth="1" />
+              <text x="178" y="90" className="fill-[#B45309] dark:fill-amber-400 font-mono text-[8px] font-bold">
                 Most Soluble Dye (top)
               </text>
-
-              <line x1="115" y1="110" x2="178" y2="117" stroke="#1D4ED8" strokeWidth="1" />
-              <text x="182" y="120" className="fill-stone-700 dark:fill-stone-300 font-mono text-[8px]">
+              <line x1="113" y1="103" x2="174" y2="112" stroke="#1D4ED8" strokeWidth="1" />
+              <text x="178" y="114" className="fill-stone-700 dark:fill-stone-300 font-mono text-[8px]">
                 Separated Dye Bands
               </text>
-
-              <line x1="134" y1="158" x2="178" y2="152" className="stroke-stone-400" strokeWidth="1" />
-              <text x="182" y="154" className="fill-stone-700 dark:fill-stone-200 font-mono text-[8px] font-bold">
+              <line x1="132" y1="142" x2="174" y2="142" stroke="#94A3B8" strokeWidth="1" />
+              <text x="178" y="140" className="fill-stone-700 dark:fill-stone-200 font-mono text-[8px] font-bold">
                 Pencil Line (above water)
               </text>
-
-              <text x="182" y="182" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[8px] font-semibold">
-                Principle: Solubility gap
+              <text x="178" y="151" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.3px]">
+                Never ink; keep spot dry
               </text>
-              <text x="182" y="194" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.5px]">
-                of solutes in same solvent
+              <text x="178" y="170" className="fill-sky-700 dark:fill-sky-400 font-mono text-[7.5px]">
+                Shallow Solvent Pool
+              </text>
+
+              <line x1="18" y1="194" x2="332" y2="194" className="stroke-[#E7E4DF] dark:stroke-[#2E323B]" strokeWidth="1" />
+              <text x="175" y="211" textAnchor="middle" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[8.2px] font-semibold">
+                Principle: Differential solubility &amp; paper affinity
+              </text>
+              <text x="175" y="225" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.6px]">
+                R<tspan fontSize="5.8" dy="1.8">f</tspan><tspan dy="-1.8"> = d(spot) / d(solvent front)  ·  0 &lt; R</tspan><tspan fontSize="5.8" dy="1.8">f</tspan><tspan dy="-1.8"> &lt; 1</tspan>
               </text>
             </g>
 
-            {/* ===============================================================
-                SUB-PANEL (d): SIMPLE DISTILLATION (BOTTOM-RIGHT)
-               =============================================================== */}
-            <g transform="translate(378, 238)">
-              <rect
-                x="0"
-                y="0"
-                width="350"
-                height="215"
-                rx="6"
-                className="fill-[#FFFFFF] dark:fill-[#1B1D22] stroke-[#E7E4DF] dark:stroke-[#2E323B]"
-                strokeWidth="1.1"
-              />
+            {/* SUB-PANEL (d): SIMPLE DISTILLATION (BOTTOM-RIGHT) */}
+            <g transform="translate(378, 240)">
+              <rect x="0" y="0" width="350" height="240" rx="6" className="fill-[#FFFFFF] dark:fill-[#1B1D22] stroke-[#E7E4DF] dark:stroke-[#2E323B]" strokeWidth="1.1" />
               <text x="14" y="22" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10px] font-bold">
                 (d) SIMPLE DISTILLATION
               </text>
               <text x="336" y="22" textAnchor="end" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8px]">
-                Δb.p. &gt; 25 K (Acetone + Water)
+                Δb.p. ≥ 25 °C (Acetone + H₂O)
               </text>
 
-              {/* Round-Bottom Distillation Flask */}
-              <circle
-                cx="76"
-                cy="132"
-                r="28"
-                className="fill-[#FBF9F6] dark:fill-[#242830] stroke-stone-700 dark:stroke-stone-300"
-                strokeWidth="1.6"
-              />
-              {/* Liquid inside flask */}
-              <path d="M 50 138 A 27 27 0 0 0 102 138 Z" fill="#0284C7" fillOpacity="0.28" />
-              {/* Boiling vapour bubbles */}
-              <circle cx="68" cy="146" r="2.2" fill="#FFFFFF" opacity="0.85" />
-              <circle cx="80" cy="142" r="2.5" fill="#FFFFFF" opacity="0.85" />
-              <circle cx="74" cy="128" r="1.8" fill="#0284C7" opacity="0.6" />
-              {/* Flask Neck */}
-              <path
-                d="M 69 66 L 69 105 M 83 66 L 83 105"
-                fill="none"
-                className="stroke-stone-700 dark:stroke-stone-300"
-                strokeWidth="1.6"
-              />
-              {/* Cork + Thermometer */}
-              <rect x="68" y="61" width="16" height="8" rx="1.5" className="fill-stone-500" />
-              <line x1="76" y1="36" x2="76" y2="94" stroke="#C2410C" strokeWidth="2" />
-              <circle cx="76" cy="94" r="3" fill="#C2410C" />
+              {/* Round-Bottom Distillation Flask (~50% full with meniscus + boiling bubbles) */}
+              <circle cx="74" cy="146" r="28" className="fill-[#FBF9F6] dark:fill-[#242830] stroke-stone-700 dark:stroke-stone-300" strokeWidth="1.6" />
+              <path d="M 47 146 A 27 27 0 0 0 101 146 Z" fill="#0284C7" fillOpacity="0.34" />
+              <line x1="47" y1="146" x2="101" y2="146" stroke="#0284C7" strokeWidth="1.2" opacity="0.85" />
+              <circle cx="66" cy="158" r="2.2" fill="#FFFFFF" opacity="0.92" />
+              <circle cx="79" cy="154" r="2.6" fill="#FFFFFF" opacity="0.92" />
+              <circle cx="72" cy="148" r="1.9" fill="#FFFFFF" opacity="0.85" />
+              <circle cx="70" cy="134" r="1.8" fill="#0284C7" opacity="0.62" />
+              <circle cx="78" cy="126" r="1.6" fill="#0284C7" opacity="0.55" />
+              <path d="M 67 74 L 67 119 M 81 74 L 81 119" fill="none" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="1.6" />
+              <rect x="66" y="69" width="16" height="8" rx="1.5" className="fill-stone-500" />
+              <line x1="74" y1="40" x2="74" y2="96" stroke="#C2410C" strokeWidth="2" />
+              <circle cx="74" cy="96" r="3" fill="#C2410C" />
 
               {/* Burner under Flask */}
-              <path d="M 70 176 Q 76 160 82 176 Z" fill="#EA580C" opacity="0.88" />
-              <rect x="69" y="176" width="14" height="16" className="fill-stone-600 dark:fill-stone-500" />
+              <path d="M 68 190 Q 74 174 80 190 Z" fill="#EA580C" opacity="0.88" />
+              <rect x="67" y="190" width="14" height="16" className="fill-stone-600 dark:fill-stone-500" />
 
-              {/* Side Delivery Tube into Liebig Condenser */}
-              <line
-                x1="83"
-                y1="86"
-                x2="258"
-                y2="136"
-                className="stroke-stone-700 dark:stroke-stone-300"
-                strokeWidth="2.4"
-              />
-
-              {/* Liebig Water Condenser Outer Jacket */}
-              <g transform="rotate(15.9, 170, 111)">
-                <rect
-                  x="114"
-                  y="101"
-                  width="116"
-                  height="20"
-                  rx="4"
-                  fill="#0284C7"
-                  fillOpacity="0.16"
-                  stroke="#0284C7"
-                  strokeWidth="1.4"
-                />
+              {/* Side Delivery Tube & Liebig Condenser */}
+              <line x1="81" y1="95" x2="256" y2="144" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="2.4" />
+              <g transform="rotate(15.6, 168, 120)">
+                <rect x="112" y="109" width="116" height="22" rx="4" fill="#0284C7" fillOpacity="0.16" stroke="#0284C7" strokeWidth="1.4" />
               </g>
-              {/* Cold Water In (lower right of jacket) & Warm Water Out (upper left) */}
-              <line x1="216" y1="138" x2="216" y2="156" stroke="#0284C7" strokeWidth="1.4" />
-              <line x1="130" y1="74" x2="130" y2="91" stroke="#EA580C" strokeWidth="1.4" />
 
-              {/* Distillate Dripping into Conical Flask */}
-              <circle cx="264" cy="143" r="2.2" fill="#047857" />
-              <path
-                d="M 258 148 L 244 192 L 296 192 L 282 148 Z"
-                fill="none"
-                className="stroke-stone-700 dark:stroke-stone-300"
-                strokeWidth="1.6"
-              />
-              <path d="M 248 178 L 292 178 L 295 191 L 245 191 Z" fill="#047857" fillOpacity="0.28" />
+              {/* Water Jacket Ports */}
+              <line x1="128" y1="74" x2="128" y2="98" stroke="#EA580C" strokeWidth="1.4" />
+              <line x1="212" y1="145" x2="212" y2="170" stroke="#0284C7" strokeWidth="1.4" />
 
-              {/* Compact Crisp Labels */}
-              <text x="86" y="46" className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[8px] font-bold">
-                Thermometer (329 K)
+              {/* Conical Receiving Flask */}
+              <circle cx="262" cy="153" r="2.3" fill="#047857" />
+              <path d="M 256 158 L 242 204 L 294 204 L 280 158 Z" fill="none" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="1.6" />
+              <path d="M 246 189 L 290 189 L 293 203 L 243 203 Z" fill="#047857" fillOpacity="0.3" />
+
+              {/* Crisp Non-Overlapping Labels */}
+              <line x1="77" y1="48" x2="90" y2="48" stroke="#C2410C" strokeWidth="1" />
+              <text x="94" y="51" className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[8px] font-bold">
+                56 °C (329 K)
               </text>
-              <text x="136" y="76" className="fill-[#EA580C] dark:fill-amber-400 font-mono text-[7.5px] font-semibold">
-                Warm H₂O Out ↑
+              <text x="134" y="72" className="fill-[#EA580C] dark:fill-amber-400 font-mono text-[7.6px] font-semibold">
+                Warm H₂O OUT (top) ↑
               </text>
-              <text x="176" y="100" textAnchor="middle" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[8px] font-bold">
+              <text x="184" y="92" textAnchor="middle" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[8px] font-bold">
                 Liebig Condenser
               </text>
-              <text x="184" y="166" textAnchor="middle" className="fill-[#0284C7] dark:fill-sky-400 font-mono text-[7.5px] font-semibold">
-                Cold H₂O In ↑
+              <line x1="184" y1="95" x2="180" y2="112" stroke="#1D4ED8" strokeWidth="1" strokeDasharray="2 1.5" />
+              <text x="196" y="182" textAnchor="middle" className="fill-[#0284C7] dark:fill-sky-400 font-mono text-[7.6px] font-semibold">
+                Cold H₂O IN (bottom) ↑
               </text>
-              <text x="302" y="176" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[8px] font-bold">
+              <text x="300" y="186" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[8px] font-bold">
                 Pure
               </text>
-              <text x="302" y="187" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[8px] font-bold">
+              <text x="300" y="197" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[8px] font-bold">
                 Acetone
               </text>
-              <text x="76" y="204" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.5px]">
-                Mixture Flask
+              <text x="74" y="218" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.5px]">
+                Mixture Flask (~50% full)
               </text>
-              <text x="270" y="204" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.5px]">
+              <text x="268" y="218" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.5px]">
                 Distillate
               </text>
             </g>
@@ -903,7 +616,185 @@ export const Class9Ch5PlatesSVG: React.FC = () => {
         </div>
 
         <figcaption className="mt-3 text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-          Match the governing physical property to the apparatus: (a) density gap in immiscible liquids, (b) direct solid-to-vapour sublimation (<MathTex tex="\text{NH}_4\text{Cl}" />), (c) differential dye solubility in capillary chromatography, and (d) boiling-point difference (<MathTex tex="> 25\text{ K}" />) in simple distillation.
+          Match the governing physical property to the apparatus: (a) density gap in immiscible liquids, (b) direct solid-to-vapour sublimation (NH<sub>4</sub>Cl), (c) differential dye solubility &amp; paper affinity in chromatography, and (d) boiling-point difference (Δb.p. ≥ 25 °C) in simple distillation.
+        </figcaption>
+      </figure>
+
+      {/* =====================================================================
+          PLATE III — SOLUBILITY–TEMPERATURE CURVE + CENTRIFUGATION & COAGULATION
+          ===================================================================== */}
+      <figure className="max-w-full overflow-hidden bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-3.5 sm:p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#E7E4DF] dark:border-[#2E323B]">
+          <div>
+            <div className="text-[11px] font-mono uppercase tracking-widest text-[#B45309] dark:text-amber-400 font-semibold">
+              CURATORIAL PLATE III · SOLUBILITY &amp; MODERN SEPARATION
+            </div>
+            <h4 className="mt-0.5 text-base font-display font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
+              Solubility vs. Temperature (Crystallisation) &amp; Centrifugation / Coagulation
+            </h4>
+          </div>
+          <div className="text-[11px] font-mono text-stone-500 dark:text-stone-400">
+            Solids vs. Gases · Blood Plasma · Alum Loading
+          </div>
+        </div>
+
+        <div className="mt-4 bg-[#FBF9F6] dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] p-2.5 sm:p-4 max-w-full">
+          <svg
+            viewBox="0 0 740 284"
+            className="w-full max-w-full h-auto block"
+            role="img"
+            aria-label="Two-panel schematic showing solubility vs temperature curves with cooling crystallisation arrow, and centrifugation of blood alongside alum coagulation of muddy water"
+          >
+            <defs>
+              <marker id="c9CoolArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#047857" />
+              </marker>
+              <marker id="c9CentArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#C2410C" />
+              </marker>
+            </defs>
+
+            {/* PANEL (a): SOLUBILITY vs. TEMPERATURE & CRYSTALLISATION */}
+            <g transform="translate(12, 12)">
+              <rect x="0" y="0" width="350" height="260" rx="6" className="fill-[#FFFFFF] dark:fill-[#1B1D22] stroke-[#E7E4DF] dark:stroke-[#2E323B]" strokeWidth="1.1" />
+              <text x="14" y="22" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10px] font-bold">
+                (a) SOLUBILITY vs. TEMPERATURE
+              </text>
+              <text x="336" y="22" textAnchor="end" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.8px]">
+                Crystallisation
+              </text>
+
+              <line x1="54" y1="212" x2="322" y2="212" className="stroke-stone-600 dark:stroke-stone-400" strokeWidth="1.4" />
+              <line x1="54" y1="212" x2="54" y2="48" className="stroke-stone-600 dark:stroke-stone-400" strokeWidth="1.4" />
+              {[172, 132, 92].map((gy) => (
+                <line key={gy} x1="54" y1={gy} x2="318" y2={gy} className="stroke-stone-200 dark:stroke-stone-800" strokeWidth="0.9" strokeDasharray="3 3" />
+              ))}
+
+              <text x="48" y="215" textAnchor="end" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.5px]">0</text>
+              <text x="48" y="175" textAnchor="end" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.5px]">30</text>
+              <text x="48" y="135" textAnchor="end" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.5px]">60</text>
+              <text x="48" y="95" textAnchor="end" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.5px]">90</text>
+              <text x="48" y="55" textAnchor="end" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.5px]">120</text>
+
+              {[[54,'0'],[107,'20'],[160,'40'],[213,'60'],[266,'80'],[318,'100']].map(([tx, lbl]) => (
+                <text key={String(tx)} x={Number(tx)} y="226" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.5px]">
+                  {lbl}
+                </text>
+              ))}
+
+              <text x="188" y="244" textAnchor="middle" className="fill-stone-700 dark:fill-stone-300 font-mono text-[8.2px] font-semibold">
+                Temperature (°C)
+              </text>
+              <text x="18" y="130" textAnchor="middle" transform="rotate(-90, 18, 130)" className="fill-stone-700 dark:fill-stone-300 font-mono text-[8px] font-semibold">
+                Solubility (g / 100 g H₂O)
+              </text>
+
+              <path d="M 54 188 Q 145 170 213 118 T 308 58" fill="none" stroke="#1D4ED8" strokeWidth="2.4" />
+              <text x="272" y="48" textAnchor="middle" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[7.8px] font-bold">
+                Solid (CuSO₄ / KNO₃) ↑
+              </text>
+
+              <path d="M 54 166 Q 130 184 213 196 T 314 205" fill="none" stroke="#D97706" strokeWidth="2" strokeDasharray="5 3" />
+              <text x="262" y="191" textAnchor="middle" className="fill-[#B45309] dark:fill-amber-400 font-mono text-[7.5px] font-semibold">
+                Gas (O₂ / CO₂) ↓
+              </text>
+
+              <circle cx="213" cy="118" r="3.4" fill="#1D4ED8" />
+              <circle cx="160" cy="153" r="3.4" fill="#047857" />
+              <line x1="213" y1="118" x2="164" y2="118" stroke="#047857" strokeWidth="1" strokeDasharray="3 2" />
+              <line x1="213" y1="118" x2="213" y2="149" stroke="#047857" strokeWidth="1.6" strokeDasharray="3 2" markerEnd="url(#c9CoolArrow)" />
+              <text x="220" y="135" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[7.4px] font-bold">
+                Excess solute
+              </text>
+              <text x="220" y="145" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[7.4px] font-bold">
+                crystallises out!
+              </text>
+              <text x="158" y="166" textAnchor="end" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7px]">
+                60 °C → 40 °C
+              </text>
+            </g>
+
+            {/* PANEL (b): CENTRIFUGATION & COAGULATION */}
+            <g transform="translate(378, 12)">
+              <rect x="0" y="0" width="350" height="260" rx="6" className="fill-[#FFFFFF] dark:fill-[#1B1D22] stroke-[#E7E4DF] dark:stroke-[#2E323B]" strokeWidth="1.1" />
+              <text x="14" y="22" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[10px] font-bold">
+                (b) CENTRIFUGATION &amp; COAGULATION
+              </text>
+              <line x1="176" y1="36" x2="176" y2="246" className="stroke-[#E7E4DF] dark:stroke-[#2E323B]" strokeWidth="1" strokeDasharray="3 3" />
+
+              {/* Left: Centrifuge Tube */}
+              <text x="88" y="42" textAnchor="middle" className="fill-stone-700 dark:fill-stone-200 font-mono text-[8.2px] font-bold">
+                Centrifugation (Blood)
+              </text>
+              <path d="M 38 66 Q 58 54 78 60" fill="none" stroke="#C2410C" strokeWidth="1.1" strokeDasharray="2 2" opacity="0.6" />
+              <path d="M 96 60 Q 116 54 136 66" fill="none" stroke="#C2410C" strokeWidth="1.1" strokeDasharray="2 2" opacity="0.6" />
+
+              <g transform="rotate(-24, 86, 134)">
+                <rect x="64" y="80" width="24" height="46" rx="2" fill="#F59E0B" fillOpacity="0.4" />
+                <rect x="64" y="126" width="24" height="8" fill="#E5E7EB" className="dark:fill-stone-300" />
+                <path d="M 64 134 L 88 134 L 88 172 Q 88 184 76 184 Q 64 184 64 172 Z" fill="#C2410C" fillOpacity="0.72" />
+                <path d="M 62 74 L 64 74 L 64 172 Q 64 184 76 184 Q 88 184 88 172 L 88 74 L 90 74" fill="none" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="1.6" />
+                <rect x="63" y="66" width="26" height="8" rx="2" className="fill-stone-500" />
+              </g>
+
+              <text x="108" y="96" className="fill-[#B45309] dark:fill-amber-400 font-mono text-[7.6px] font-bold">
+                Plasma (top)
+              </text>
+              <text x="112" y="132" className="fill-stone-600 dark:fill-stone-300 font-mono text-[7.1px] font-semibold">
+                WBCs + Platelets
+              </text>
+              <text x="116" y="168" className="fill-[#C2410C] dark:fill-orange-400 font-mono text-[7.6px] font-bold">
+                RBCs (dense)
+              </text>
+              <line x1="46" y1="128" x2="66" y2="178" stroke="#C2410C" strokeWidth="1.3" markerEnd="url(#c9CentArrow)" />
+              <text x="88" y="216" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.3px]">
+                High-speed spin pushes dense
+              </text>
+              <text x="88" y="227" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.3px]">
+                cells to tip (also Paperfuge!)
+              </text>
+
+              {/* Right: Coagulation (Loading) */}
+              <text x="263" y="42" textAnchor="middle" className="fill-stone-700 dark:fill-stone-200 font-mono text-[8.2px] font-bold">
+                Coagulation (Loading)
+              </text>
+              <polygon points="256,56 266,52 272,62 260,66" fill="#0284C7" fillOpacity="0.45" stroke="#0284C7" strokeWidth="1.1" />
+              <line x1="263" y1="68" x2="263" y2="88" stroke="#0284C7" strokeWidth="1.2" strokeDasharray="2 2" markerEnd="url(#c9SepArrow)" />
+              <text x="278" y="61" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[7.2px] font-bold">
+                Alum (Al³⁺)
+              </text>
+
+              <g transform="translate(212, 86)">
+                <rect x="6" y="16" width="90" height="44" fill="#0284C7" fillOpacity="0.1" />
+                <rect x="6" y="60" width="90" height="44" fill="#92400E" fillOpacity="0.16" />
+                <line x1="6" y1="16" x2="96" y2="16" stroke="#0284C7" strokeWidth="1.1" opacity="0.5" />
+                {[[22,68],[46,72],[72,66],[34,84],[60,86],[80,82]].map(([fx, fy], i) => (
+                  <g key={`floc-${i}`}>
+                    <circle cx={fx} cy={fy} r="3.4" fill="#78350F" opacity="0.72" />
+                    <circle cx={fx + 3} cy={fy + 2} r="2.6" fill="#92400E" opacity="0.65" />
+                  </g>
+                ))}
+                <path d="M 7 96 Q 30 92 52 95 Q 74 91 95 96 L 95 103 L 7 103 Z" fill="#78350F" opacity="0.82" />
+                <line x1="28" y1="54" x2="28" y2="62" stroke="#78350F" strokeWidth="1" />
+                <line x1="68" y1="54" x2="68" y2="62" stroke="#78350F" strokeWidth="1" />
+                <path d="M 2 2 L 6 2 L 6 100 Q 6 104 10 104 L 92 104 Q 96 104 96 100 L 96 2 L 100 2" fill="none" className="stroke-stone-600 dark:stroke-stone-400" strokeWidth="1.6" />
+                <text x="51" y="34" textAnchor="middle" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[7px] font-semibold">
+                  Clearer Water
+                </text>
+              </g>
+
+              <text x="263" y="216" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.3px]">
+                Al³⁺ neutralises clay colloids;
+              </text>
+              <text x="263" y="227" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[7.3px]">
+                heavier flocs sink rapidly
+              </text>
+            </g>
+          </svg>
+        </div>
+
+        <figcaption className="mt-3 text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
+          (a) Solubility of most solids increases with temperature (allowing pure crystals to precipitate on cooling), whereas gases (O<sub>2</sub>, CO<sub>2</sub>) become less soluble as temperature rises. (b) Rapid spinning separates blood plasma from denser RBCs, and alum (Al<sup>3+</sup>) coagulates fine clay colloids into settling flocs.
         </figcaption>
       </figure>
     </div>

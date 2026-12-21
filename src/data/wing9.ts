@@ -7,37 +7,39 @@ export const WING_9_CHAPTERS: ChapterData[] = [
     wingLabel: 'WING I · CLASS IX EXPLORATION',
     chapterNumber: 5,
     title: 'Exploring Mixtures and their Separation',
-    subtitle: 'Pure substances vs. mixtures, true solutions & concentration, colloids & Tyndall effect, seven physical separation techniques, and physical vs. chemical changes',
+    subtitle:
+      'Pure substances vs. mixtures, solutions & concentration (% w/w, % w/v, % v/v), homogeneous & heterogeneous separation (incl. Paperfuge & alum), colloids, and the Tyndall effect',
     accessionCode: 'ACC. IX.05 · EXPLORATION UNIT II',
     linkedSpecimenId: 'mixtures-separation',
     diagramType: 'chromatography-tyndall',
     headerMeta: [
       'NCERT Exploration 2026–27',
       'Unit II: Matter',
-      '5 Core Modules',
-      '2 Visual Plates',
+      'Sections 5.1–5.5 + Matrix',
+      '3 Visual Plates',
       'Tyndall & Separation Labs',
     ],
     examModeLabel: 'Exam Mode: Highlight NCERT Keywords',
     curatorialLead:
-      'From the air we breathe and brass instruments to the milk poured at breakfast, almost everything around us is a mixture rather than a chemically pure single substance. By exploiting particle size, density, volatility, boiling point, and solubility, chemists resolve everyday blends into pure components.',
+      'From the air we breathe and brass instruments to the milk poured at breakfast, almost everything around us is a mixture rather than a chemically pure single substance. By exploiting particle size, density, volatility, boiling point, solubility, and colloidal charge, chemists resolve everyday blends into pure components without forming new substances.',
     sections: [
       {
-        heading: '01. Pure Substances vs. Mixtures (Homogeneous & Heterogeneous)',
+        heading: '5.1 How Can We Classify Mixtures? (Pure Substances vs. Mixtures)',
         prose: [
-          'In everyday language, “pure” means free of adulteration; in chemistry, a pure substance has a far stricter definition. A pure substance consists of a single type of particle (all constituent atoms or molecules have identical chemical nature), whereas a mixture physically combines two or more pure substances in any variable proportion without chemical bonding.',
-          'Mixtures are broadly divided into homogeneous mixtures—which possess uniform composition and no visible boundaries of separation (e.g., aqueous common salt, sugar water, air, and alloys)—and heterogeneous mixtures—which show non-uniform composition and visibly distinct phases (e.g., sand in water, oil in water, chalk suspension, and soil).',
+          'In everyday language, “pure” means free of adulteration; in chemistry, a **pure substance** has a far stricter criterion. It consists of a single kind of particle (all constituent atoms or molecules share identical chemical nature), with a fixed composition and sharp melting and boiling points. A **mixture** physically combines two or more pure substances in any variable proportion, and each constituent retains its own properties.',
+          '**Homogeneous mixtures (solutions)** show uniform composition throughout with no visible phase boundary—for example, sugar water (equally sweet in the first and last sip), vinegar, soda water, air, and **alloys** such as brass and bronze. **Heterogeneous mixtures** show non-uniform composition with visibly distinct boundaries—for example, sand + water, oil + water, muddy water, and chalk suspension.',
+          'Every separation method in this chapter is strictly a **physical process**: no new chemical compound forms. By contrast, a **chemical change** creates new substances with different composition and properties. *(Classic exam dual case: a burning candle combines **physical** melting of solid paraffin wax near the wick with **chemical** combustion of wax vapour into CO<sub>2</sub> and H<sub>2</sub>O.)*',
         ],
         definitionPlacards: [
           {
-            label: 'NCERT DEFINITION PLACARD · EXPLORATION UNIT II',
+            label: 'NCERT DEFINITION PLACARD · SECTION 5.1',
             title: 'Pure Substance vs. Mixture (Chemical Criterion)',
-            body: 'A PURE SUBSTANCE is composed of only one kind of particles (elements such as $\\text{Na}, \\text{Fe}, \\text{O}_2$ or compounds such as $\\text{H}_2\\text{O}, \\text{NaCl}, \\text{CO}_2$) with a fixed composition and sharp melting/boiling point. A MIXTURE contains two or more elements or compounds physically mixed in any ratio; its constituents retain their individual properties and can be separated by physical processes.',
+            body: 'A **pure substance** is composed of only one kind of particle—either **elements** (Na, Fe, O<sub>2</sub>) or **compounds** (H<sub>2</sub>O, NaCl, CO<sub>2</sub>)—with fixed composition and sharp m.p./b.p. A **mixture** physically blends two or more elements or compounds in any ratio; its constituents keep their individual properties and can be separated by physical methods.',
           },
         ],
         tables: [
           {
-            title: 'ELEMENTS vs. COMPOUNDS vs. MIXTURES (CLASSIFICATION COMPARISON)',
+            title: 'ELEMENT (PURE) vs. COMPOUND (PURE) vs. MIXTURE (IMPURE)',
             columns: ['Property', 'Element (Pure)', 'Compound (Pure)', 'Mixture (Impure)'],
             rows: [
               [
@@ -47,28 +49,34 @@ export const WING_9_CHAPTERS: ChapterData[] = [
                 'Two or more elements/compounds physically mixed in ANY ratio',
               ],
               [
-                'Properties of Constituents',
-                'Uniform characteristic properties of that element',
-                'Entirely NEW properties, completely different from its constituent elements',
-                'Retains the individual properties of every constituent substance',
+                'Properties',
+                'Uniform characteristic properties of that single element',
+                'Entirely NEW properties, different from constituent elements',
+                'Retains the individual properties of every constituent',
               ],
               [
-                'Separation Method',
-                'Cannot be split into simpler substances by chemical reactions',
-                'Separated ONLY by chemical or electrochemical reactions (e.g., electrolysis)',
-                'Separated easily by physical methods (filtration, sublimation, distillation, etc.)',
+                'Composition',
+                '100% single element (fixed)',
+                'Fixed chemical formula (e.g., H<sub>2</sub>O is always 1:8 by mass)',
+                'Variable proportion (no fixed chemical formula)',
+              ],
+              [
+                'Separation',
+                'Cannot be split into simpler substances chemically',
+                'Only by chemical/electrochemical reactions (e.g., electrolysis)',
+                'By physical methods (filtration, sublimation, distillation, etc.)',
               ],
               [
                 'Melting / Boiling Point',
-                'Sharp and fixed melting & boiling point',
-                'Sharp and fixed melting & boiling point',
-                'No fixed melting or boiling point (melts/boils over a range)',
+                'Sharp and fixed m.p. and b.p.',
+                'Sharp and fixed m.p. and b.p.',
+                'No sharp m.p. or b.p. (changes over a temperature range)',
               ],
               [
                 'Canonical Examples',
-                'Sodium ($\\text{Na}$), Silver ($\\text{Ag}$), Tin ($\\text{Sn}$), Silicon ($\\text{Si}$), Oxygen ($\\text{O}_2$)',
-                'Water ($\\text{H}_2\\text{O}$), Calcium carbonate ($\\text{CaCO}_3$), Methane ($\\text{CH}_4$), $\\text{CO}_2$',
-                'Air, Brass alloy, Sugar solution, Soil, Milk, Blood, Sea water',
+                'Sodium (Na), Iron (Fe), Silver (Ag), Tin (Sn), Oxygen (O<sub>2</sub>)',
+                'Water (H<sub>2</sub>O), NaCl, CaCO<sub>3</sub>, Methane (CH<sub>4</sub>), CO<sub>2</sub>',
+                'Sugar water, vinegar, soda water, air, brass, bronze, soil, milk, blood',
               ],
             ],
           },
@@ -76,48 +84,49 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         giveReasonCallouts: [
           {
             marksLabel: 'EXAM "GIVE REASON" · ALLOYS AS HOMOGENEOUS MIXTURES · 2 MARKS',
-            question: 'Why is Brass ($30\\%\\ \\text{Zn} + 70\\%\\ \\text{Cu}$) classified as a homogeneous mixture even though its metals cannot be separated by physical methods?',
+            question: 'Why are alloys such as Brass (30% Zn + 70% Cu) and Bronze classified as homogeneous mixtures even though their metals cannot be separated by physical methods?',
             points: [
-              'Retains Constituent Properties: Brass continues to show the metallic lustre, malleability, and conductivity properties of both copper and zinc.',
-              'Variable Composition: Unlike a chemical compound with a fixed formula, alloys can be prepared across a variable range of percentage compositions (e.g., varying $\\text{Zn}:\\text{Cu}$ ratios) and form a uniform solid-in-solid homogeneous phase.',
+              '**Retains Constituent Properties:** Brass and bronze continue to show the metallic lustre, malleability, and conductivity properties of their constituent metals (Cu, Zn / Sn).',
+              '**Variable Composition:** Unlike compounds with a fixed chemical formula, alloys can be prepared across variable percentage compositions and form a uniform solid-in-solid **homogeneous** phase.',
             ],
           },
         ],
       },
       {
-        heading: '02. True Solutions, Solubility & Concentration',
+        heading: '5.2 Solutions, Concentration & Solubility',
         prose: [
-          'A true solution is a homogeneous mixture of two or more substances whose dissolved particles are smaller than $1\\text{ nm}$ ($10^{-9}\\text{ m}$). The component present in larger proportion that dissolves the other is the solvent (e.g., water in aqueous solutions), while the component dissolved in smaller proportion is the solute (e.g., common salt, sugar, or iodine in tincture of iodine).',
-          'At any given temperature, a solution that has dissolved the maximum possible amount of solute is called a saturated solution, while one containing less than that saturation limit is an unsaturated solution. Gently cooling a hot saturated solution without disturbance can temporarily yield an unstable supersaturated solution. For most solid solutes in water, solubility increases with rising temperature; in contrast, the solubility of gases (such as $\\text{O}_2$ or $\\text{CO}_2$) in liquids decreases as temperature rises.',
+          '**5.2.1 Components & Concentration Context:** A **true solution** is a homogeneous mixture whose dissolved particles are smaller than **1 nm (10<sup>−9</sup> m)**. The component present in larger proportion that dissolves the other is the **solvent**, and the component dissolved in smaller proportion is the **solute** (Solute + Solvent = Solution). Everyday proportions matter critically—such as preparing **Oral Rehydration Solution (ORS)** in exact salt–sugar–water ratios and accurate **agricultural pesticide dilution** before spraying crops.',
+          '**5.2.3 Solubility & Effect of Temperature:** **Solubility** is the maximum amount of solute that dissolves in **100 g** (or **100 mL**) of solvent at a given temperature. A solution holding less than that limit is **unsaturated**; holding the exact maximum is **saturated**; carefully cooled beyond saturation without disturbance yields an unstable **supersaturated** solution.',
+          '**Temperature Rule:** For **most solids in liquids**, solubility **increases** with rising temperature (see Plate IIIa). In contrast, the solubility of **gases (O<sub>2</sub>, CO<sub>2</sub>) in liquids decreases** as temperature rises—which is why warm water holds less dissolved O<sub>2</sub> for aquatic life and warm soda goes flat faster.',
         ],
         formulaCards: [
           {
-            heading: 'CONCENTRATION OF SOLUTIONS · THREE CANONICAL FORMULAS (ZERO OVERLAP)',
+            heading: '5.2.2 CONCENTRATION OF SOLUTIONS · THREE PERCENTAGE FORMULAS',
             items: [
               {
-                label: '1. Mass by Mass Percentage Concentration',
+                label: '1. Mass by Mass Percentage (% w/w)',
                 latex: '\\text{Mass by mass \\%} = \\dfrac{\\text{Mass of solute}}{\\text{Mass of solution}} \\times 100',
                 units: '% (w/w)',
-                note: 'Always substitute $\\text{Mass of solution} = \\text{Mass of solute} + \\text{Mass of solvent}$ in the denominator.',
+                note: 'Used for solid-in-liquid solutions AND heterogeneous packaged foods such as **milk powder** and **spice blends**. Always substitute Mass of solution = Mass of solute + Mass of solvent.',
               },
               {
-                label: '2. Mass by Volume Percentage Concentration',
-                latex: '\\text{Mass by volume \\%} = \\dfrac{\\text{Mass of solute}}{\\text{Volume of solution}} \\times 100',
-                units: '% (w/V)',
-                note: 'Mass of solute is expressed in grams ($\\text{g}$) and volume of solution in millilitres ($\\text{mL}$).',
+                label: '2. Mass by Volume Percentage (% w/v)',
+                latex: '\\text{Mass by volume \\%} = \\dfrac{\\text{Mass of solute (g)}}{\\text{Volume of solution (mL)}} \\times 100',
+                units: '% (w/v)',
+                note: 'Used in **medicines** and **hospital IV drips**—for example, **5% w/v** glucose solution means 5 g of glucose in 100 mL of solution.',
               },
               {
-                label: '3. Volume by Volume Percentage Concentration',
+                label: '3. Volume by Volume Percentage (% v/v)',
                 latex: '\\text{Volume by volume \\%} = \\dfrac{\\text{Volume of solute}}{\\text{Volume of solution}} \\times 100',
-                units: '% (V/V)',
-                note: 'Used for liquid-in-liquid true solutions such as ethanol in water (both volumes in $\\text{mL}$).',
+                units: '% (v/v)',
+                note: 'Used for miscible liquids such as **vinegar**, **perfumes**, and **liquid pesticide sprays** (both volumes in identical units, usually mL).',
               },
             ],
             variableLegend: [
               { symbol: 'm_{\\text{solute}}', meaning: 'Mass of dissolved solute (smaller component)', unit: 'g' },
               { symbol: 'm_{\\text{solution}}', meaning: 'Total mass = Mass of solute + Mass of solvent', unit: 'g' },
               { symbol: 'V_{\\text{solution}}', meaning: 'Total volume of prepared solution', unit: 'mL' },
-              { symbol: '\\text{Solubility}', meaning: 'Maximum grams of solute dissolving in $100\\text{ g}$ solvent at fixed $T$', unit: 'g / 100 g solvent' },
+              { symbol: '\\text{Solubility}', meaning: 'Max solute dissolving in 100 g solvent at fixed T', unit: 'g / 100 g solvent' },
             ],
           },
         ],
@@ -125,7 +134,7 @@ export const WING_9_CHAPTERS: ChapterData[] = [
           {
             title: 'Most Common Numerical Mistake: Dividing by Mass of Solvent Instead of Mass of Solution!',
             warning:
-              'When a question states “$40\\text{ g}$ of common salt is dissolved in $320\\text{ g}$ of water”, students frequently divide $40$ by $320$ ($12.5\\%$) and lose full marks. You MUST first add solute + solvent to obtain $\\text{Mass of solution} = 40 + 320 = 360\\text{ g}$, then compute $(40/360) \\times 100 = 11.1\\%$.',
+              'When a question states “40 g of common salt is dissolved in 320 g of water”, students often divide 40 by 320 (12.5%) and lose full marks. First add solute + solvent to get Mass of solution = 40 g + 320 g = **360 g**, then calculate (40 / 360) × 100 = **11.1%**.',
             equations: [
               {
                 label: 'Mandatory Denominator Identity',
@@ -136,188 +145,159 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         ],
       },
       {
-        heading: '03. Colloids, Suspensions & The Tyndall Effect',
+        heading: '5.3 Methods of Separation of Homogeneous Mixtures',
         prose: [
-          'Between the invisible sub-nanometre realm of true solutions ($< 1\\text{ nm}$) and the coarse, settling grains of suspensions ($> 1000\\text{ nm}$) lies the fascinating world of colloids ($1\\text{–}1000\\text{ nm}$). A colloid consists of a dispersed phase (solute-like component) uniformly distributed throughout a continuous dispersion medium (solvent-like component).',
-          'Because colloidal particles are comparable in size to visible light wavelengths, they scatter a beam of light sideways—making the optical path glow brightly. This scattering of light by colloidal particles is called the Tyndall Effect, famously observed when sunlight filters through a misty forest canopy or enters a dark room through a small dusty slit.',
+          '**5.3.1 Crystallisation:** Exploits the sharp difference in solubility with temperature—slowly cooling a hot **saturated solution** precipitates pure geometric crystals while soluble impurities remain dissolved in the liquid **mother liquor** (see Plate IIIa).',
+          '**5.3.2 Distillation & Fractional Distillation:** **Simple distillation** separates miscible liquids whose boiling-point difference is **Δb.p. ≥ 25 °C** (e.g., acetone **56 °C** + water **100 °C**, Δb.p. = **44 °C**), or recovers *both* solvent and solute from a salt solution (see Plate IId). When miscible liquids boil closer together (**Δb.p. < 25 °C**), **fractional distillation** inserts a **fractionating column packed with glass beads** for repeated vaporisation–condensation cycles. Industrially, it refines **crude petroleum** into LPG, petrol, kerosene, and diesel, and separates gases (N<sub>2</sub>, Ar, O<sub>2</sub>) from liquid air.',
+          '**5.3.3 Paper Chromatography:** Separates dissolved solutes (such as dyes in black ink or plant leaf pigments) by their differential interaction/affinity with the stationary filter paper and the ascending mobile solvent drawn up by capillary action (see Plate IIc).',
+        ],
+        definitionPlacards: [
+          {
+            label: 'NCERT ACTIVITY 5.3 · PURE COPPER SULPHATE CRYSTALS',
+            title: 'Crystallisation of CuSO<sub>4</sub>·5H<sub>2</sub>O',
+            body: 'Dissolve impure copper sulphate in minimum water, add a **drop of dilute H<sub>2</sub>SO<sub>4</sub>** (to prevent hydrolysis of CuSO<sub>4</sub>), filter out insoluble grit, heat gently to saturation, and let cool undisturbed. Pure blue geometric crystals of **CuSO<sub>4</sub>·5H<sub>2</sub>O** grow cleanly while soluble impurities stay behind in the mother liquor.',
+          },
+          {
+            label: "INDIA'S SCIENTIFIC CONTRIBUTION · EXPLORATION NEP 2020",
+            title: 'Kannauj Mitti ka Ittar — Copper Deg–Bhapka Hydro-Distillation',
+            body: 'Centuries before modern laboratory glassware, artisans in **Kannauj (Uttar Pradesh)** perfected the traditional copper ***Deg–Bhapka*** **hydro-distillation** system. Baked monsoon earth (*mitti*) or petals are gently boiled in the sealed copper *deg*; aromatic vapours travel through a bamboo pipe (*chonga*) and condense inside the water-cooled copper *bhapka* holding sandalwood oil—producing natural *Mitti ka Ittar* without synthetic solvents.',
+          },
+        ],
+        miniCards: {
+          heading: 'WHY CRYSTALLISATION > SIMPLE EVAPORATION TO DRYNESS (2-MARK BOARD RULE)',
+          columns: 2,
+          items: [
+            {
+              badge: 'Point 01 · Thermal Safety',
+              title: 'No Charring or Decomposition',
+              body: 'Heat-sensitive solids like **sugar** decompose or char when heated to complete dryness, and hydrated salts (CuSO<sub>4</sub>·5H<sub>2</sub>O) lose water of crystallisation. Crystallisation relies on gentle cooling instead.',
+            },
+            {
+              badge: 'Point 02 · True Purity',
+              title: 'Removes Soluble Impurities',
+              body: 'Even after filtration, dissolved soluble impurities stay mixed in the dry residue left by evaporation. During crystallisation, pure crystals precipitate while soluble impurities stay dissolved in the **mother liquor**.',
+            },
+          ],
+        },
+        formulaCards: [
+          {
+            heading: '5.3.3 PAPER CHROMATOGRAPHY · QUANTITATIVE CHECK',
+            items: [
+              {
+                label: 'Chromatographic Retention Factor (R<sub>f</sub>)',
+                latex: 'R_f = \\dfrac{d(\\text{spot})}{d(\\text{solvent front})}',
+                units: 'Dimensionless (0 < Rf < 1)',
+                note: 'More soluble solutes with weaker affinity for paper travel farther and yield a higher R<sub>f</sub> value.',
+              },
+            ],
+          },
+        ],
+        examTraps: [
+          {
+            title: '2 Classic Paper Chromatography Exam Traps',
+            warning:
+              '**(i) Draw the baseline in graphite pencil, NEVER ink:** Graphite is insoluble in water/organic solvents, whereas pen ink contains soluble dyes that dissolve and streak upward. **(ii) Keep the solvent level strictly BELOW the ink spot:** If submerged, the sample washes straight into the solvent pool instead of rising by capillary action.',
+          },
+        ],
+      },
+      {
+        heading: '5.4 Methods of Separation of Heterogeneous Mixtures',
+        prose: [
+          '**5.4.1 Separating Funnel (Immiscible Liquids):** Separates liquids that do not mix (e.g., kerosene/mustard oil + water) strictly by **density difference**. The denser lower aqueous layer drains out first through the stopcock while the lighter oil remains trapped above (see Plate IIa).',
+          '**5.4.2 Sublimation:** Separates a solid that transforms **directly from solid to vapour** on heating (camphor, NH<sub>4</sub>Cl, naphthalene, iodine) from a non-sublimable solid (NaCl). Using an **inverted glass funnel with a cotton plug** traps vapours so pure crystals deposit on the cool inner funnel walls (see Plate IIb).',
+          '**5.4.3 Centrifugation & Coagulation (*New in Exploration Ch. 5*):** When dispersed particles are too fine to pass out of filter paper cleanly, **centrifugation** spins the sample rapidly so denser particles migrate outward/bottom while lighter components stay near the top (see Plate IIIb). Applications include separating **blood plasma from RBCs/WBCs**, separating **cream from milk**, washing-machine **spin-drying**, and the low-cost hand-spun **Paperfuge** (*Exploration* feature inspired by a spinning toy button!). **Coagulation (Loading)** adds electrolytes or acidifiers—such as **potash alum (Al<sup>3+</sup>)** for muddy clay, or **lemon juice / vinegar** for curdling milk proteins—to destabilise tiny colloidal particles so they clump into heavy settling flocs.',
+        ],
+        miniCards: {
+          heading: 'EXPLORATION 2026–27 SPOTLIGHT · CENTRIFUGATION & COAGULATION',
+          columns: 2,
+          items: [
+            {
+              badge: '5.4.3 · Centrifugation',
+              title: 'From Hospital Labs to the Paperfuge',
+              body: 'High-speed spinning forces denser **RBCs** to the tube tip below the buffy coat (**WBCs + platelets**) and light **plasma** on top. The electricity-free hand-spun **Paperfuge** uses a paper disc and braided string to achieve rapid plasma separation in rural clinics.',
+              highlight: 'Also: cream from milk · spin-drying laundry',
+            },
+            {
+              badge: '5.4.3 · Coagulation / Loading',
+              title: 'Alum, Lemon Juice & Vinegar',
+              body: 'Negatively charged colloidal clay particles repel one another and refuse to settle. Swirling **potash alum** supplies **Al<sup>3+</sup>** ions that neutralise their charge into heavy settling flocs; **lemon juice** or **vinegar** similarly coagulate milk proteins into paneer.',
+              highlight: 'Used in municipal river-water clarification',
+            },
+          ],
+        },
+      },
+      {
+        heading: '5.5 Suspensions, Colloids & The Tyndall Effect',
+        prose: [
+          'Between sub-nanometre **true solutions (< 1 nm)** and coarse, settling **suspensions (> 1000 nm)** lie **colloids (1–1000 nm)**—heterogeneous mixtures that look uniform to the naked eye. Every colloid contains a **dispersed phase** (solute-like discontinuous component) distributed across a continuous **dispersion medium** (solvent-like component).',
+          'Because colloidal particles match the wavelength scale of visible light (400–700 nm), they scatter light sideways so the beam path glows brightly—the **Tyndall effect**. Importantly, the Tyndall effect occurs in **colloids AND freshly stirred suspensions** (until coarse particles settle out), but **NEVER** in true solutions. Everyday examples include sunlight through a **forest canopy**, a **dusty hall projector beam**, and **car headlights in fog**.',
+        ],
+        definitionPlacards: [
+          {
+            label: 'NCERT SAFETY NOTE · DEMONSTRATING THE TYNDALL EFFECT',
+            title: 'Laser Pointer Eye Safety',
+            body: 'Never look directly into a laser pointer beam or shine it into anyone’s eyes—even briefly—when observing light scattering through milk, smoke, or misty air. Use a low-power diffused torch or view the scattered beam strictly from the side.',
+          },
         ],
         tables: [
           {
-            title: 'TRUE SOLUTION vs. COLLOID vs. SUSPENSION (HIGH-YIELD 3-MARK COMPARISON)',
-            columns: ['Property', 'True Solution', 'Colloid (Colloidal Sol)', 'Suspension'],
+            title: 'TRUE SOLUTION vs. COLLOID vs. SUSPENSION (MASTER 3-WAY COMPARISON)',
+            columns: ['Property', 'True Solution', 'Colloid', 'Suspension'],
             rows: [
-              [
-                'Nature',
-                'Homogeneous',
-                'Heterogeneous (appears uniform to naked eye)',
-                'Heterogeneous',
-              ],
-              [
-                'Particle Size',
-                'Less than $1\\text{ nm}$ ($< 10^{-9}\\text{ m}$)',
-                'Between $1\\text{ nm}$ and $1000\\text{ nm}$',
-                'Greater than $1000\\text{ nm}$ ($> 10^{-6}\\text{ m}$)',
-              ],
-              [
-                'Visibility',
-                'Invisible even under a powerful microscope',
-                'Invisible to naked eye; detected via scattering/ultramicroscope',
-                'Visible directly to the naked eye',
-              ],
-              [
-                'Tyndall Effect',
-                'Does NOT scatter light (beam invisible)',
-                'Exhibits a vivid, persistent Tyndall light cone',
-                'May scatter briefly when stirred; stops once particles settle',
-              ],
-              [
-                'Stability',
-                'Stable — solute particles never settle on standing',
-                'Stable — dispersed particles do not settle under gravity',
-                'Unstable — coarse particles settle down when left undisturbed',
-              ],
-              [
-                'Filtration',
-                'Passes completely through ordinary filter paper',
-                'Passes through ordinary filter paper (separated by centrifugation)',
-                'Retained as residue on ordinary filter paper',
-              ],
+              ['Nature', 'Homogeneous', 'Heterogeneous (looks uniform)', 'Heterogeneous'],
+              ['Particle Size', '< 1 nm (< 10<sup>−9</sup> m)', '1–1000 nm (10<sup>−9</sup>–10<sup>−6</sup> m)', '> 1000 nm (> 10<sup>−6</sup> m)'],
+              ['Visibility', 'Invisible even under a microscope', 'Invisible to naked eye; detected via scattering / ultramicroscope', 'Visible directly to the naked eye'],
+              ['Tyndall Effect', 'Does NOT scatter light (beam invisible)', 'Shows a vivid, persistent Tyndall cone', 'Scatters light when freshly stirred; stops once settled'],
+              ['Stability', 'Stable — never settles on standing', 'Stable — does not settle under gravity', 'Unstable — coarse particles settle on standing'],
+              ['Filtration', 'Passes completely through filter paper', 'Passes filter paper (needs centrifugation)', 'Trapped as residue on ordinary filter paper'],
+              ['Key Examples', 'Aqueous NaCl, sugar water, vinegar, air, brass', '**Blood, milk, fog, smoke, tomato sauce, ice cream**', 'Chalk in water, muddy river water, sand in water'],
             ],
           },
           {
-            title: 'COMMON COLLOIDS REFERENCE TABLE (DISPERSED PHASE + DISPERSION MEDIUM)',
+            title: '8 TYPES OF COLLOIDS (DISPERSED PHASE + DISPERSION MEDIUM)',
             columns: ['Colloid Type', 'Dispersed Phase', 'Dispersion Medium', 'Canonical Everyday Examples'],
             rows: [
-              ['Aerosol (Liquid)', 'Liquid', 'Gas', 'Fog, clouds, mist'],
-              ['Aerosol (Solid)', 'Solid', 'Gas', 'Smoke, automobile exhaust'],
-              ['Emulsion', 'Liquid', 'Liquid', 'Milk, face cream, butterfat emulsion'],
-              ['Sol', 'Solid', 'Liquid', 'Mud, milk of magnesia, starch sol'],
-              ['Foam', 'Gas', 'Liquid', 'Shaving cream, soap lather'],
-              ['Gel', 'Liquid', 'Solid', 'Jelly, cheese, butter'],
+              ['1. Liquid Aerosol', 'Liquid', 'Gas', 'Fog, clouds, mist'],
+              ['2. Solid Aerosol', 'Solid', 'Gas', 'Smoke, automobile exhaust'],
+              ['3. Foam', 'Gas', 'Liquid', 'Shaving cream, soap lather'],
+              ['4. Emulsion', 'Liquid', 'Liquid', 'Milk, face cream, mayonnaise'],
+              ['5. Sol', 'Solid', 'Liquid', 'Blood, tomato sauce, milk of magnesia, muddy water'],
+              ['6. Gel', 'Liquid', 'Solid', 'Jelly, cheese, butter'],
+              ['7. Solid Sol', 'Solid', 'Solid', 'Coloured gemstone glass, milky glass'],
+              ['8. Solid Foam', 'Gas', 'Solid', 'Ice cream (whipped), sponge, pumice stone, foam rubber'],
             ],
           },
         ],
         keyTerms: [
           {
-            term: 'Tyndall Effect',
-            definition:
-              'Scattering of a narrow beam of light by dispersed colloidal particles ($1\\text{–}1000\\text{ nm}$), rendering the beam path visible inside the medium.',
-          },
-          {
             term: 'Dispersed Phase & Dispersion Medium',
             definition:
-              'The solute-like discontinuous component of a colloid is the dispersed phase, and the continuous phase in which it is suspended is the dispersion medium.',
+              'In a colloid (1–1000 nm), the solute-like discontinuous component is the **dispersed phase**, and the continuous phase holding it is the **dispersion medium**.',
+          },
+          {
+            term: 'Tyndall Effect',
+            definition:
+              'Scattering of a narrow beam of light by **colloids** and **freshly stirred suspensions** (never true solutions), making the optical path clearly visible from the side.',
           },
         ],
       },
       {
-        heading: '04. Separation Techniques & Governing Physical Principles',
+        heading: 'At a Glance — Separation Decision Matrix',
         prose: [
-          'Every physical separation technique exploits one sharp contrast in physical properties between the mixture’s components—such as density, volatility, boiling point, capillary solubility, centrifugal response, or electrical charge on colloidal clay. Choosing the right apparatus in an exam starts by asking: Are the components solid–solid, solid–liquid, immiscible liquids, or miscible liquids?',
+          'Use this 7-row decision table during quick exam revision to match any mixture type directly to its governing physical property and NCERT separation technique. Remember: all seven methods are strictly **physical** separations.',
         ],
         tables: [
           {
-            title: 'MASTER SEPARATION TABLE · ALL 7 EXPLORATION TECHNIQUES (PRINCIPLE + EXAMPLE)',
-            columns: ['Separation Technique', 'Governing Physical Principle', 'Canonical NCERT Mixture Example'],
+            title: 'AT A GLANCE · 7-ROW SEPARATION DECISION MATRIX',
+            columns: ['Mixture Type', 'Governing Property', 'Separation Technique', 'NCERT Example'],
             rows: [
-              [
-                '1. Separating Funnel',
-                'Immiscible liquids differing in density separate into distinct layers; denser lower layer is tapped out first via stopcock',
-                'Kerosene or mustard oil + water; molten iron + slag in blast furnace',
-              ],
-              [
-                '2. Sublimation',
-                'One solid sublimes directly from solid to vapour on heating and re-deposits on a cool surface while the other remains non-volatile',
-                'Ammonium chloride ($\\text{NH}_4\\text{Cl}$) or camphor / naphthalene / iodine + common salt ($\\text{NaCl}$)',
-              ],
-              [
-                '3. Paper Chromatography',
-                'Difference in solubilities of two or more solutes dissolved in the same rising mobile solvent ($R_f = d_{\\text{solute}} / d_{\\text{solvent}}$)',
-                'Separating coloured dyes in black ink; natural pigments from flower petals; drugs from blood',
-              ],
-              [
-                '4. Centrifugation',
-                'Under rapid high-speed spinning, denser particles are forced outward to the bottom while lighter particles stay near the top',
-                'Separating cream from milk; diagnostic blood & urine tests; washing-machine spin dryer',
-              ],
-              [
-                '5. Simple & Fractional Distillation',
-                'Miscible liquids differing in boiling points without decomposition: Simple distillation if $\\Delta \\text{b.p.} > 25\\text{ K}$; Fractional distillation (with glass-bead column) if $\\Delta \\text{b.p.} < 25\\text{ K}$',
-                'Simple: Acetone ($329\\text{ K}$) + Water ($373\\text{ K}$). Fractional: Crude petroleum refining; separating $\\text{N}_2, \\text{Ar}, \\text{O}_2$ from liquid air',
-              ],
-              [
-                '6. Coagulation / Loading',
-                'Multivalent ions ($\\text{Al}^{3+}$ from potash alum) neutralise negatively charged colloidal clay particles so they clump and settle rapidly',
-                'Clarifying muddy river water with potash alum in municipal waterworks',
-              ],
-              [
-                '7. Crystallisation',
-                'Cooling a hot saturated solution precipitates pure solid crystals while soluble impurities stay dissolved in the mother liquor',
-                'Purifying impure copper sulphate ($\\text{CuSO}_4\\cdot 5\\text{H}_2\\text{O}$) and obtaining pure common salt from sea salt',
-              ],
-            ],
-          },
-        ],
-        formulaCards: [
-          {
-            heading: 'CHROMATOGRAPHY QUANTITATIVE CHECK',
-            items: [
-              {
-                label: 'Chromatographic Retention Factor ($R_f$)',
-                latex: 'R_f = \\dfrac{\\text{Distance travelled by solute dye } (d_s)}{\\text{Distance travelled by solvent front } (d_f)}',
-                units: 'Dimensionless (0 < Rf < 1)',
-                note: 'Always draw the starting baseline with an insoluble graphite pencil (never ink) ABOVE the solvent surface inside the jar.',
-              },
-            ],
-          },
-        ],
-        giveReasonCallouts: [
-          {
-            marksLabel: 'BOARD "GIVE REASON" · MOST REPEATED · 2 MARKS',
-            question: 'Why is crystallisation a better technique than simple evaporation to dryness for purifying solids?',
-            points: [
-              'Prevents Thermal Decomposition: Some solids (such as sugar) decompose or char on heating to complete dryness, whereas crystallisation uses gentle cooling.',
-              'Removes Soluble Impurities: Even after filtration, dissolved soluble impurities remain mixed with the dry solid left behind by evaporation; in crystallisation, pure crystals separate while soluble impurities stay behind in the liquid filtrate (mother liquor).',
-            ],
-          },
-        ],
-      },
-      {
-        heading: '05. Physical vs. Chemical Changes & Frequently Confused Term-Pairs',
-        prose: [
-          'Distinguishing physical changes (changes in state, shape, or interconversion of phases without altering chemical identity) from chemical changes (formation of new substances with different composition and properties) underpins every separation method. Remember that all seven separation techniques above are strictly PHYSICAL processes—no new chemical compounds are formed.',
-          'A favourite CBSE exam curiosity is the burning of a candle, which involves BOTH changes simultaneously: melting of solid wax near the wick is a reversible physical change, whereas combustion of wax vapour into carbon dioxide ($\\text{CO}_2$), water vapour ($\\text{H}_2\\text{O}$), heat, and light is an irreversible chemical change.',
-        ],
-        tables: [
-          {
-            title: 'PHYSICAL CHANGE vs. CHEMICAL CHANGE (WITH CLASSIC CANDLE EXAMPLE)',
-            columns: ['Feature', 'Physical Change', 'Chemical Change (Chemical Reaction)'],
-            rows: [
-              [
-                'New Substance Formed?',
-                'NO — chemical identity and molecular formula remain unchanged',
-                'YES — one or more entirely new substances with new properties form',
-              ],
-              [
-                'Reversibility',
-                'Usually easily reversible by physical means (heating/cooling)',
-                'Generally irreversible by simple physical methods',
-              ],
-              [
-                'Composition Change',
-                'No change in chemical composition (only state, size, or shape changes)',
-                'Chemical bonds break and rearrange; chemical composition changes',
-              ],
-              [
-                'NCERT Examples',
-                'Melting of ice/wax, boiling water, dissolving salt in water, cutting trees, glowing electric bulb',
-                'Rusting of iron, burning of wax vapour/paper, curdling of milk, cooking food, digestion',
-              ],
-              [
-                'Simultaneous Dual Case',
-                'Candle burning (Part 1): Solid paraffin wax melts into liquid wax (Physical)',
-                'Candle burning (Part 2): Wax vapours burn in $\\text{O}_2$ forming $\\text{CO}_2 + \\text{H}_2\\text{O}$ (Chemical)',
-              ],
+              ['Immiscible liquids', 'Difference in density (two distinct layers)', '**Separating Funnel**', 'Kerosene / mustard oil + water'],
+              ['Sublimable solid + non-volatile solid', 'Direct solid ⇌ vapour transition on heating', '**Sublimation**', 'NH<sub>4</sub>Cl / camphor / I<sub>2</sub> + NaCl'],
+              ['Miscible liquids (large b.p. gap) or salt + water', 'Boiling-point gap Δb.p. ≥ 25 °C', '**Simple Distillation**', 'Acetone (56 °C) + water (100 °C); Kannauj *Deg–Bhapka*'],
+              ['Miscible liquids (close b.p.)', 'Boiling-point gap Δb.p. < 25 °C (glass-bead column)', '**Fractional Distillation**', 'Crude petroleum (LPG, petrol, kerosene, diesel); liquid air'],
+              ['Soluble coloured dyes / pigments', 'Differential solubility & paper affinity (R<sub>f</sub>)', '**Paper Chromatography**', 'Dyes in black ink; leaf pigments'],
+              ['Fine colloid in liquid (cells / fat)', 'High-speed centrifugal force (denser outward)', '**Centrifugation** *(Paperfuge)*', 'Blood plasma + RBCs; cream from milk'],
+              ['Impure soluble solid / muddy clay', 'Solubility vs. T (cooling) / Al<sup>3+</sup> charge neutralisation', '**Crystallisation** *(or Alum Coagulation)*', 'Blue CuSO<sub>4</sub>·5H<sub>2</sub>O crystals; alum clarifying muddy water'],
             ],
           },
         ],
@@ -328,7 +308,7 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         termA: 'True Solution',
         termB: 'Colloid',
         distinction:
-          'Both look uniform to the naked eye, stay stable on standing, and pass through ordinary filter paper—but a true solution ($< 1\\text{ nm}$) NEVER exhibits the Tyndall effect, whereas a colloid ($1\\text{–}1000\\text{ nm}$) scatters a vivid visible beam of light.',
+          'Both look uniform to the naked eye, stay stable on standing, and pass through ordinary filter paper—but a true solution (< 1 nm) NEVER shows the Tyndall effect, whereas a colloid (1–1000 nm, e.g., milk, blood, fog) scatters a vivid visible beam of light.',
       },
       {
         termA: 'Evaporation',
@@ -340,13 +320,13 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         termA: 'Simple Distillation',
         termB: 'Fractional Distillation',
         distinction:
-          'Both separate miscible liquids by boiling-point difference: simple distillation works when $\\Delta \\text{b.p.} > 25\\text{ K}$ (e.g., acetone & water), while fractional distillation adds a glass-bead fractionating column when $\\Delta \\text{b.p.} < 25\\text{ K}$ (e.g., petroleum fractions or liquid air gases).',
+          'Both separate miscible liquids by boiling-point difference: simple distillation works when Δb.p. ≥ 25 °C (e.g., acetone 56 °C + water 100 °C), while fractional distillation adds a glass-bead fractionating column when Δb.p. < 25 °C (e.g., crude petroleum fractions or liquid air gases).',
       },
       {
         termA: 'Compound',
         termB: 'Mixture',
         distinction:
-          'A compound is a pure substance with fixed composition, new chemical properties, and chemical-only separation (e.g., $\\text{FeS}$); a mixture has variable composition, retains individual constituent properties, and separates by physical methods (e.g., $\\text{Fe}$ filings + $\\text{S}$ powder).',
+          'A compound is a pure substance with fixed composition, new chemical properties, and chemical-only separation (e.g., FeS); a mixture has variable composition, retains constituent properties, and separates physically (e.g., Fe filings + S powder).',
       },
     ],
     examKeywords: [
@@ -369,6 +349,7 @@ export const WING_9_CHAPTERS: ChapterData[] = [
       'solubility',
       'Solubility',
       'Mass of solution',
+      'ORS',
       'Colloids',
       'Colloid',
       'colloidal',
@@ -383,16 +364,18 @@ export const WING_9_CHAPTERS: ChapterData[] = [
       'Sublimation',
       'Paper Chromatography',
       'Centrifugation',
+      'Paperfuge',
       'Simple distillation',
       'Fractional distillation',
       'miscible liquids',
+      'Deg–Bhapka',
       'Coagulation',
       'potash alum',
       'Crystallisation',
       'crystallisation',
       'mother liquor',
-      'Physical Change',
-      'Chemical Change',
+      'physical process',
+      'chemical change',
     ],
     macroMicroFigures: [
       {
@@ -435,9 +418,9 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         id: 'c9-5-why1',
         promptNumber: 'INQUIRY 01',
         contextTag: 'Everyday Optics',
-        question: 'Why does sunlight stream in visible golden beams through a forest canopy or dusty room, yet stay invisible in clean air?',
+        question: 'Why does sunlight stream in visible golden beams through a forest canopy or dusty hall projector, yet stay invisible in clean air?',
         answer:
-          'Mist droplets and fine dust span $1\\text{–}1000\\text{ nm}$ (colloidal range), scattering visible light laterally into our eyes via the Tyndall effect. Pure gas molecules ($< 1\\text{ nm}$) are too small to scatter visible wavelengths.',
+          'Mist droplets and fine dust span 1–1000 nm (colloidal range), scattering visible light laterally into our eyes via the Tyndall effect. Pure gas molecules (< 1 nm) are too small to scatter visible wavelengths.',
         cbseKeywords: 'Colloidal range (1–1000 nm) · Tyndall effect · Light scattering',
       },
       {
@@ -474,7 +457,7 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         ],
         correctIndex: 0,
         explanation: [
-          'Diluted milk is an emulsion (liquid-in-liquid colloid) with dispersed globules between $1\\text{ nm}$ and $1000\\text{ nm}$.',
+          'Diluted milk is an emulsion (liquid-in-liquid colloid) with dispersed globules between 1 nm and 1000 nm.',
           'Because colloidal particles scatter visible light along the beam path (Tyndall effect), both A and R are true and R directly explains A.',
         ],
       },
@@ -493,7 +476,7 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         correctIndex: 1,
         explanation: [
           'Kerosene oil and water are immiscible liquids of differing densities, so a separating funnel taps off the denser lower aqueous layer first.',
-          'Ammonium chloride ($\\text{NH}_4\\text{Cl}$) is a sublimable solid that turns directly into vapour and deposits on the cool funnel walls when heated.',
+          'Ammonium chloride (NH<sub>4</sub>Cl) is a sublimable solid that turns directly into vapour and deposits on the cool funnel walls when heated.',
         ],
       },
       {
@@ -503,9 +486,9 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         options: ['12.5%', '11.1%', '14.3%', '10.0%'],
         correctIndex: 1,
         explanation: [
-          'Mass of solute = $40\\text{ g}$; Mass of solvent = $320\\text{ g}$.',
-          'Total mass of solution = $40 + 320 = 360\\text{ g}$ (never divide by $320\\text{ g}$ alone!).',
-          'Mass % = $(40 / 360) \\times 100 = 11.1\\%$.',
+          'Mass of solute = 40 g; Mass of solvent = 320 g.',
+          'Total mass of solution = 40 g + 320 g = 360 g (never divide by 320 g alone!).',
+          'Mass % = (40 / 360) × 100 = 11.1%.',
         ],
         equationLatex: '\\text{Mass \\%} = \\dfrac{40}{40 + 320} \\times 100 = \\dfrac{40}{360} \\times 100 = 11.1\\%',
       },
@@ -521,8 +504,8 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         ],
         correctIndex: 2,
         explanation: [
-          'The boiling point difference is $92^\\circ\\text{C} - 78^\\circ\\text{C} = 14^\\circ\\text{C}$ ($14\\text{ K}$), which is less than $25\\text{ K}$.',
-          'Miscible liquids with a boiling-point difference below $25\\text{ K}$ require a fractionating column filled with glass beads for repeated condensation and vaporisation.',
+          'The boiling point difference is 92 °C − 78 °C = 14 °C (14 K), which is less than 25 °C.',
+          'Miscible liquids with a boiling-point difference below 25 °C require a fractionating column filled with glass beads for repeated condensation and vaporisation.',
         ],
       },
       {
@@ -532,30 +515,30 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         options: [
           'Difference in boiling points of the pigments',
           'Difference in magnetic susceptibility',
-          'Difference in solubilities of the pigments in the same rising mobile solvent',
+          'Difference in solubilities and paper affinity in the same rising mobile solvent',
           'Difference in sublimation temperatures',
         ],
         correctIndex: 2,
         explanation: [
-          'As water rises through capillary action, the dye more soluble in water travels faster and higher up the paper strip while less soluble dyes lag behind.',
+          'As water rises through capillary action, the dye more soluble in water (with weaker paper affinity) travels faster and higher up the strip while others lag behind.',
         ],
       },
     ],
     examinerChecklist: [
-      'In EVERY concentration numerical, write the explicit step $\\text{Mass of solution} = \\text{Mass of solute} + \\text{Mass of solvent}$ before dividing—never divide by solvent mass alone.',
-      'For “True Solution vs. Colloid vs. Suspension”, always quote the exact particle-size benchmarks ($< 1\\text{ nm}$, $1\\text{–}1000\\text{ nm}$, $> 1000\\text{ nm}$), Tyndall behaviour, stability, and filter-paper outcome.',
-      'Whenever asked “Why is crystallisation better than evaporation?”, write BOTH mandatory CBSE points: (1) avoids thermal decomposition/charring (e.g., sugar) and (2) leaves soluble impurities behind in the solution.',
-      'For distillation questions, always check $\\Delta \\text{b.p.}$: specify Simple Distillation if $\\Delta \\text{b.p.} > 25\\text{ K}$ and Fractional Distillation (with glass-bead column) if $\\Delta \\text{b.p.} < 25\\text{ K}$.',
-      'In chromatography diagram questions, place the graphite pencil baseline ABOVE the water level in the jar so the ink spot rises by capillary action instead of dissolving directly into the pool.',
-      'For alloy or candle-burning questions, state BOTH halves clearly: Brass is a homogeneous mixture (retains $\\text{Cu}/\\text{Zn}$ properties, variable composition); candle burning involves BOTH physical melting of wax and chemical combustion of wax vapour.',
+      'In EVERY concentration numerical, write Mass of solution = Mass of solute + Mass of solvent before dividing—never divide by solvent mass alone.',
+      'For “True Solution vs. Colloid vs. Suspension”, quote exact particle-size benchmarks (< 1 nm, 1–1000 nm, > 1000 nm), Tyndall behaviour (noting freshly stirred suspensions also scatter until settled), stability, and filter-paper outcome.',
+      'Whenever asked “Why is crystallisation better than evaporation?”, write BOTH CBSE points: (1) avoids thermal decomposition/charring (e.g., sugar) and (2) leaves soluble impurities behind in the mother liquor.',
+      'For distillation questions, check Δb.p.: Simple Distillation if Δb.p. ≥ 25 °C (e.g., acetone 56 °C + water 100 °C) and Fractional Distillation (with glass-bead column) if Δb.p. < 25 °C.',
+      'In chromatography diagrams, draw the baseline in graphite pencil (never ink) strictly ABOVE the solvent level inside the jar.',
+      'For alloy or candle-burning questions, state BOTH halves clearly: Brass is a homogeneous mixture (retains Cu/Zn properties, variable composition); candle burning combines physical melting of wax and chemical combustion of wax vapour.',
     ],
     shortNotes: {
       examLabel: 'CBSE 2026–27 EXAM REVISION SHEET · EXPLORATION CH. 5',
       snapshot: [
-        'Pure substances (elements & compounds) contain a single type of particle with fixed composition; mixtures combine two or more substances physically in variable proportions, retaining individual properties.',
-        'Alloys like Brass ($30\\%\\ \\text{Zn} + 70\\%\\ \\text{Cu}$) are homogeneous solid-in-solid mixtures because composition varies and constituents retain their metallic properties.',
-        'Particle-size ladder: True Solutions ($< 1\\text{ nm}$, no Tyndall) $<$ Colloids ($1\\text{–}1000\\text{ nm}$, vivid Tyndall, passes filter) $<$ Suspensions ($> 1000\\text{ nm}$, settles & trapped on filter).',
-        'Seven core physical separation methods—Separating Funnel, Sublimation, Paper Chromatography, Centrifugation, Simple/Fractional Distillation, Coagulation (alum), and Crystallisation—exploit sharp physical property differences without forming new substances.',
+        'Pure substances (elements & compounds) contain one kind of particle with fixed composition and sharp m.p./b.p.; mixtures combine two or more substances physically in variable ratios (alloys like brass/bronze are homogeneous mixtures).',
+        'Concentration formulas: % w/w (solids, packaged foods), % w/v (medicines, 5% w/v IV glucose), % v/v (vinegar, perfumes, liquid pesticides). Always use total solution mass/volume in the denominator.',
+        'Particle-size ladder: True Solutions (< 1 nm, no Tyndall) < Colloids (1–1000 nm, vivid Tyndall, passes filter — blood, milk, fog, smoke, tomato sauce, ice cream) < Suspensions (> 1000 nm, settles & trapped on filter).',
+        'Homogeneous separations (Crystallisation, Simple/Fractional Distillation + Kannauj Deg–Bhapka, Paper Chromatography) & Heterogeneous separations (Separating Funnel, Sublimation, Centrifugation/Paperfuge, Alum/Acid Coagulation) are strictly physical processes.',
       ],
       definitions: [
         {
@@ -564,34 +547,37 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         },
         {
           term: 'Saturated Solution & Solubility',
-          text: 'A saturated solution holds the maximum dissolved solute possible at a given temperature; solubility is the maximum mass of solute (in grams) dissolving in $100\\text{ g}$ of solvent at that temperature.',
+          text: 'A saturated solution holds the maximum dissolved solute at a given temperature; solubility is the maximum mass of solute dissolving in 100 g (or 100 mL) of solvent. Solids usually rise with T; gases (O<sub>2</sub>, CO<sub>2</sub>) fall with T.',
         },
         {
           term: 'Tyndall Effect',
-          text: 'Scattering of a narrow beam of light by dispersed colloidal particles ($1\\text{–}1000\\text{ nm}$), making the beam path clearly visible inside a colloid (e.g., dilute milk, forest mist).',
+          text: 'Scattering of a narrow beam of light by dispersed colloidal particles (1–1000 nm) and freshly stirred suspensions, making the beam path clearly visible (forest canopy, dusty projector, headlights in fog). Never look directly into a laser.',
         },
         {
           term: 'Crystallisation',
-          text: 'Purification process in which pure solid crystals separate out upon cooling a hot saturated solution, leaving soluble impurities dissolved in the mother liquor.',
+          text: 'Purification process in which pure solid crystals (e.g., CuSO<sub>4</sub>·5H<sub>2</sub>O with a drop of dil. H<sub>2</sub>SO<sub>4</sub>) separate upon cooling a hot saturated solution, leaving soluble impurities in the mother liquor.',
         },
       ],
       formulas: [
         {
-          label: 'Mass by Mass Percentage Concentration',
+          label: 'Mass by Mass Percentage (% w/w)',
           latex: '\\text{Mass by mass \\%} = \\dfrac{\\text{Mass of solute}}{\\text{Mass of solution}} \\times 100',
-          note: 'Always compute Mass of solution = Mass of solute + Mass of solvent first.',
+          note: 'Always compute Mass of solution = Mass of solute + Mass of solvent first. Used in solids & packaged foods.',
         },
         {
-          label: 'Mass by Volume Percentage Concentration',
+          label: 'Mass by Volume Percentage (% w/v)',
           latex: '\\text{Mass by volume \\%} = \\dfrac{\\text{Mass of solute (g)}}{\\text{Volume of solution (mL)}} \\times 100',
+          note: 'Used in medicines & hospital IV drips (e.g., 5% w/v glucose).',
         },
         {
-          label: 'Volume by Volume Percentage Concentration',
-          latex: '\\text{Volume by volume \\%} = \\dfrac{\\text{Volume of solute (mL)}}{\\text{Volume of solution (mL)}} \\times 100',
+          label: 'Volume by Volume Percentage (% v/v)',
+          latex: '\\text{Volume by volume \\%} = \\dfrac{\\text{Volume of solute}}{\\text{Volume of solution}} \\times 100',
+          note: 'Used for miscible liquids (vinegar, perfumes, liquid pesticides).',
         },
         {
-          label: 'Chromatographic Retention Factor ($R_f$)',
-          latex: 'R_f = \\dfrac{\\text{Distance travelled by solute}}{\\text{Distance travelled by solvent front}}',
+          label: 'Chromatographic Retention Factor (R<sub>f</sub>)',
+          latex: 'R_f = \\dfrac{d(\\text{spot})}{d(\\text{solvent front})}',
+          note: 'Pencil baseline only; keep solvent level strictly BELOW the ink spot.',
         },
       ],
       comparisonTable: {
@@ -599,25 +585,25 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         columns: ['Property', 'True Solution', 'Colloid', 'Suspension'],
         rows: [
           ['Nature', 'Homogeneous', 'Heterogeneous (looks uniform)', 'Heterogeneous'],
-          ['Particle Size', '$< 1\\text{ nm}$ ($< 10^{-9}\\text{ m}$)', '$1\\text{ nm} \\text{ – } 1000\\text{ nm}$', '$> 1000\\text{ nm}$ ($> 10^{-6}\\text{ m}$)'],
+          ['Particle Size', '< 1 nm (< 10<sup>−9</sup> m)', '1–1000 nm', '> 1000 nm (> 10<sup>−6</sup> m)'],
           ['Visibility', 'Invisible even under microscope', 'Detected via scattering / ultramicroscope', 'Visible to naked eye'],
-          ['Tyndall Effect', 'Does NOT scatter light', 'Shows clear Tyndall cone', 'Scatters briefly until settled'],
+          ['Tyndall Effect', 'Does NOT scatter light', 'Shows clear Tyndall cone', 'Scatters while freshly stirred; stops when settled'],
           ['Stability', 'Stable (never settles)', 'Stable (does not settle)', 'Unstable (settles on standing)'],
           ['Filtration', 'Passes through filter paper', 'Passes filter paper (needs centrifugation)', 'Trapped as residue on filter paper'],
         ],
       },
       extraTables: [
         {
-          title: 'Master Separation Cheat Sheet (7 Techniques · Principle & NCERT Example)',
-          columns: ['Technique', 'Underlying Physical Principle', 'Canonical NCERT Example'],
+          title: 'At a Glance — 7-Row Separation Decision Matrix',
+          columns: ['Mixture Type', 'Governing Property', 'Technique', 'NCERT Example'],
           rows: [
-            ['Separating Funnel', 'Immiscible liquids differing in density form distinct layers', 'Kerosene / mustard oil + water'],
-            ['Sublimation', 'Sublimable solid passes directly to vapour while impurity stays solid', 'Ammonium chloride / camphor + common salt'],
-            ['Paper Chromatography', 'Difference in solubility of solutes in the same mobile solvent', 'Coloured dyes in black ink; plant pigments'],
-            ['Centrifugation', 'Rapid spinning forces denser particles outward, lighter stay at top', 'Cream from milk; blood & urine diagnostics'],
-            ['Simple & Fractional Distillation', 'Miscible liquids differing in boiling point (> 25 K simple; < 25 K fractional)', 'Acetone + water (simple); petroleum & liquid air (fractional)'],
-            ['Coagulation / Loading', 'Al³⁺ ions from alum neutralise colloidal clay charge so it settles', 'Clarifying muddy river water with potash alum'],
-            ['Crystallisation', 'Pure solid crystals precipitate on cooling hot saturated solution', 'Purifying impure copper sulphate or sea salt'],
+            ['Immiscible liquids', 'Density difference', 'Separating Funnel', 'Kerosene / mustard oil + water'],
+            ['Sublimable + non-volatile solid', 'Direct solid ⇌ vapour', 'Sublimation', 'NH<sub>4</sub>Cl / camphor + NaCl'],
+            ['Miscible liquids (Δb.p. ≥ 25 °C)', 'Large boiling-point gap', 'Simple Distillation', 'Acetone (56 °C) + water (100 °C)'],
+            ['Miscible liquids (Δb.p. < 25 °C)', 'Close b.p. + glass-bead column', 'Fractional Distillation', 'Crude petroleum & liquid air'],
+            ['Soluble dyes / pigments', 'Differential solubility & affinity', 'Paper Chromatography', 'Black ink dyes; leaf pigments'],
+            ['Fine colloid (blood / milk)', 'High-speed centrifugal force', 'Centrifugation (Paperfuge)', 'Plasma + RBCs; cream from milk'],
+            ['Impure solid / muddy clay', 'Solubility vs. T / Al<sup>3+</sup> loading', 'Crystallisation / Coagulation', 'CuSO<sub>4</sub>·5H<sub>2</sub>O; alum in muddy water'],
           ],
         },
       ],
@@ -625,17 +611,17 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         {
           title: 'Why Crystallisation Beats Evaporation to Dryness',
           detail:
-            '(1) Heat-sensitive solids like sugar char/decompose on heating to dryness. (2) Soluble impurities remain trapped in evaporated residue, whereas crystallisation leaves them behind in the liquid mother liquor.',
+            '(1) Heat-sensitive solids like sugar char/decompose on heating to dryness. (2) Soluble impurities stay trapped in evaporated residue, whereas crystallisation leaves them behind in the liquid mother liquor.',
         },
         {
           title: 'Concentration Formula Denominator Trap',
           detail:
-            'Never divide Mass of Solute by Mass of Solvent alone. Always add $\\text{Mass of solute} + \\text{Mass of solvent}$ to get $\\text{Mass of solution}$.',
+            'Never divide Mass of solute by Mass of solvent alone. Always add Mass of solute + Mass of solvent to get Mass of solution (e.g., 40 g / 360 g = 11.1%, NOT 40 / 320).',
         },
         {
-          title: 'Burning of a Candle = Dual Change',
+          title: 'India’s Heritage & Low-Cost Science (Exploration)',
           detail:
-            'Melting of solid wax is a physical change (same substance, reversible), while burning of wax vapours to form $\\text{CO}_2$ and $\\text{H}_2\\text{O}$ is a chemical change.',
+            'Kannauj Mitti ka Ittar uses copper Deg–Bhapka hydro-distillation; hand-spun Paperfuge applies centrifugation for blood plasma separation without electricity.',
         },
       ],
     },
@@ -647,7 +633,7 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         question: 'Differentiate between homogeneous and heterogeneous mixtures with two examples each.',
         solutionSteps: [
           'Homogeneous Mixture: Has a uniform composition throughout its bulk with NO visible boundaries of separation between its components. Particles are uniformly dispersed at the molecular/ionic level.',
-          'Examples of Homogeneous Mixtures: (1) Common salt dissolved in water (aqueous $\\text{NaCl}$), (2) Sugar dissolved in water, or Brass alloy ($30\\%\\ \\text{Zn} + 70\\%\\ \\text{Cu}$).',
+          'Examples of Homogeneous Mixtures: (1) Common salt dissolved in water (aqueous NaCl), (2) Sugar dissolved in water (equally sweet in first & last sip), or Brass alloy (30% Zn + 70% Cu).',
           'Heterogeneous Mixture: Has a non-uniform composition with visibly distinct boundaries or phases between its components.',
           'Examples of Heterogeneous Mixtures: (1) Chalk powder or sand in water, (2) Mixture of mustard oil and water (or soil / blood / diluted milk).',
         ],
@@ -656,11 +642,11 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         id: 'c9-5-sol2',
         questionNumber: 'EXPLORATION CH 5 · Q2 (CONCENTRATION NUMERICAL)',
         badgeTag: '★ High-Yield Exam',
-        question: 'A solution contains $40\\text{ g}$ of common salt in $320\\text{ g}$ of water. Calculate the concentration in terms of mass by mass percentage of the solution.',
+        question: 'A solution contains 40 g of common salt in 320 g of water. Calculate the concentration in terms of mass by mass percentage of the solution.',
         solutionSteps: [
-          'Given: Mass of solute (common salt) = $40\\text{ g}$; Mass of solvent (water) = $320\\text{ g}$.',
-          'Step 1 — Calculate Total Mass of Solution: $\\text{Mass of solution} = \\text{Mass of solute} + \\text{Mass of solvent} = 40\\text{ g} + 320\\text{ g} = 360\\text{ g}$.',
-          'Step 2 — Apply Mass by Mass Percentage Formula: $\\text{Mass \\%} = (40 / 360) \\times 100 = 11.11\\% \\approx 11.1\\%$.',
+          'Given: Mass of solute (common salt) = 40 g; Mass of solvent (water) = 320 g.',
+          'Step 1 — Calculate Total Mass of Solution: Mass of solution = Mass of solute + Mass of solvent = 40 g + 320 g = 360 g.',
+          'Step 2 — Apply Mass by Mass Percentage Formula: Mass % = (40 / 360) × 100 = 11.11% ≈ 11.1%.',
         ],
         equation:
           '\\text{Mass by mass \\%} = \\dfrac{\\text{Mass of solute}}{\\text{Mass of solution}} \\times 100 = \\dfrac{40}{40 + 320} \\times 100 = \\dfrac{40}{360} \\times 100 = 11.1\\%',
@@ -671,8 +657,8 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         badgeTag: '★ High-Yield Exam',
         question: 'How are sol (colloid), solution, and suspension different from each other?',
         solutionSteps: [
-          'Nature & Particle Size: A true solution is homogeneous with particle size $< 1\\text{ nm}$; a sol (colloid) is heterogeneous (though visually uniform) with particle size $1\\text{–}1000\\text{ nm}$; a suspension is heterogeneous with visible coarse particles $> 1000\\text{ nm}$.',
-          'Tyndall Effect: A true solution does NOT scatter a light beam; a colloidal sol shows a vivid, steady Tyndall cone; a suspension scatters light only while stirred and stops once particles settle.',
+          'Nature & Particle Size: A true solution is homogeneous with particle size < 1 nm; a sol (colloid) is heterogeneous (though visually uniform) with particle size 1–1000 nm; a suspension is heterogeneous with visible coarse particles > 1000 nm.',
+          'Tyndall Effect: A true solution does NOT scatter a light beam; a colloidal sol shows a vivid, steady Tyndall cone; a suspension scatters light only while freshly stirred and stops once particles settle.',
           'Stability & Filtration: Both true solutions and colloids are stable (do not settle on standing) and pass through ordinary filter paper (colloids need centrifugation); a suspension is unstable (settles under gravity) and is easily separated by ordinary filter paper.',
         ],
       },
@@ -680,11 +666,11 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         id: 'c9-5-sol4',
         questionNumber: 'EXPLORATION CH 5 · Q4 (SOLUBILITY NUMERICAL)',
         badgeTag: '★ High-Yield Exam',
-        question: 'To make a saturated solution, $36\\text{ g}$ of sodium chloride is dissolved in $100\\text{ g}$ of water at $293\\text{ K}$. Find its concentration at this temperature.',
+        question: 'To make a saturated solution, 36 g of sodium chloride is dissolved in 100 g of water at 293 K. Find its concentration at this temperature.',
         solutionSteps: [
-          'Given at $293\\text{ K}$: Mass of solute ($\\text{NaCl}$) = $36\\text{ g}$; Mass of solvent (water) = $100\\text{ g}$.',
-          'Step 1 — Total Mass of Saturated Solution = $36\\text{ g} + 100\\text{ g} = 136\\text{ g}$.',
-          'Step 2 — Concentration (Mass by Mass %) = $(36 / 136) \\times 100 = 26.47\\%$.',
+          'Given at 293 K: Mass of solute (NaCl) = 36 g; Mass of solvent (water) = 100 g.',
+          'Step 1 — Total Mass of Saturated Solution = 36 g + 100 g = 136 g.',
+          'Step 2 — Concentration (Mass by Mass %) = (36 / 136) × 100 = 26.47%.',
         ],
         equation:
           '\\text{Concentration} = \\dfrac{36}{36 + 100} \\times 100 = \\dfrac{36}{136} \\times 100 = 26.47\\%',
@@ -696,10 +682,10 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         question: 'Explain how you would separate: (a) Oil and water, (b) Ammonium chloride and common salt, (c) Different dyes in black ink, (d) Cream from milk, (e) Muddy water using alum.',
         solutionSteps: [
           '(a) Oil and water — Separating Funnel: Since oil and water are immiscible liquids of differing densities, allow them to form two distinct layers in a separating funnel and open the stopcock to drain out the denser lower water layer first.',
-          '(b) Ammonium chloride and common salt — Sublimation: Heat the mixture gently in a china dish covered with a cotton-plugged inverted glass funnel; $\\text{NH}_4\\text{Cl}$ sublimes directly into vapour and solidifies on the cool inner funnel walls while non-volatile $\\text{NaCl}$ remains in the dish.',
-          '(c) Different dyes in black ink — Paper Chromatography: Spot black ink on a pencil baseline on filter paper and dip the bottom edge into water; as water rises by capillary action, more soluble dyes travel faster and separate into distinct coloured bands.',
+          '(b) Ammonium chloride and common salt — Sublimation: Heat the mixture gently in a china dish covered with a cotton-plugged inverted glass funnel; NH<sub>4</sub>Cl sublimes directly into vapour and solidifies on the cool inner funnel walls while non-volatile NaCl remains in the dish.',
+          '(c) Different dyes in black ink — Paper Chromatography: Spot black ink on a pencil baseline on filter paper and dip the bottom edge into water (below the spot); as water rises by capillary action, more soluble dyes travel faster and separate into distinct coloured bands.',
           '(d) Cream from milk — Centrifugation: Spin milk rapidly in a centrifuge or churner; denser skim milk is forced outward/downward while lighter butterfat cream collects at the top.',
-          '(e) Muddy water using alum — Coagulation (Loading) & Decantation/Filtration: Swirling potash alum releases $\\text{Al}^{3+}$ ions that neutralise negatively charged colloidal clay particles, causing them to clump and settle rapidly so clear water can be decanted/filtered.',
+          '(e) Muddy water using alum — Coagulation (Loading) & Decantation/Filtration: Swirling potash alum releases Al<sup>3+</sup> ions that neutralise negatively charged colloidal clay particles, causing them to clump and settle rapidly so clear water can be decanted/filtered.',
         ],
       },
       {
@@ -709,8 +695,8 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         question: 'Why does a beam of light become visible when passed through dilute milk, but not through a sugar solution? Name the phenomenon.',
         solutionSteps: [
           'Name of Phenomenon: The Tyndall Effect (scattering of a beam of light by colloidal particles).',
-          'Why visible in dilute milk: Dilute milk is a colloid (emulsion) containing dispersed fat and protein globules of size $1\\text{–}1000\\text{ nm}$, which are large enough to scatter visible light laterally into the observer’s eye.',
-          'Why invisible in sugar solution: Aqueous sugar is a true solution whose dissolved sucrose molecules are smaller than $1\\text{ nm}$ ($< 10^{-9}\\text{ m}$)—far too tiny to scatter visible light wavelengths—so the beam path remains invisible.',
+          'Why visible in dilute milk: Dilute milk is a colloid (emulsion) containing dispersed fat and protein globules of size 1–1000 nm, which are large enough to scatter visible light laterally into the observer’s eye.',
+          'Why invisible in sugar solution: Aqueous sugar is a true solution whose dissolved sucrose molecules are smaller than 1 nm (< 10<sup>−9</sup> m)—far too tiny to scatter visible light wavelengths—so the beam path remains invisible.',
         ],
       },
       {
@@ -719,8 +705,8 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         badgeTag: '★ High-Yield Exam',
         question: 'Why is crystallisation preferred over evaporation for obtaining pure copper sulphate crystals?',
         solutionSteps: [
-          '1. Prevents Thermal Decomposition / Loss of Water of Crystallisation: Heating to complete dryness decomposes delicate solids (such as charring of sugar) or dehydrates blue hydrated $\\text{CuSO}_4\\cdot 5\\text{H}_2\\text{O}$ into white anhydrous powder.',
-          '2. Eliminates Soluble Impurities: Even after filtration, soluble impurities remain mixed in the dry solid residue after evaporation. During crystallisation, pure $\\text{CuSO}_4\\cdot 5\\text{H}_2\\text{O}$ crystals form on slow cooling while soluble impurities stay dissolved in the liquid mother liquor.',
+          '1. Prevents Thermal Decomposition / Loss of Water of Crystallisation: Heating to complete dryness decomposes delicate solids (such as charring of sugar) or dehydrates blue hydrated CuSO<sub>4</sub>·5H<sub>2</sub>O into white anhydrous powder.',
+          '2. Eliminates Soluble Impurities: Even after filtration, soluble impurities remain mixed in the dry solid residue after evaporation. During crystallisation, pure CuSO<sub>4</sub>·5H<sub>2</sub>O crystals form on slow cooling while soluble impurities stay dissolved in the liquid mother liquor.',
         ],
       },
       {
@@ -729,9 +715,9 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         badgeTag: '★ High-Yield Exam',
         question: 'Classify the following into elements, compounds, and mixtures: Sodium, Soil, Sugar solution, Silver, Calcium carbonate, Tin, Silicon, Coal, Air, Soap, Methane, Carbon dioxide, Blood.',
         solutionSteps: [
-          'Elements (4): Sodium ($\\text{Na}$), Silver ($\\text{Ag}$), Tin ($\\text{Sn}$), Silicon ($\\text{Si}$) — each consists of only one kind of atom.',
-          'Compounds (3): Calcium carbonate ($\\text{CaCO}_3$), Methane ($\\text{CH}_4$), Carbon dioxide ($\\text{CO}_2$) — pure substances with fixed chemical formulas.',
-          'Mixtures (6): Soil (heterogeneous), Sugar solution (homogeneous), Coal (heterogeneous mixture of carbon & minerals), Air (homogeneous gas mixture), Soap (mixture of sodium salts of long-chain fatty acids + additives), Blood (heterogeneous colloidal suspension).',
+          'Elements (4): Sodium (Na), Silver (Ag), Tin (Sn), Silicon (Si) — each consists of only one kind of atom.',
+          'Compounds (3): Calcium carbonate (CaCO<sub>3</sub>), Methane (CH<sub>4</sub>), Carbon dioxide (CO<sub>2</sub>) — pure substances with fixed chemical formulas.',
+          'Mixtures (6): Soil (heterogeneous), Sugar solution (homogeneous), Coal (heterogeneous mixture of carbon & minerals), Air (homogeneous gas mixture), Soap (mixture of sodium salts of long-chain fatty acids + additives), Blood (heterogeneous colloidal sol).',
         ],
       },
     ],
@@ -742,12 +728,12 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         questionType: 'Assertion–Reason',
         marks: 1,
         scenario:
-          'Assertion (A): A true solution of copper sulphate in water does not show the Tyndall effect, whereas a mixture of a few drops of milk in water shows a bright illuminated path when a torch beam is shone through it. Reason (R): The solute particles in a true solution are smaller than $1\\text{ nm}$ and cannot scatter visible light, whereas colloidal particles lie in the $1\\text{–}1000\\text{ nm}$ range and scatter light effectively.',
+          'Assertion (A): A true solution of copper sulphate in water does not show the Tyndall effect, whereas a mixture of a few drops of milk in water shows a bright illuminated path when a torch beam is shone through it. Reason (R): The solute particles in a true solution are smaller than 1 nm and cannot scatter visible light, whereas colloidal particles lie in the 1–1000 nm range and scatter light effectively.',
         question:
           'Choose the correct option: (a) Both A and R are true and R is the correct explanation of A; (b) Both A and R are true but R is not the correct explanation of A; (c) A is true but R is false; (d) A is false but R is true.',
         stepByStepAnalysis: [
-          'Verify Assertion (A): Aqueous $\\text{CuSO}_4$ is a true solution (beam invisible), while diluted milk is a liquid-in-liquid emulsion colloid (clear Tyndall cone) — therefore A is TRUE.',
-          'Verify Reason (R): True solution particles ($< 1\\text{ nm}$) are too small to deflect light wavelengths ($400\\text{–}700\\text{ nm}$), whereas colloidal droplets ($1\\text{–}1000\\text{ nm}$) scatter light — therefore R is TRUE and directly explains A.',
+          'Verify Assertion (A): Aqueous CuSO<sub>4</sub> is a true solution (beam invisible), while diluted milk is a liquid-in-liquid emulsion colloid (clear Tyndall cone) — therefore A is TRUE.',
+          'Verify Reason (R): True solution particles (< 1 nm) are too small to deflect light wavelengths (400–700 nm), whereas colloidal droplets (1–1000 nm) scatter light — therefore R is TRUE and directly explains A.',
         ],
         finalAnswer: '(a) Both A and R are true, and R is the correct explanation of A.',
       },
@@ -761,7 +747,7 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         question:
           'Choose the correct option: (a) Both A and R are true and R is the correct explanation of A; (b) Both A and R are true but R is not the correct explanation of A; (c) A is true but R is false; (d) A is false but R is true.',
         stepByStepAnalysis: [
-          'Verify Assertion (A): Alloys such as brass ($\\approx 30\\%\\ \\text{Zn} + 70\\%\\ \\text{Cu}$) are officially classified as homogeneous solid-in-solid mixtures despite not being physically separable — so A is TRUE.',
+          'Verify Assertion (A): Alloys such as brass (≈ 30% Zn + 70% Cu) are officially classified as homogeneous solid-in-solid mixtures despite not being physically separable — so A is TRUE.',
           'Verify Reason (R): Brass does NOT have a fixed chemical formula (composition varies) and DOES retain the metallic properties of its constituents copper and zinc — so R is FALSE.',
         ],
         finalAnswer: '(c) A is true, but R is false.',
@@ -772,15 +758,15 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         questionType: 'Separation Selection',
         marks: 2,
         scenario:
-          'A chemistry lab assistant hands you two unlabelled bottles: Bottle P contains a solid mixture of powdered camphor and common salt ($\\text{NaCl}$), while Bottle Q contains a miscible liquid mixture of acetone (b.p. $56^\\circ\\text{C}$) and distilled water (b.p. $100^\\circ\\text{C}$).',
+          'A chemistry lab assistant hands you two unlabelled bottles: Bottle P contains a solid mixture of powdered camphor and common salt (NaCl), while Bottle Q contains a miscible liquid mixture of acetone (b.p. 56 °C) and distilled water (b.p. 100 °C).',
         question:
           'Name the exact separation technique and the governing physical principle used to separate the components of (i) Bottle P and (ii) Bottle Q.',
         stepByStepAnalysis: [
-          'Bottle P (Camphor + $\\text{NaCl}$) — Method: Sublimation (0.5 mark). Principle: Camphor is a sublimable solid that changes directly from solid to vapour on gentle heating and re-solidifies on the cool walls of an inverted funnel, leaving non-volatile $\\text{NaCl}$ behind (0.5 mark).',
-          'Bottle Q (Acetone + Water) — Method: Simple Distillation (0.5 mark). Principle: Acetone and water are miscible liquids that boil without decomposition and have a boiling-point difference of $100 - 56 = 44^\\circ\\text{C}$ ($44\\text{ K} > 25\\text{ K}$), so acetone distils over first and condenses cleanly (0.5 mark).',
+          'Bottle P (Camphor + NaCl) — Method: Sublimation (0.5 mark). Principle: Camphor is a sublimable solid that changes directly from solid to vapour on gentle heating and re-solidifies on the cool walls of an inverted funnel, leaving non-volatile NaCl behind (0.5 mark).',
+          'Bottle Q (Acetone + Water) — Method: Simple Distillation (0.5 mark). Principle: Acetone and water are miscible liquids that boil without decomposition and have a boiling-point difference of 100 − 56 = 44 °C (≥ 25 °C), so acetone distils over first and condenses cleanly (0.5 mark).',
         ],
         finalAnswer:
-          '(i) Bottle P: Sublimation (direct solid-to-vapour transition of camphor); (ii) Bottle Q: Simple Distillation (miscible liquids with boiling-point gap $44\\text{ K} > 25\\text{ K}$).',
+          '(i) Bottle P: Sublimation (direct solid-to-vapour transition of camphor); (ii) Bottle Q: Simple Distillation (miscible liquids with Δb.p. = 44 °C ≥ 25 °C).',
       },
       {
         id: 'c9-5-cbq4',
@@ -788,15 +774,15 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         questionType: 'Separation Selection',
         marks: 2,
         scenario:
-          'A student tries to separate butterfat cream from milk using ordinary filter paper and fails. In a second experiment, the student needs to separate ethanol (b.p. $78^\\circ\\text{C}$) from water (b.p. $100^\\circ\\text{C}$).',
+          'A student tries to separate butterfat cream from milk using ordinary filter paper and fails. In a second experiment, the student needs to separate ethanol (b.p. 78 °C) from water (b.p. 100 °C).',
         question:
           '(a) Explain why ordinary filter paper fails for milk and name the correct technique. (b) Which specific type of distillation is required for ethanol + water, and why?',
         stepByStepAnalysis: [
-          '(a) Milk is a colloid with fat globules sized $1\\text{–}1000\\text{ nm}$, which are smaller than the pores of ordinary filter paper and pass straight through (0.5 mark). Correct technique: Centrifugation, where high-speed spinning drives denser skim milk outward while lighter cream collects at the top (0.5 mark).',
-          '(b) Boiling-point difference between ethanol and water $= 100^\\circ\\text{C} - 78^\\circ\\text{C} = 22^\\circ\\text{C}$ ($22\\text{ K} < 25\\text{ K}$) (0.5 mark). Because $\\Delta \\text{b.p.} < 25\\text{ K}$, Fractional Distillation using a glass-bead fractionating column is required for repeated condensation and vaporisation (0.5 mark).',
+          '(a) Milk is a colloid with fat globules sized 1–1000 nm, which are smaller than the pores of ordinary filter paper and pass straight through (0.5 mark). Correct technique: Centrifugation, where high-speed spinning drives denser skim milk outward while lighter cream collects at the top (0.5 mark).',
+          '(b) Boiling-point difference between ethanol and water = 100 °C − 78 °C = 22 °C (< 25 °C) (0.5 mark). Because Δb.p. < 25 °C, Fractional Distillation using a glass-bead fractionating column is required for repeated condensation and vaporisation (0.5 mark).',
         ],
         finalAnswer:
-          '(a) Colloidal droplets pass through filter pores — use Centrifugation; (b) Fractional Distillation because $\\Delta \\text{b.p.} = 22\\text{ K} < 25\\text{ K}$.',
+          '(a) Colloidal droplets pass through filter pores — use Centrifugation; (b) Fractional Distillation because Δb.p. = 22 °C < 25 °C.',
       },
       {
         id: 'c9-5-cbq5',
@@ -804,19 +790,19 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         questionType: 'Case-Based',
         marks: 4,
         scenario:
-          'During monsoon season, raw river water enters a city waterworks plant looking muddy and brown. Engineers pass the water sequentially through: (1) a Sedimentation Tank where coarse sand settles, (2) a Loading Tank where potash alum is stirred in to settle fine suspended clay, (3) a Filtration Tank layered with fine sand, gravel, and coarse gravel, and (4) a Chlorination Tank to kill harmful bacteria. Separately, a quality-control chemist tests a dye sample leaked upstream using paper chromatography: when water rises $10.0\\text{ cm}$ above the pencil baseline, a yellow band stops at $8.0\\text{ cm}$ and a blue band stops at $4.0\\text{ cm}$.',
+          'During monsoon season, raw river water enters a city waterworks plant looking muddy and brown. Engineers pass the water sequentially through: (1) a Sedimentation Tank where coarse sand settles, (2) a Loading Tank where potash alum is stirred in to settle fine suspended clay, (3) a Filtration Tank layered with fine sand, gravel, and coarse gravel, and (4) a Chlorination Tank to kill harmful bacteria. Separately, a quality-control chemist tests a dye sample leaked upstream using paper chromatography: when water rises 10.0 cm above the pencil baseline, a yellow band stops at 8.0 cm and a blue band stops at 4.0 cm.',
         question:
-          '(a) What role does potash alum play in the Loading Tank, and what is this process called? (1m) (b) Why are coarse sand particles removed in Tank 1 while fine clay requires Tank 2? (1m) (c) Calculate the $R_f$ values of the yellow and blue dyes and identify which dye is more soluble in water. (1m) (d) Why must the chromatography baseline be drawn with a pencil rather than ink? (1m)',
+          '(a) What role does potash alum play in the Loading Tank, and what is this process called? (1m) (b) Why are coarse sand particles removed in Tank 1 while fine clay requires Tank 2? (1m) (c) Calculate the R<sub>f</sub> values of the yellow and blue dyes and identify which dye is more soluble in water. (1m) (d) Why must the chromatography baseline be drawn with a pencil rather than ink? (1m)',
         stepByStepAnalysis: [
-          '(a) Potash alum releases multivalent $\\text{Al}^{3+}$ ions that neutralise negatively charged colloidal clay particles so they clump together and settle down; this process is called Coagulation (or Loading) (1 mark).',
-          '(b) Coarse sand forms an unstable suspension ($> 1000\\text{ nm}$) that settles naturally under gravity in Tank 1, whereas fine clay forms a stable colloid ($1\\text{–}1000\\text{ nm}$) that stays suspended until alum coagulates it in Tank 2 (1 mark).',
-          '(c) $R_f(\\text{yellow}) = 8.0 / 10.0 = 0.80$; $R_f(\\text{blue}) = 4.0 / 10.0 = 0.40$. Since the yellow dye travelled farther with the rising water front, the yellow dye is more soluble in water (1 mark).',
+          '(a) Potash alum releases multivalent Al<sup>3+</sup> ions that neutralise negatively charged colloidal clay particles so they clump together and settle down; this process is called Coagulation (or Loading) (1 mark).',
+          '(b) Coarse sand forms an unstable suspension (> 1000 nm) that settles naturally under gravity in Tank 1, whereas fine clay forms a stable colloid (1–1000 nm) that stays suspended until alum coagulates it in Tank 2 (1 mark).',
+          '(c) R<sub>f</sub>(yellow) = 8.0 / 10.0 = 0.80; R<sub>f</sub>(blue) = 4.0 / 10.0 = 0.40. Since the yellow dye travelled farther with the rising water front, the yellow dye is more soluble in water (1 mark).',
           '(d) Graphite pencil lead is completely insoluble in water, keeping the origin line fixed; pen ink contains soluble dyes that would dissolve and streak upward, ruining the chromatogram (1 mark).',
         ],
         equation:
           'R_f(\\text{yellow}) = \\dfrac{8.0\\text{ cm}}{10.0\\text{ cm}} = 0.80 \\qquad ; \\qquad R_f(\\text{blue}) = \\dfrac{4.0\\text{ cm}}{10.0\\text{ cm}} = 0.40',
         finalAnswer:
-          '(a) Coagulation/Loading by $\\text{Al}^{3+}$ charge neutralisation; (b) Sand is a settling suspension ($> 1000\\text{ nm}$), fine clay is a stable colloid; (c) $R_f(\\text{yellow}) = 0.80$, $R_f(\\text{blue}) = 0.40$ (yellow is more soluble); (d) Graphite is insoluble in water.',
+          '(a) Coagulation/Loading by Al<sup>3+</sup> charge neutralisation; (b) Sand is a settling suspension (> 1000 nm), fine clay is a stable colloid; (c) R<sub>f</sub>(yellow) = 0.80, R<sub>f</sub>(blue) = 0.40 (yellow is more soluble); (d) Graphite is insoluble in water.',
       },
       {
         id: 'c9-5-cbq6',
@@ -824,19 +810,19 @@ export const WING_9_CHAPTERS: ChapterData[] = [
         questionType: 'Concentration Numerical',
         marks: 3,
         scenario:
-          'A student prepares Solution X by dissolving $25\\text{ g}$ of potassium nitrate ($\\text{KNO}_3$) in $175\\text{ g}$ of distilled water at $298\\text{ K}$. Next, the lab teacher asks the student to prepare $250\\text{ g}$ of a $16\\%$ (mass by mass) aqueous glucose solution.',
+          'A student prepares Solution X by dissolving 25 g of potassium nitrate (KNO<sub>3</sub>) in 175 g of distilled water at 298 K. Next, the lab teacher asks the student to prepare 250 g of a 16% (mass by mass) aqueous glucose solution.',
         question:
-          '(a) Calculate the mass-by-mass percentage concentration of Solution X. (1.5m) (b) Calculate the exact mass of glucose and the exact mass of water needed to prepare $250\\text{ g}$ of the $16\\%$ glucose solution. (1.5m)',
+          '(a) Calculate the mass-by-mass percentage concentration of Solution X. (1.5m) (b) Calculate the exact mass of glucose and the exact mass of water needed to prepare 250 g of the 16% glucose solution. (1.5m)',
         stepByStepAnalysis: [
-          '(a) For Solution X: $\\text{Mass of solute } (\\text{KNO}_3) = 25\\text{ g}$; $\\text{Mass of solvent } (\\text{H}_2\\text{O}) = 175\\text{ g}$. Total $\\text{Mass of solution} = 25 + 175 = 200\\text{ g}$ (0.5 mark).',
-          'Concentration of Solution X $= (25 / 200) \\times 100 = 12.5\\%$ (w/w) (1 mark).',
-          '(b) For $250\\text{ g}$ of $16\\%$ glucose solution: $\\text{Mass of glucose (solute)} = (16 / 100) \\times 250 = 40\\text{ g}$ (1 mark).',
-          '$\\text{Mass of water (solvent)} = \\text{Mass of solution} - \\text{Mass of solute} = 250\\text{ g} - 40\\text{ g} = 210\\text{ g}$ (0.5 mark).',
+          '(a) For Solution X: Mass of solute (KNO<sub>3</sub>) = 25 g; Mass of solvent (H<sub>2</sub>O) = 175 g. Total Mass of solution = 25 g + 175 g = 200 g (0.5 mark).',
+          'Concentration of Solution X = (25 / 200) × 100 = 12.5% (w/w) (1 mark).',
+          '(b) For 250 g of 16% glucose solution: Mass of glucose (solute) = (16 / 100) × 250 = 40 g (1 mark).',
+          'Mass of water (solvent) = Mass of solution − Mass of solute = 250 g − 40 g = 210 g (0.5 mark).',
         ],
         equation:
           '\\text{Sol. X} = \\dfrac{25}{25 + 175} \\times 100 = 12.5\\% \\qquad ; \\qquad m_{\\text{glucose}} = \\dfrac{16}{100} \\times 250 = 40\\text{ g},\\quad m_{\\text{water}} = 210\\text{ g}',
         finalAnswer:
-          '(a) Solution X concentration = $12.5\\%$ (w/w); (b) Dissolve $40\\text{ g}$ of glucose in $210\\text{ g}$ of water.',
+          '(a) Solution X concentration = 12.5% (w/w); (b) Dissolve 40 g of glucose in 210 g of water.',
       },
     ],
   },

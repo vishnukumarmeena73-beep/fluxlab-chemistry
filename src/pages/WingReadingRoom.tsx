@@ -301,7 +301,7 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
       className={
         focusMode
           ? 'w-full px-4 sm:px-8 lg:px-12 pt-4 pb-20'
-          : 'max-w-5xl mx-auto w-full px-4 sm:px-8 pt-10 sm:pt-12 pb-24 lg:pb-14'
+          : 'max-w-6xl xl:max-w-7xl mx-auto w-full px-4 sm:px-8 pt-10 sm:pt-12 pb-24 lg:pb-14'
       }
     >
       {/* Top Wing Breadcrumb & Class Wing Switcher (Hidden in Fullscreen Focus Mode) */}
@@ -472,7 +472,7 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
       >
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 w-full">
           {/* Left: Custom Styled Chapter Dropdown Menu */}
-          <div ref={dropdownRef} className="relative w-full sm:w-auto sm:flex-1 sm:max-w-md min-w-0">
+          <div ref={dropdownRef} className="relative w-full sm:w-auto sm:flex-1 sm:max-w-lg lg:max-w-xl min-w-0">
             <button
               type="button"
               onClick={() => setDropdownOpen((o) => !o)}
@@ -490,7 +490,7 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
                 <span className="text-xs sm:text-sm font-display font-semibold text-[#1A1918] dark:text-[#F5F3EF] truncate min-w-0">
                   {activeChapter.title}
                 </span>
-                <span className="hidden md:inline text-xs font-mono text-stone-400 dark:text-stone-500 truncate min-w-0">
+                <span className="hidden xl:inline text-xs font-mono text-stone-400 dark:text-stone-500 truncate min-w-0">
                   — {shortTopicTag}
                 </span>
               </div>
@@ -796,11 +796,11 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
             )}
 
             {/* Reading Room Navigation Bar */}
-            <div className="no-print mt-6 flex flex-wrap items-center gap-2">
+            <div className="no-print mt-6 flex flex-wrap lg:flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
               <button
                 type="button"
                 onClick={() => setActiveTab('notes')}
-                className={`px-3.5 py-2 text-xs font-mono transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-2.5 xl:px-3.5 py-2 text-[11px] xl:text-xs font-mono transition-colors whitespace-nowrap shrink-0 ${
                   activeTab === 'notes'
                     ? 'bg-[#1A1918] text-white dark:bg-white dark:text-[#121316]'
                     : 'border border-[#E7E4DF] dark:border-[#2E323B] text-stone-600 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-800/40'
@@ -812,7 +812,7 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('short-notes')}
-                  className={`px-3.5 py-2 text-xs font-mono transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-2.5 xl:px-3.5 py-2 text-[11px] xl:text-xs font-mono transition-colors whitespace-nowrap shrink-0 ${
                     activeTab === 'short-notes'
                       ? 'bg-[#047857] text-white dark:bg-emerald-500 dark:text-[#121316]'
                       : 'border border-[#047857]/40 dark:border-emerald-500/40 text-[#047857] dark:text-emerald-400 hover:bg-emerald-50/60 dark:hover:bg-emerald-950/30'
@@ -824,7 +824,7 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('specimen')}
-                className={`px-3.5 py-2 text-xs font-mono transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-2.5 xl:px-3.5 py-2 text-[11px] xl:text-xs font-mono transition-colors whitespace-nowrap shrink-0 ${
                   activeTab === 'specimen'
                     ? 'bg-[#1A1918] text-white dark:bg-white dark:text-[#121316]'
                     : 'border border-[#E7E4DF] dark:border-[#2E323B] text-stone-600 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-800/40'
@@ -835,7 +835,7 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('ncert')}
-                className={`px-3.5 py-2 text-xs font-mono transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-2.5 xl:px-3.5 py-2 text-[11px] xl:text-xs font-mono transition-colors whitespace-nowrap shrink-0 ${
                   activeTab === 'ncert'
                     ? 'bg-[#1A1918] text-white dark:bg-white dark:text-[#121316]'
                     : 'border border-[#E7E4DF] dark:border-[#2E323B] text-stone-600 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-800/40'
@@ -846,7 +846,7 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('cbq')}
-                className={`px-3.5 py-2 text-xs font-mono transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-2.5 xl:px-3.5 py-2 text-[11px] xl:text-xs font-mono transition-colors whitespace-nowrap shrink-0 ${
                   activeTab === 'cbq'
                     ? 'bg-[#1A1918] text-white dark:bg-white dark:text-[#121316]'
                     : 'border border-[#E7E4DF] dark:border-[#2E323B] text-stone-600 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-800/40'
@@ -859,25 +859,90 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
 
           {/* SECTION 1: CURATED NOTES & VISUAL DIAGRAMS */}
           {activeTab === 'notes' && (
-            <div className="pt-6 space-y-8">
-              {/* Drop-cap Curatorial Lead Paragraph */}
-              <p className="flow-root overflow-visible text-base sm:text-lg font-serif italic text-stone-800 dark:text-stone-200 leading-relaxed max-w-3xl first-letter:text-4xl first-letter:leading-[0.88] first-letter:pt-1 first-letter:font-bold first-letter:not-italic first-letter:mr-2 first-letter:float-left">
-                <ExamKeywordText
-                  text={activeChapter.curatorialLead}
-                  keywords={activeChapter.examKeywords}
-                  active={examMode}
-                />
-              </p>
+            <div className="pt-6 flex items-start gap-7 xl:gap-10">
+              {/* Compact Sticky Left Section Outline (Desktop only; auto-hidden in Focus Mode) */}
+              {!focusMode && activeChapter.sections.length > 0 && (
+                <aside
+                  aria-label="Chapter Section Outline"
+                  className="no-print hidden lg:block w-44 xl:w-48 shrink-0 sticky top-36 self-start max-h-[calc(100vh-10rem)] overflow-y-auto pr-2"
+                >
+                  <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-stone-400 dark:text-stone-500 font-semibold pb-2 mb-2 border-b border-[#E7E4DF] dark:border-[#2A2D34]">
+                    On This Page
+                  </div>
+                  <nav className="space-y-1 text-xs">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        document.getElementById('note-plates')?.scrollIntoView({
+                          behavior: 'smooth',
+                          block: 'start',
+                        })
+                      }
+                      className="w-full text-left px-2 py-1.5 rounded-md text-stone-600 dark:text-stone-400 hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] hover:bg-[#F4F1EA]/70 dark:hover:bg-[#1B1D22] transition-colors font-mono text-[11px] cursor-pointer"
+                    >
+                      Visual Plates
+                    </button>
+                    {activeChapter.sections.map((sec, idx) => {
+                      const isAtAGlance = sec.heading.toLowerCase().includes('at a glance');
+                      const targetId = isAtAGlance ? 'note-at-a-glance' : `note-sec-${idx}`;
+                      const shortHeading = isAtAGlance
+                        ? 'At a Glance'
+                        : sec.heading.length > 34
+                          ? `${sec.heading.slice(0, 32).trim()}…`
+                          : sec.heading;
+                      return (
+                        <button
+                          key={targetId}
+                          type="button"
+                          onClick={() =>
+                            document.getElementById(targetId)?.scrollIntoView({
+                              behavior: 'smooth',
+                              block: 'start',
+                            })
+                          }
+                          title={sec.heading}
+                          className="w-full text-left px-2 py-1.5 rounded-md text-stone-600 dark:text-stone-400 hover:text-[#1A1918] dark:hover:text-[#F5F3EF] hover:bg-[#F4F1EA]/70 dark:hover:bg-[#1B1D22] transition-colors leading-snug cursor-pointer"
+                        >
+                          {shortHeading}
+                        </button>
+                      );
+                    })}
+                  </nav>
+                </aside>
+              )}
 
-              {/* Bespoke Inline SVG Diagram */}
-              <ChapterDiagramSVG type={activeChapter.diagramType} title={activeChapter.title} />
+              <div className="flex-1 min-w-0 space-y-8">
+                {/* Chapter Concept Lead Card */}
+                <div className="border border-[#E7E4DF] dark:border-[#2A2D34] border-l-4 border-l-[#1D4ED8] dark:border-l-[#60A5FA] bg-[#FBF9F6] dark:bg-[#141720] px-5 py-4 rounded-r-xl space-y-1.5 max-w-4xl">
+                  <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#1D4ED8] dark:text-[#60A5FA] font-semibold">
+                    Chapter Concept Lead
+                  </div>
+                  <p className="text-sm sm:text-base text-stone-800 dark:text-stone-200 leading-relaxed">
+                    <ExamKeywordText
+                      text={activeChapter.curatorialLead}
+                      keywords={activeChapter.examKeywords}
+                      active={examMode}
+                    />
+                  </p>
+                </div>
 
-              {/* Editorial Note Sections */}
-              {activeChapter.sections.map((sec, idx) => (
-                <div key={idx} className="space-y-5 pt-6 border-t border-[#E7E4DF] dark:border-[#2E323B]">
-                  <h3 className="text-xl sm:text-2xl font-display font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
-                    <ExamKeywordText text={sec.heading} active={false} />
-                  </h3>
+                {/* Bespoke Inline SVG Diagram */}
+                <div id="note-plates" className="scroll-mt-32">
+                  <ChapterDiagramSVG type={activeChapter.diagramType} title={activeChapter.title} />
+                </div>
+
+                {/* Editorial Note Sections */}
+                {activeChapter.sections.map((sec, idx) => {
+                  const isAtAGlance = sec.heading.toLowerCase().includes('at a glance');
+                  return (
+                  <div
+                    key={idx}
+                    id={isAtAGlance ? 'note-at-a-glance' : `note-sec-${idx}`}
+                    className="scroll-mt-32 space-y-5 pt-6 border-t border-[#E7E4DF] dark:border-[#2E323B]"
+                  >
+                    <h3 className="text-xl sm:text-2xl font-display font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
+                      <ExamKeywordText text={sec.heading} active={false} />
+                    </h3>
 
                   {sec.prose.map((p, pIdx) => (
                     <p
@@ -892,15 +957,34 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
                     </p>
                   ))}
 
-                  {/* 1. NCERT Definition Placards (Cobalt Left Border) */}
+                  {/* 1. NCERT Definition Placards (Accent-Coded Left Border) */}
                   {sec.definitionPlacards && sec.definitionPlacards.length > 0 && (
                     <div className="space-y-4">
-                      {sec.definitionPlacards.map((def, dIdx) => (
+                      {sec.definitionPlacards.map((def, dIdx) => {
+                        const lbl = (def.label || '').toUpperCase();
+                        const isIndia = lbl.includes('INDIA') || lbl.includes('CONTRIBUTION');
+                        const isActivity = lbl.includes('ACTIVITY');
+                        const isSafety = lbl.includes('SAFETY');
+                        const cardTone = isIndia
+                          ? 'bg-[#FFFBEB] dark:bg-[#211A10] border-[#FDE68A] dark:border-[#5C441A] border-l-[#B45309] dark:border-l-amber-400'
+                          : isActivity
+                            ? 'bg-[#F3FAF7] dark:bg-[#101C17] border-[#CCE8DB] dark:border-[#1E4435] border-l-[#047857] dark:border-l-emerald-400'
+                            : isSafety
+                              ? 'bg-[#FDF5F0] dark:bg-[#231915] border-[#E8C5B5] dark:border-[#5C3322] border-l-[#C2410C] dark:border-l-orange-400'
+                              : 'bg-[#FBF9F6] dark:bg-[#141720] border-[#E7E4DF] dark:border-[#2A2D34] border-l-[#1D4ED8] dark:border-l-[#60A5FA]';
+                        const labelTone = isIndia
+                          ? 'text-[#B45309] dark:text-amber-400'
+                          : isActivity
+                            ? 'text-[#047857] dark:text-emerald-400'
+                            : isSafety
+                              ? 'text-[#C2410C] dark:text-orange-400'
+                              : 'text-[#1D4ED8] dark:text-[#60A5FA]';
+                        return (
                         <div
                           key={dIdx}
-                          className="bg-[#FBF9F6] dark:bg-[#141720] border border-[#E7E4DF] dark:border-[#2A2D34] border-l-[3px] border-l-[#1D4ED8] dark:border-l-[#60A5FA] p-5 space-y-3"
+                          className={`border border-l-[3px] p-5 space-y-3 ${cardTone}`}
                         >
-                          <div className="text-[11px] font-serif tracking-[0.14em] uppercase text-[#1D4ED8] dark:text-[#60A5FA] font-semibold">
+                          <div className={`text-[11px] font-serif tracking-[0.14em] uppercase font-semibold ${labelTone}`}>
                             {def.label || 'NCERT DEFINITION'}
                           </div>
                           <div className="text-base font-display font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
@@ -937,7 +1021,8 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
                             </div>
                           )}
                         </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
 
@@ -1617,7 +1702,8 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
                     </div>
                   )}
                 </div>
-              ))}
+                );
+              })}
 
               {/* Class IX Chapter-Specific Inline Micro-Interactives */}
               {activeChapter.classId === '9' && (
@@ -1877,6 +1963,7 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
                   </div>
                 </div>
               )}
+              </div>
             </div>
           )}
 

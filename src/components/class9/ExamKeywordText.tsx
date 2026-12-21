@@ -34,7 +34,9 @@ type InlineNode =
   | { type: 'text'; value: string }
   | { type: 'bold'; children: InlineNode[] }
   | { type: 'italic'; children: InlineNode[] }
-  | { type: 'boldItalic'; children: InlineNode[] };
+  | { type: 'boldItalic'; children: InlineNode[] }
+  | { type: 'sup'; value: string }
+  | { type: 'sub'; value: string };
 
 function isBoundaryChar(ch: string | undefined): boolean {
   return ch !== undefined && !/\s/.test(ch);
@@ -103,6 +105,20 @@ function parseMarkdownInline(input: string, allowBold = true, allowItalic = true
   };
 
   while (i < input.length) {
+    // Safe native HTML <sup>...</sup> and <sub>...</sub> (no dangerouslySetInnerHTML)
+    if (input[i] === '<') {
+      const tagMatch = /^<(sup|sub)>([^<]+)<\/\1>/.exec(input.slice(i));
+      if (tagMatch) {
+        flushText();
+        nodes.push({
+          type: tagMatch[1] as 'sup' | 'sub',
+          value: tagMatch[2],
+        });
+        i += tagMatch[0].length;
+        continue;
+      }
+    }
+
     if (input[i] === '*') {
       // Count consecutive asterisks
       let run = 0;
@@ -262,6 +278,20 @@ function renderNodes(
         <React.Fragment key={k}>
           {renderPlainWithMathAndKeywords(node.value, mathList, keywordPattern, lowerSet, k)}
         </React.Fragment>
+      );
+    }
+    if (node.type === 'sup') {
+      return (
+        <sup key={k} className="text-[0.75em] leading-none align-super">
+          {node.value}
+        </sup>
+      );
+    }
+    if (node.type === 'sub') {
+      return (
+        <sub key={k} className="text-[0.75em] leading-none align-sub">
+          {node.value}
+        </sub>
       );
     }
     if (node.type === 'bold') {

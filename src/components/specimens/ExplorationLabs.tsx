@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 // ============================================================================
-// EXHIBIT 01: MIXTURES, COLLOIDS & SEPARATION LAB (CLASS IX EXPLORATION CH. 2)
+// EXHIBIT 01: MIXTURES, COLLOIDS & SEPARATION LAB (CLASS IX EXPLORATION CH. 5)
 // ============================================================================
 type MixtureType = 'solution' | 'colloid' | 'suspension';
 type SeparationLabTab = 'tyndall' | 'distillation' | 'chromatography';
@@ -172,7 +172,7 @@ export const MixturesSeparationLab: React.FC = () => {
           </button>
         </div>
         <span className="text-xs font-mono text-stone-500">
-          CLASS IX EXPLORATION · CH. 2
+          CLASS IX EXPLORATION · CH. 5
         </span>
       </div>
 
