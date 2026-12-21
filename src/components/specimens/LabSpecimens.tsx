@@ -1461,20 +1461,9 @@ export const CrystalFieldExplorer: React.FC = () => {
           role="img"
           aria-label={isOh ? 'NCERT octahedral crystal field splitting diagram' : 'NCERT tetrahedral crystal field splitting diagram'}
         >
-          <defs>
-            <marker id="cft-axis-arrow" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 1 9 L 5 1 L 9 9 z" className="fill-stone-500 dark:fill-stone-400" />
-            </marker>
-            <marker id="cft-br-up" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="5.5" markerHeight="5.5" orient="auto">
-              <path d="M 1 9 L 5 1 L 9 9 z" fill="#047857" />
-            </marker>
-            <marker id="cft-br-dn" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5.5" markerHeight="5.5" orient="auto">
-              <path d="M 1 1 L 5 9 L 9 1 z" fill="#047857" />
-            </marker>
-          </defs>
-
-          {/* Left Vertical Energy Axis */}
-          <line x1="28" y1="274" x2="28" y2="36" className="stroke-stone-400 dark:stroke-stone-500" strokeWidth="1.8" markerEnd="url(#cft-axis-arrow)" />
+          {/* Left Vertical Energy Axis (exact upward polygon tip) */}
+          <line x1="28" y1="274" x2="28" y2="37" className="stroke-stone-400 dark:stroke-stone-500" strokeWidth="1.8" />
+          <polygon points="28,29 23.5,38 32.5,38" className="fill-stone-500 dark:fill-stone-400" />
           <text
             x="16"
             y="156"
@@ -1495,14 +1484,6 @@ export const CrystalFieldExplorer: React.FC = () => {
             strokeWidth="1.2"
             strokeDasharray="4 4"
           />
-          <text
-            x="252"
-            y={yBase - 6}
-            textAnchor="middle"
-            className="fill-stone-500 dark:fill-stone-400 font-mono text-[8.5px] font-semibold"
-          >
-            Barycenter (0.0)
-          </text>
 
           {/* Left Column: 5 Degenerate d-Orbitals (Spherical Field) */}
           <text x="132" y="132" textAnchor="middle" className="fill-stone-600 dark:fill-stone-300 font-mono text-[9.5px] font-bold">
@@ -1555,6 +1536,26 @@ export const CrystalFieldExplorer: React.FC = () => {
             strokeWidth="1.5"
             strokeDasharray="4 3"
           />
+
+          {/* Barycenter (0.0) label shifted right past the splitting vertex & 6px above line */}
+          <g>
+            <rect
+              x="230"
+              y={yBase - 16}
+              width="86"
+              height="12"
+              rx="3"
+              className="fill-white/95 dark:fill-[#121316]/95"
+            />
+            <text
+              x="234"
+              y={yBase - 6}
+              textAnchor="start"
+              className="fill-stone-500 dark:fill-stone-400 font-mono text-[8.5px] font-semibold"
+            >
+              Barycenter (0.0)
+            </text>
+          </g>
 
           {/* Upper Split Orbital Set (e_g in O_h | t₂ in T_d) */}
           <text
@@ -1672,18 +1673,24 @@ export const CrystalFieldExplorer: React.FC = () => {
             )}
           </text>
 
-          {/* Right Vertical Double-Headed Δₒ / Δₜ Bracket */}
+          {/* Right Vertical Double-Headed Δₒ / Δₜ Bracket (exact vertical polygon tips) */}
           <line x1={upperStartX + upperRowW - boxW / 2 + 6} y1={yUpper} x2={bracketX + 6} y2={yUpper} className="stroke-stone-300 dark:stroke-stone-700" strokeWidth="1" />
           <line x1={lowerStartX + lowerRowW - boxW / 2 + 6} y1={yLower} x2={bracketX + 6} y2={yLower} className="stroke-stone-300 dark:stroke-stone-700" strokeWidth="1" />
           <line
             x1={bracketX}
-            y1={yUpper + 4}
+            y1={yUpper + 6}
             x2={bracketX}
-            y2={yLower - 4}
+            y2={yLower - 6}
             stroke="#047857"
             strokeWidth="2"
-            markerStart="url(#cft-br-up)"
-            markerEnd="url(#cft-br-dn)"
+          />
+          <polygon
+            points={`${bracketX},${yUpper} ${bracketX - 4.5},${yUpper + 8} ${bracketX + 4.5},${yUpper + 8}`}
+            fill="#047857"
+          />
+          <polygon
+            points={`${bracketX},${yLower} ${bracketX - 4.5},${yLower - 8} ${bracketX + 4.5},${yLower - 8}`}
+            fill="#047857"
           />
           <text
             x={bracketX + 12}
