@@ -223,11 +223,44 @@ function getBestIndexPosition(
       bestAngle = cand;
     }
   }
-  const dist = r + 8;
+  const dist = r + 15;
   return {
     x: atom.x + Math.cos(bestAngle) * dist,
     y: atom.y + Math.sin(bestAngle) * dist + 3.5,
   };
+}
+
+function getBadgePosition(
+  atom: LewisAtom,
+  r: number,
+  lpAngles: number[]
+): { x: number; y: number } {
+  const ang = -Math.PI / 4; // 45° top-right diagonal
+  const ux = Math.cos(ang);
+  const uy = Math.sin(ang);
+  const lpDist = atom.symbol.length > 1 ? 30 : 28;
+  const minClearDist = 10 + 3.2 + 2.5; // badge r=10, lone-pair dot r=3.2, 2.5px gap
+  let d = r + 11; // ~6px further radially outward than the old (r-3, -r+2) offset
+
+  for (const lpAng of lpAngles) {
+    const mx = Math.cos(lpAng) * lpDist;
+    const my = Math.sin(lpAng) * lpDist;
+    const tx = -Math.sin(lpAng) * 4.4;
+    const ty = Math.cos(lpAng) * 4.4;
+    for (const [px, py] of [
+      [mx - tx, my - ty],
+      [mx + tx, my + ty],
+    ]) {
+      const proj = px * ux + py * uy;
+      const perpSq = Math.max(0, px * px + py * py - proj * proj);
+      if (perpSq < minClearDist * minClearDist) {
+        const req = proj + Math.sqrt(minClearDist * minClearDist - perpSq);
+        if (req > d) d = req;
+      }
+    }
+  }
+
+  return { x: atom.x + ux * d, y: atom.y + uy * d };
 }
 
 // =========================================================================
@@ -367,17 +400,19 @@ const LewisStructureSVG: React.FC<{
         const selected = atom.id === selectedAtomId;
         const r = atom.symbol === 'H' ? 16 : atom.symbol.length > 1 ? 22 : 20;
         const idxSub = extractAtomIndex(atom);
-        const lpAngles = idxSub ? getLonePairAngles(atom, form.atoms, form.bonds) : [];
+        const lpAngles = getLonePairAngles(atom, form.atoms, form.bonds);
         const idxPos = idxSub
           ? getBestIndexPosition(atom, r, lpAngles, form.atoms, form.bonds, FC !== 0)
           : null;
+        const badgePos = FC !== 0 ? getBadgePosition(atom, r, lpAngles) : null;
 
         return (
           <g
             key={atom.id}
             onClick={() => onSelectAtom(atom.id)}
             onMouseEnter={() => onSelectAtom(atom.id)}
-            className="cursor-pointer group"
+            className="cursor-pointer group outline-none focus:outline-none focus-visible:outline-none"
+            style={{ outline: 'none' }}
             role="button"
             tabIndex={0}
             aria-label={`${atom.label === 'O_b' ? 'O bridging' : atom.label || atom.symbol} atom, formal charge ${FC > 0 ? `+${FC}` : FC < 0 ? `−${Math.abs(FC)}` : '0'}`}
@@ -449,8 +484,8 @@ const LewisStructureSVG: React.FC<{
             )}
 
             {/* Formal Charge mini pill when FC != 0 */}
-            {FC !== 0 && (
-              <g transform={`translate(${atom.x + r - 3}, ${atom.y - r + 2})`}>
+            {FC !== 0 && badgePos && (
+              <g transform={`translate(${badgePos.x}, ${badgePos.y})`}>
                 <circle
                   r={10}
                   fill={colors.svgFill}
