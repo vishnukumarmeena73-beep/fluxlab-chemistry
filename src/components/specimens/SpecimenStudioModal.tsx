@@ -107,7 +107,13 @@ export const SpecimenStudioModal: React.FC<SpecimenStudioModalProps> = ({
               <span>{meta.categoryTag}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-display font-semibold text-[#1A1918] dark:text-[#F5F3EF] mt-0.5">
-              {meta.title}
+              {specimenId === 'cft-sn-explorer' ? (
+                <>
+                  Crystal Field Splitting (Δ<sub>o</sub> vs Δ<sub>t</sub>) &amp; S<sub>N</sub>1 / S<sub>N</sub>2 Explorer
+                </>
+              ) : (
+                meta.title
+              )}
             </h2>
           </div>
 

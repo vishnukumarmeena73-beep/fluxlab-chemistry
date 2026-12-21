@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { MathTex } from '../MathTex';
 
 // ============================================================================
@@ -1148,190 +1148,757 @@ export const LeChatelierLab: React.FC = () => {
 };
 
 // ============================================================================
-// 7. CRYSTAL FIELD SPLITTING (Δo vs Δt) EXPLORER
+// 7. CRYSTAL FIELD SPLITTING (Δo vs Δt) EXPLORER — NCERT FIGS. 5.8 / 5.9
 // ============================================================================
+type CftGeometry = 'octahedral' | 'tetrahedral';
+
+interface OrbitalBoxState {
+  up: boolean;
+  down: boolean;
+}
+
+const FREE_ION_PAIRS = [0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5]; // index = dCount (0..10)
+
+const SPECTROCHEMICAL_WEAK = ['I⁻', 'Br⁻', 'SCN⁻', 'Cl⁻', 'S²⁻', 'F⁻', 'OH⁻', 'C₂O₄²⁻', 'H₂O'];
+const SPECTROCHEMICAL_STRONG = ['NCS⁻', 'edta⁴⁻', 'NH₃', 'en', 'CN⁻', 'CO'];
+
+function getNcertComplexExample(
+  dCount: number,
+  geometry: CftGeometry,
+  effectiveField: 'weak' | 'strong'
+): { formula: string; note: string } {
+  if (geometry === 'tetrahedral') {
+    switch (dCount) {
+      case 1:
+        return { formula: '[TiCl₄]⁻', note: 'd¹, 1 unpaired' };
+      case 2:
+        return { formula: '[VCl₄]⁻', note: 'd², 2 unpaired' };
+      case 3:
+        return { formula: '[CrO₄]⁵⁻ (rare)', note: 'd³, 3 unpaired' };
+      case 4:
+        return { formula: '[CrCl₄]²⁻', note: 'd⁴, 4 unpaired' };
+      case 5:
+        return { formula: '[FeCl₄]⁻ / [MnCl₄]²⁻', note: 'pale yellow, 5 unpaired' };
+      case 6:
+        return { formula: '[FeCl₄]²⁻', note: 'high-spin, 4 unpaired' };
+      case 7:
+        return { formula: '[CoCl₄]²⁻', note: 'intense blue, 3 unpaired' };
+      case 8:
+        return { formula: '[NiCl₄]²⁻', note: 'blue-green, 2 unpaired' };
+      case 9:
+        return { formula: '[CuCl₄]²⁻', note: 'yellow-green, 1 unpaired' };
+      default:
+        return { formula: '[Ni(CO)₄] / [ZnCl₄]²⁻', note: 'colourless, diamagnetic' };
+    }
+  }
+  switch (dCount) {
+    case 1:
+      return { formula: '[Ti(H₂O)₆]³⁺', note: 'violet, 1 unpaired' };
+    case 2:
+      return { formula: '[V(H₂O)₆]³⁺', note: 'green, 2 unpaired' };
+    case 3:
+      return { formula: '[Cr(H₂O)₆]³⁺', note: 'violet, 3 unpaired' };
+    case 4:
+      return effectiveField === 'strong'
+        ? { formula: '[Cr(CN)₆]⁴⁻', note: 'low-spin, 2 unpaired' }
+        : { formula: '[Cr(H₂O)₆]²⁺', note: 'sky blue, 4 unpaired' };
+    case 5:
+      return effectiveField === 'strong'
+        ? { formula: '[Fe(CN)₆]³⁻', note: 'low-spin, 1 unpaired' }
+        : { formula: '[Mn(H₂O)₆]²⁺', note: 'pale pink, 5 unpaired' };
+    case 6:
+      return effectiveField === 'strong'
+        ? { formula: '[Co(NH₃)₆]³⁺ / [Fe(CN)₆]⁴⁻', note: 'diamagnetic (0 unpaired)' }
+        : { formula: '[Fe(H₂O)₆]²⁺ / [CoF₆]³⁻', note: 'high-spin, 4 unpaired' };
+    case 7:
+      return effectiveField === 'strong'
+        ? { formula: '[Co(CN)₆]⁴⁻', note: 'low-spin, 1 unpaired' }
+        : { formula: '[Co(H₂O)₆]²⁺', note: 'pink, 3 unpaired' };
+    case 8:
+      return { formula: '[Ni(H₂O)₆]²⁺', note: 'emerald green, 2 unpaired' };
+    case 9:
+      return { formula: '[Cu(H₂O)₆]²⁺', note: 'blue, 1 unpaired' };
+    default:
+      return { formula: '[Zn(H₂O)₆]²⁺', note: 'colourless, diamagnetic' };
+  }
+}
+
+function fmtMinus(val: number, decimals = 1): string {
+  const fixed = Math.abs(val).toFixed(decimals);
+  return val < -1e-6 ? `−${fixed}` : fixed;
+}
+
 export const CrystalFieldExplorer: React.FC = () => {
-  const [dCount, setDCount] = useState<number>(6); // d4 to d7 show spin crossover
+  const [geometry, setGeometry] = useState<CftGeometry>('octahedral');
+  const [dCount, setDCount] = useState<number>(6);
   const [ligandStrength, setLigandStrength] = useState<'weak' | 'strong'>('strong');
 
-  // Octahedral filling of t2g (3 orbitals) and eg (2 orbitals)
-  const computeOctahedralFilling = (n: number, field: 'weak' | 'strong') => {
-    const t2g: { up: boolean; down: boolean }[] = [
-      { up: false, down: false },
-      { up: false, down: false },
-      { up: false, down: false },
-    ];
-    const eg: { up: boolean; down: boolean }[] = [
-      { up: false, down: false },
-      { up: false, down: false },
-    ];
+  const isFieldSensitiveOh = geometry === 'octahedral' && dCount >= 4 && dCount <= 7;
+  const effectiveField: 'weak' | 'strong' =
+    geometry === 'tetrahedral' ? 'weak' : ligandStrength;
 
-    if (field === 'strong') {
-      // Low spin: Δo > P, fill t2g completely up to 6 before eg
-      const inT2g = Math.min(n, 6);
-      for (let i = 0; i < Math.min(inT2g, 3); i++) t2g[i].up = true;
-      for (let i = 3; i < inT2g; i++) t2g[i - 3].down = true;
-      const inEg = Math.max(0, n - 6);
-      for (let i = 0; i < Math.min(inEg, 2); i++) eg[i].up = true;
-      for (let i = 2; i < inEg; i++) eg[i - 2].down = true;
-    } else {
-      // High spin: Δo < P, single-fill all 5 first
-      for (let i = 0; i < Math.min(n, 3); i++) t2g[i].up = true;
-      for (let i = 3; i < Math.min(n, 5); i++) eg[i - 3].up = true;
-      for (let i = 5; i < Math.min(n, 8); i++) t2g[i - 5].down = true;
-      for (let i = 8; i < n; i++) eg[i - 8].down = true;
+  const state = useMemo(() => {
+    if (geometry === 'octahedral') {
+      const t2g: OrbitalBoxState[] = [
+        { up: false, down: false },
+        { up: false, down: false },
+        { up: false, down: false },
+      ];
+      const eg: OrbitalBoxState[] = [
+        { up: false, down: false },
+        { up: false, down: false },
+      ];
+
+      if (effectiveField === 'strong') {
+        const inT2g = Math.min(dCount, 6);
+        for (let i = 0; i < Math.min(inT2g, 3); i++) t2g[i].up = true;
+        for (let i = 3; i < inT2g; i++) t2g[i - 3].down = true;
+        const inEg = Math.max(0, dCount - 6);
+        for (let i = 0; i < Math.min(inEg, 2); i++) eg[i].up = true;
+        for (let i = 2; i < inEg; i++) eg[i - 2].down = true;
+      } else {
+        for (let i = 0; i < Math.min(dCount, 3); i++) t2g[i].up = true;
+        for (let i = 3; i < Math.min(dCount, 5); i++) eg[i - 3].up = true;
+        for (let i = 5; i < Math.min(dCount, 8); i++) t2g[i - 5].down = true;
+        for (let i = 8; i < dCount; i++) eg[i - 8].down = true;
+      }
+
+      const nLower = t2g.reduce((s, b) => s + (b.up ? 1 : 0) + (b.down ? 1 : 0), 0);
+      const nUpper = eg.reduce((s, b) => s + (b.up ? 1 : 0) + (b.down ? 1 : 0), 0);
+      const totalPairs = [...t2g, ...eg].filter((b) => b.up && b.down).length;
+      const unpaired = [...t2g, ...eg].filter((b) => b.up && !b.down).length;
+      const extraPairs = Math.max(0, totalPairs - FREE_ION_PAIRS[dCount]);
+      const cfseVal = -0.4 * nLower + 0.6 * nUpper;
+
+      return {
+        lowerBoxes: t2g,
+        upperBoxes: eg,
+        nLower,
+        nUpper,
+        unpaired,
+        extraPairs,
+        cfseVal,
+        mu: Math.sqrt(unpaired * (unpaired + 2)),
+      };
     }
 
-    let unpaired = 0;
-    let t2gTotal = 0;
-    let egTotal = 0;
-    t2g.forEach((b) => {
-      if (b.up && !b.down) unpaired++;
-      if (b.up) t2gTotal++;
-      if (b.down) t2gTotal++;
-    });
-    eg.forEach((b) => {
-      if (b.up && !b.down) unpaired++;
-      if (b.up) egTotal++;
-      if (b.down) egTotal++;
-    });
+    // Tetrahedral (T_d): always high-spin (Δₜ < P), lower = e (2), upper = t₂ (3)
+    const eLow: OrbitalBoxState[] = [
+      { up: false, down: false },
+      { up: false, down: false },
+    ];
+    const t2High: OrbitalBoxState[] = [
+      { up: false, down: false },
+      { up: false, down: false },
+      { up: false, down: false },
+    ];
 
-    const cfse = (-0.4 * t2gTotal + 0.6 * egTotal).toFixed(1);
-    const mu = Math.sqrt(unpaired * (unpaired + 2)).toFixed(2);
-    return { t2g, eg, unpaired, t2gTotal, egTotal, cfse, mu };
+    for (let i = 0; i < Math.min(dCount, 2); i++) eLow[i].up = true;
+    for (let i = 2; i < Math.min(dCount, 5); i++) t2High[i - 2].up = true;
+    for (let i = 5; i < Math.min(dCount, 7); i++) eLow[i - 5].down = true;
+    for (let i = 7; i < dCount; i++) t2High[i - 7].down = true;
+
+    const nLower = eLow.reduce((s, b) => s + (b.up ? 1 : 0) + (b.down ? 1 : 0), 0);
+    const nUpper = t2High.reduce((s, b) => s + (b.up ? 1 : 0) + (b.down ? 1 : 0), 0);
+    const unpaired = [...eLow, ...t2High].filter((b) => b.up && !b.down).length;
+    const cfseVal = -0.6 * nLower + 0.4 * nUpper;
+
+    return {
+      lowerBoxes: eLow,
+      upperBoxes: t2High,
+      nLower,
+      nUpper,
+      unpaired,
+      extraPairs: 0,
+      cfseVal,
+      mu: Math.sqrt(unpaired * (unpaired + 2)),
+    };
+  }, [geometry, dCount, effectiveField]);
+
+  const complexEx = useMemo(
+    () => getNcertComplexExample(dCount, geometry, effectiveField),
+    [dCount, geometry, effectiveField]
+  );
+
+  // Dynamic NCERT Energy-Level Diagram Coordinates (viewBox 0 0 560 320)
+  const yBase = 166;
+  const yUpper =
+    geometry === 'tetrahedral'
+      ? 138 // +0.4 Δₜ (total gap 70px ≈ 4/9 of strong-field Δₒ 156px!)
+      : effectiveField === 'strong'
+        ? 72 // +0.6 Δₒ (wide gap)
+        : 104; // +0.6 Δₒ (narrow gap)
+  const yLower =
+    geometry === 'tetrahedral'
+      ? 208 // −0.6 Δₜ
+      : effectiveField === 'strong'
+        ? 228 // −0.4 Δₒ
+        : 207; // −0.4 Δₒ
+
+  const boxW = 34;
+  const boxH = 34;
+  const boxGap = 6;
+
+  // Render an SVG orbital box with crisp ↑ / ↓ spin arrows
+  const renderOrbBox = (
+    cx: number,
+    cy: number,
+    b: OrbitalBoxState,
+    key: string,
+    pairedColor: string,
+    unpairedColor: string,
+    borderClass: string
+  ) => {
+    const isUnpaired = b.up && !b.down;
+    return (
+      <g key={key}>
+        <rect
+          x={cx - boxW / 2}
+          y={cy - boxH / 2}
+          width={boxW}
+          height={boxH}
+          rx="4"
+          className={`fill-white dark:fill-[#121316] ${borderClass}`}
+          strokeWidth={isUnpaired ? 2.1 : 1.7}
+        />
+        {b.up && b.down ? (
+          <g>
+            <text
+              x={cx - 6}
+              y={cy + 6}
+              textAnchor="middle"
+              fill={pairedColor}
+              className="font-mono text-[16px] font-bold"
+            >
+              ↑
+            </text>
+            <text
+              x={cx + 6}
+              y={cy + 6}
+              textAnchor="middle"
+              fill={pairedColor}
+              className="font-mono text-[16px] font-bold"
+            >
+              ↓
+            </text>
+          </g>
+        ) : b.up ? (
+          <text
+            x={cx}
+            y={cy + 6}
+            textAnchor="middle"
+            fill={unpairedColor}
+            className="font-mono text-[17px] font-bold"
+          >
+            ↑
+          </text>
+        ) : null}
+      </g>
+    );
   };
 
-  const state = computeOctahedralFilling(dCount, ligandStrength);
+  // Compute degenerate free-ion box row (Hund's rule across 5 orbitals)
+  const degenBoxes: OrbitalBoxState[] = Array.from({ length: 5 }, (_, i) => ({
+    up: i < Math.min(dCount, 5),
+    down: i < Math.max(0, dCount - 5),
+  }));
+
+  const upperCount = state.upperBoxes.length;
+  const lowerCount = state.lowerBoxes.length;
+  const upperRowW = upperCount * boxW + (upperCount - 1) * boxGap;
+  const lowerRowW = lowerCount * boxW + (lowerCount - 1) * boxGap;
+  const splitCenterX = 368;
+  const upperStartX = splitCenterX - upperRowW / 2 + boxW / 2;
+  const lowerStartX = splitCenterX - lowerRowW / 2 + boxW / 2;
+
+  const isOh = geometry === 'octahedral';
+  const bracketX = 470;
+  const deltaSub = isOh ? 'o' : 't';
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-6 flex flex-col justify-between">
+      {/* Left: Complete NCERT Fig. 5.8 / 5.9 Energy-Level Splitting Diagram */}
+      <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-4 sm:p-5 flex flex-col justify-between gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400">
-            OCTAHEDRAL CRYSTAL FIELD SPLITTING (<span className="normal-case">Δ<sub>o</sub></span>)
+          <span className="text-[11px] font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400">
+            {isOh ? (
+              <>
+                Octahedral Splitting (<span className="normal-case">O<sub>h</sub> · Δ<sub>o</sub></span>)
+              </>
+            ) : (
+              <>
+                Tetrahedral Splitting (<span className="normal-case">T<sub>d</sub> · Δ<sub>t</sub></span>)
+              </>
+            )}
           </span>
           <span className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
-            t<sub>2g</sub><sup>{state.t2gTotal}</sup> e<sub>g</sub><sup>{state.egTotal}</sup> · {ligandStrength === 'strong' ? <>Low Spin (Δ<sub>o</sub> &gt; P)</> : <>High Spin (Δ<sub>o</sub> &lt; P)</>}
+            {isOh ? (
+              <>
+                t<sub>2g</sub><sup>{state.nLower}</sup> e<sub>g</sub><sup>{state.nUpper}</sup>
+              </>
+            ) : (
+              <>
+                e<sup>{state.nLower}</sup> t<sub>2</sub><sup>{state.nUpper}</sup>
+              </>
+            )}{' '}
+            ·{' '}
+            {geometry === 'tetrahedral' ? (
+              <>Always High-Spin (Δ<sub>t</sub> &lt; P)</>
+            ) : !isFieldSensitiveOh ? (
+              <span className="text-stone-600 dark:text-stone-300">Single Config.</span>
+            ) : effectiveField === 'strong' ? (
+              <>Low Spin (Δ<sub>o</sub> &gt; P)</>
+            ) : (
+              <>High Spin (Δ<sub>o</sub> &lt; P)</>
+            )}
           </span>
         </div>
 
-        <div className="my-6 flex flex-col items-center gap-6">
-          {/* Upper eg level */}
-          <div className="w-full flex items-center justify-between px-4 gap-3">
-            <span className="text-xs font-mono text-[#C2410C] dark:text-amber-400 font-semibold">
-              e<sub>g</sub> (d<sub>x²−y²</sub>, d<sub>z²</sub>) · +0.6 Δ<sub>o</sub>
-            </span>
-            <div className="flex gap-2">
-              {state.eg.map((b, i) => (
-                <div
-                  key={i}
-                  className="w-10 h-10 bg-white dark:bg-[#121316] border-2 border-[#C2410C] dark:border-amber-400 flex items-center justify-center font-mono text-sm font-bold text-[#C2410C] dark:text-amber-400"
+        {/* Crisp SVG Energy Splitting Diagram */}
+        <svg
+          viewBox="0 0 560 318"
+          className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] rounded-xl select-none"
+          role="img"
+          aria-label={isOh ? 'NCERT octahedral crystal field splitting diagram' : 'NCERT tetrahedral crystal field splitting diagram'}
+        >
+          <defs>
+            <marker id="cft-axis-arrow" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 1 9 L 5 1 L 9 9 z" className="fill-stone-500 dark:fill-stone-400" />
+            </marker>
+            <marker id="cft-br-up" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <path d="M 1 9 L 5 1 L 9 9 z" fill="#047857" />
+            </marker>
+            <marker id="cft-br-dn" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <path d="M 1 1 L 5 9 L 9 1 z" fill="#047857" />
+            </marker>
+          </defs>
+
+          {/* Left Vertical Energy Axis */}
+          <line x1="28" y1="274" x2="28" y2="36" className="stroke-stone-400 dark:stroke-stone-500" strokeWidth="1.8" markerEnd="url(#cft-axis-arrow)" />
+          <text
+            x="16"
+            y="156"
+            textAnchor="middle"
+            transform="rotate(-90, 16, 156)"
+            className="fill-stone-500 dark:fill-stone-400 font-mono text-[10px] font-semibold"
+          >
+            Energy ↑
+          </text>
+
+          {/* Barycenter Dashed Reference Line (clean span, zero stray trailing dashes) */}
+          <line
+            x1="48"
+            y1={yBase}
+            x2="452"
+            y2={yBase}
+            className="stroke-stone-400 dark:stroke-stone-600"
+            strokeWidth="1.2"
+            strokeDasharray="4 4"
+          />
+          <text
+            x="252"
+            y={yBase - 6}
+            textAnchor="middle"
+            className="fill-stone-500 dark:fill-stone-400 font-mono text-[8.5px] font-semibold"
+          >
+            Barycenter (0.0)
+          </text>
+
+          {/* Left Column: 5 Degenerate d-Orbitals (Spherical Field) */}
+          <text x="132" y="132" textAnchor="middle" className="fill-stone-600 dark:fill-stone-300 font-mono text-[9.5px] font-bold">
+            Spherical Field
+          </text>
+          <text x="132" y="144" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8.5px]">
+            (5 degenerate d-orbitals)
+          </text>
+          {degenBoxes.map((b, i) => {
+            const bx = 56 + i * 31 + 15.5;
+            return (
+              <g key={`deg-${i}`}>
+                <rect
+                  x={bx - 14.5}
+                  y={yBase - 14.5}
+                  width="29"
+                  height="29"
+                  rx="3"
+                  className="fill-white dark:fill-[#121316] stroke-stone-500 dark:stroke-stone-400"
+                  strokeWidth="1.4"
+                />
+                <text
+                  x={bx}
+                  y={yBase + 5}
+                  textAnchor="middle"
+                  className="fill-stone-600 dark:fill-stone-300 font-mono text-[13px] font-bold"
                 >
-                  {b.up && b.down ? '⇅' : b.up ? '↑' : ''}
-                </div>
-              ))}
-            </div>
-          </div>
+                  {b.up && b.down ? '↑↓' : b.up ? '↑' : ''}
+                </text>
+              </g>
+            );
+          })}
 
-          {/* Barycenter dashed line */}
-          <div className="w-full border-t border-dashed border-stone-400 dark:border-stone-600 relative">
-            <span className="absolute right-2 -top-2.5 bg-[#F4F1EA] dark:bg-[#17191E] px-2 text-[10px] font-mono text-stone-500 dark:text-stone-400">
-              Barycenter (Average Energy)
-            </span>
-          </div>
+          {/* Smooth Angled Dashed Splitting Lines */}
+          <line
+            x1="210"
+            y1={yBase}
+            x2={upperStartX - boxW / 2 - 4}
+            y2={yUpper}
+            className="stroke-[#C2410C]/65 dark:stroke-amber-400/65"
+            strokeWidth="1.5"
+            strokeDasharray="4 3"
+          />
+          <line
+            x1="210"
+            y1={yBase}
+            x2={lowerStartX - boxW / 2 - 4}
+            y2={yLower}
+            className="stroke-[#1D4ED8]/65 dark:stroke-[#60A5FA]/65"
+            strokeWidth="1.5"
+            strokeDasharray="4 3"
+          />
 
-          {/* Lower t2g level */}
-          <div className="w-full flex items-center justify-between px-4 gap-3">
-            <span className="text-xs font-mono text-[#1D4ED8] dark:text-[#60A5FA] font-semibold">
-              t<sub>2g</sub> (d<sub>xy</sub>, d<sub>yz</sub>, d<sub>xz</sub>) · −0.4 Δ<sub>o</sub>
-            </span>
-            <div className="flex gap-2">
-              {state.t2g.map((b, i) => (
-                <div
-                  key={i}
-                  className="w-10 h-10 bg-white dark:bg-[#121316] border-2 border-[#1D4ED8] flex items-center justify-center font-mono text-sm font-bold text-[#1D4ED8] dark:text-[#60A5FA]"
-                >
-                  {b.up && b.down ? '⇅' : b.up ? '↑' : ''}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+          {/* Upper Split Orbital Set (e_g in O_h | t₂ in T_d) */}
+          <text
+            x={splitCenterX}
+            y={yUpper - 24}
+            textAnchor="middle"
+            className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[10.5px] font-bold"
+          >
+            {isOh ? (
+              <>
+                e<tspan dy="2.5" fontSize="7.5">g</tspan>
+                <tspan dy="-2.5"> (d</tspan>
+                <tspan dy="2.5" fontSize="7.5">x²−y²</tspan>
+                <tspan dy="-2.5">, d</tspan>
+                <tspan dy="2.5" fontSize="7.5">z²</tspan>
+                <tspan dy="-2.5">)</tspan>
+              </>
+            ) : (
+              <>
+                t<tspan dy="2.5" fontSize="7.5">2</tspan>
+                <tspan dy="-2.5"> (d</tspan>
+                <tspan dy="2.5" fontSize="7.5">xy</tspan>
+                <tspan dy="-2.5">, d</tspan>
+                <tspan dy="2.5" fontSize="7.5">yz</tspan>
+                <tspan dy="-2.5">, d</tspan>
+                <tspan dy="2.5" fontSize="7.5">xz</tspan>
+                <tspan dy="-2.5">)</tspan>
+              </>
+            )}
+          </text>
+          <text
+            x={upperStartX - boxW / 2 - 8}
+            y={yUpper + 4}
+            textAnchor="end"
+            className="fill-[#C2410C] dark:fill-amber-300 font-mono text-[9.5px] font-bold"
+          >
+            {isOh ? (
+              <>
+                +0.6 Δ<tspan dy="2" fontSize="7">o</tspan>
+                <tspan dy="-2" />
+              </>
+            ) : (
+              <>
+                +0.4 Δ<tspan dy="2" fontSize="7">t</tspan>
+                <tspan dy="-2" />
+              </>
+            )}
+          </text>
+          {state.upperBoxes.map((b, i) =>
+            renderOrbBox(
+              upperStartX + i * (boxW + boxGap),
+              yUpper,
+              b,
+              `up-${i}`,
+              '#9A3412',
+              '#D97706',
+              'stroke-[#C2410C] dark:stroke-amber-400'
+            )
+          )}
 
-        <div className="border-t border-[#E7E4DF] dark:border-[#2E323B] pt-3 text-xs font-mono text-stone-500">
-          Spectrochemical Series: I⁻ &lt; Br⁻ &lt; Cl⁻ &lt; F⁻ &lt; H₂O &lt; NH₃ &lt; en &lt; CN⁻ &lt; CO
+          {/* Lower Split Orbital Set (t₂g in O_h | e in T_d) */}
+          {state.lowerBoxes.map((b, i) =>
+            renderOrbBox(
+              lowerStartX + i * (boxW + boxGap),
+              yLower,
+              b,
+              `lo-${i}`,
+              '#1E3A8A',
+              '#2563EB',
+              'stroke-[#1D4ED8] dark:stroke-[#60A5FA]'
+            )
+          )}
+          <text
+            x={splitCenterX}
+            y={yLower + 30}
+            textAnchor="middle"
+            className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[10.5px] font-bold"
+          >
+            {isOh ? (
+              <>
+                t<tspan dy="2.5" fontSize="7.5">2g</tspan>
+                <tspan dy="-2.5"> (d</tspan>
+                <tspan dy="2.5" fontSize="7.5">xy</tspan>
+                <tspan dy="-2.5">, d</tspan>
+                <tspan dy="2.5" fontSize="7.5">yz</tspan>
+                <tspan dy="-2.5">, d</tspan>
+                <tspan dy="2.5" fontSize="7.5">xz</tspan>
+                <tspan dy="-2.5">)</tspan>
+              </>
+            ) : (
+              <>
+                e (d<tspan dy="2.5" fontSize="7.5">x²−y²</tspan>
+                <tspan dy="-2.5">, d</tspan>
+                <tspan dy="2.5" fontSize="7.5">z²</tspan>
+                <tspan dy="-2.5">)</tspan>
+              </>
+            )}
+          </text>
+          <text
+            x={lowerStartX - boxW / 2 - 8}
+            y={yLower + 4}
+            textAnchor="end"
+            className="fill-[#1D4ED8] dark:fill-[#93C5FD] font-mono text-[9.5px] font-bold"
+          >
+            {isOh ? (
+              <>
+                −0.4 Δ<tspan dy="2" fontSize="7">o</tspan>
+                <tspan dy="-2" />
+              </>
+            ) : (
+              <>
+                −0.6 Δ<tspan dy="2" fontSize="7">t</tspan>
+                <tspan dy="-2" />
+              </>
+            )}
+          </text>
+
+          {/* Right Vertical Double-Headed Δₒ / Δₜ Bracket */}
+          <line x1={upperStartX + upperRowW - boxW / 2 + 6} y1={yUpper} x2={bracketX + 6} y2={yUpper} className="stroke-stone-300 dark:stroke-stone-700" strokeWidth="1" />
+          <line x1={lowerStartX + lowerRowW - boxW / 2 + 6} y1={yLower} x2={bracketX + 6} y2={yLower} className="stroke-stone-300 dark:stroke-stone-700" strokeWidth="1" />
+          <line
+            x1={bracketX}
+            y1={yUpper + 4}
+            x2={bracketX}
+            y2={yLower - 4}
+            stroke="#047857"
+            strokeWidth="2"
+            markerStart="url(#cft-br-up)"
+            markerEnd="url(#cft-br-dn)"
+          />
+          <text
+            x={bracketX + 12}
+            y={(yUpper + yLower) / 2 - 3}
+            className="fill-[#047857] dark:fill-emerald-400 font-mono text-[11px] font-bold"
+          >
+            {isOh ? 'Δₒ' : 'Δₜ'}
+          </text>
+          <text
+            x={bracketX + 12}
+            y={(yUpper + yLower) / 2 + 11}
+            className="fill-stone-500 dark:fill-stone-400 font-mono text-[8.5px]"
+          >
+            {isOh
+              ? effectiveField === 'strong'
+                ? 'Large (> P)'
+                : 'Small (< P)'
+              : '≈ 4/9 Δₒ'}
+          </text>
+
+          {/* Bottom Caption inside SVG */}
+          <text
+            x="280"
+            y="296"
+            textAnchor="middle"
+            className="fill-stone-500 dark:fill-stone-400 font-mono text-[9.5px]"
+          >
+            {isOh
+              ? 'Highlighted boxes show unpaired electrons (↑) — count them directly for n'
+              : "No 'g' subscript because a tetrahedron lacks a centre of symmetry"}
+          </text>
+        </svg>
+
+        {/* Tinted Spectrochemical Series Strip */}
+        <div className="border-t border-[#E7E4DF] dark:border-[#2E323B] pt-3 space-y-1.5">
+          <div className="text-[10px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400 font-semibold">
+            Spectrochemical Series (Weak-Field → Strong-Field)
+          </div>
+          <div className="flex flex-wrap items-center gap-1 font-mono text-[10.5px]">
+            {SPECTROCHEMICAL_WEAK.map((lig, i) => (
+              <React.Fragment key={lig}>
+                <span className="px-1.5 py-0.5 rounded bg-amber-100/80 dark:bg-amber-900/35 text-[#92400E] dark:text-amber-200 border border-amber-200/80 dark:border-amber-700/40">
+                  {lig}
+                </span>
+                {i < SPECTROCHEMICAL_WEAK.length - 1 && (
+                  <span className="text-stone-400">&lt;</span>
+                )}
+              </React.Fragment>
+            ))}
+            <span className="text-stone-400 font-bold">&lt;</span>
+            {SPECTROCHEMICAL_STRONG.map((lig, i) => (
+              <React.Fragment key={lig}>
+                <span className="px-1.5 py-0.5 rounded bg-blue-100/80 dark:bg-blue-900/35 text-[#1E3A8A] dark:text-blue-200 border border-blue-200/80 dark:border-blue-700/40">
+                  {lig}
+                </span>
+                {i < SPECTROCHEMICAL_STRONG.length - 1 && (
+                  <span className="text-stone-400">&lt;</span>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-6 flex flex-col justify-between">
+      {/* Right Dossier: Geometry Switcher, CFSE with +xP, Live μ_s, Real NCERT Complex */}
+      <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-5 sm:p-6 flex flex-col justify-between gap-4">
         <div className="space-y-4">
-          <span className="text-xs font-mono uppercase tracking-widest text-stone-500">
-            LIGAND FIELD & MAGNETIC MOMENT
-          </span>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400">
+              Ligand Field &amp; Magnetic Moment
+            </span>
+          </div>
 
+          {/* 2-Way Geometry Switcher: Octahedral vs Tetrahedral */}
+          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-[#F4F1EA] dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] font-mono text-xs">
+            <button
+              type="button"
+              onClick={() => setGeometry('octahedral')}
+              className={`py-2 px-2 rounded-md font-semibold transition-colors cursor-pointer ${
+                geometry === 'octahedral'
+                  ? 'bg-[#1D4ED8] text-white'
+                  : 'text-stone-700 dark:text-stone-300 hover:text-[#1A1918] dark:hover:text-white'
+              }`}
+            >
+              Octahedral (O<sub>h</sub> · Δ<sub>o</sub>)
+            </button>
+            <button
+              type="button"
+              onClick={() => setGeometry('tetrahedral')}
+              className={`py-2 px-2 rounded-md font-semibold transition-colors cursor-pointer ${
+                geometry === 'tetrahedral'
+                  ? 'bg-[#C2410C] text-white'
+                  : 'text-stone-700 dark:text-stone-300 hover:text-[#1A1918] dark:hover:text-white'
+              }`}
+            >
+              Tetrahedral (T<sub>d</sub> · Δ<sub>t</sub>)
+            </button>
+          </div>
+
+          {/* d^1 to d^10 Slider */}
           <div>
-            <label className="flex justify-between text-xs font-mono mb-1">
-              <span>Metal d-Electron Configuration:</span>
-              <span className="font-semibold">d<sup>{dCount}</sup></span>
+            <label className="flex justify-between text-xs font-mono mb-1.5">
+              <span className="text-stone-700 dark:text-stone-200">
+                Metal d-Electron Configuration:
+              </span>
+              <span className="font-bold text-[#1A1918] dark:text-[#F5F3EF]">
+                d<sup>{dCount}</sup>
+              </span>
             </label>
             <input
               type="range"
               min={1}
-              max={9}
+              max={10}
               value={dCount}
               onChange={(e) => setDCount(parseInt(e.target.value, 10))}
+              aria-label="Number of metal d-electrons from 1 to 10"
               className="w-full accent-[#1D4ED8]"
             />
+            {isOh && !isFieldSensitiveOh && (
+              <div className="mt-1.5 inline-flex items-center px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-[10.5px] font-mono font-semibold text-stone-600 dark:text-stone-300">
+                Single Configuration (Field-Independent)
+              </div>
+            )}
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => setLigandStrength('weak')}
-              className={`py-2 px-2.5 text-xs font-mono border ${
-                ligandStrength === 'weak'
-                  ? 'bg-[#C2410C] text-white border-[#C2410C]'
-                  : 'border-[#E7E4DF] dark:border-[#2E323B]'
-              }`}
-            >
-              Weak-Field (F⁻, H₂O)
-            </button>
-            <button
-              type="button"
-              onClick={() => setLigandStrength('strong')}
-              className={`py-2 px-2.5 text-xs font-mono border ${
-                ligandStrength === 'strong'
-                  ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
-                  : 'border-[#E7E4DF] dark:border-[#2E323B]'
-              }`}
-            >
-              Strong-Field (CN⁻, CO)
-            </button>
-          </div>
-
-          <dl className="divide-y divide-[#E7E4DF] dark:divide-[#2E323B] border-y border-[#E7E4DF] dark:border-[#2E323B] text-xs font-mono">
-            <div className="py-2 flex justify-between">
-              <dt className="text-stone-500">Unpaired Electrons (n)</dt>
-              <dd className="tabular-nums font-semibold">{state.unpaired}</dd>
+          {/* Weak-Field vs Strong-Field Toggle */}
+          <div className="space-y-1.5">
+            <div className="grid grid-cols-2 gap-2 font-mono text-xs">
+              <button
+                type="button"
+                onClick={() => setLigandStrength('weak')}
+                className={`py-2 px-2.5 rounded-lg border font-semibold transition-colors cursor-pointer ${
+                  effectiveField === 'weak'
+                    ? 'bg-[#C2410C] text-white border-[#C2410C]'
+                    : 'border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300'
+                }`}
+              >
+                Weak-Field ({isOh ? 'Δₒ < P' : 'Δₜ < P'} · HS)
+              </button>
+              <button
+                type="button"
+                disabled={geometry === 'tetrahedral'}
+                onClick={() => setLigandStrength('strong')}
+                className={`py-2 px-2.5 rounded-lg border font-semibold transition-colors ${
+                  geometry === 'tetrahedral'
+                    ? 'opacity-45 cursor-not-allowed border-[#E7E4DF] dark:border-[#2E323B] text-stone-500'
+                    : effectiveField === 'strong'
+                      ? 'bg-[#1D4ED8] text-white border-[#1D4ED8] cursor-pointer'
+                      : 'border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300 cursor-pointer'
+                }`}
+              >
+                Strong-Field (Δ<sub>o</sub> &gt; P · LS)
+              </button>
             </div>
-            <div className="py-2 flex justify-between">
-              <dt className="text-stone-500 dark:text-stone-400">Spin-Only Moment (μ<sub>s</sub>)</dt>
-              <dd className="tabular-nums font-semibold text-[#047857] dark:text-emerald-400">
-                {state.mu} BM
+            {geometry === 'tetrahedral' && (
+              <p className="text-[10.5px] font-mono text-[#B45309] dark:text-amber-300 leading-snug">
+                Δ<sub>t</sub> ≈ (4/9) Δ<sub>o</sub> is rarely large enough to force pairing → always High-Spin.
+              </p>
+            )}
+          </div>
+
+          {/* Quantitative Dossier Table */}
+          <dl className="divide-y divide-[#E7E4DF] dark:divide-[#2E323B] border-y border-[#E7E4DF] dark:border-[#2E323B] text-xs font-mono">
+            <div className="py-2 flex items-center justify-between gap-2">
+              <dt className="text-stone-500 dark:text-stone-400">Unpaired Electrons (n)</dt>
+              <dd className="tabular-nums font-bold text-[#1A1918] dark:text-[#F5F3EF]">
+                {state.unpaired}
               </dd>
             </div>
-            <div className="py-2 flex justify-between">
-              <dt className="text-stone-500 dark:text-stone-400">CFSE Stabilization</dt>
-              <dd className="tabular-nums">{state.cfse} Δ<sub>o</sub></dd>
+            <div className="py-2 flex items-center justify-between gap-2">
+              <dt className="text-stone-500 dark:text-stone-400">
+                Spin-Only Moment (μ<sub>s</sub>)
+              </dt>
+              <dd className="tabular-nums font-bold text-[#047857] dark:text-emerald-400 text-right">
+                √({state.unpaired} × {state.unpaired + 2}) = {state.mu.toFixed(2)} BM
+              </dd>
             </div>
-            <div className="py-2 flex justify-between">
+            <div className="py-2.5 flex flex-col gap-1">
+              <div className="flex items-center justify-between gap-2">
+                <dt className="text-stone-500 dark:text-stone-400">CFSE Stabilization</dt>
+                <dd className="tabular-nums font-bold text-[#1D4ED8] dark:text-[#60A5FA]">
+                  {fmtMinus(state.cfseVal, 1)} Δ<sub>{deltaSub}</sub>
+                  {state.extraPairs > 0 ? ` + ${state.extraPairs}P` : ''}
+                </dd>
+              </div>
+              <div className="text-[10px] text-stone-500 dark:text-stone-400">
+                {isOh ? (
+                  <>
+                    Formula: (−0.4·{state.nLower} + 0.6·{state.nUpper}) Δ<sub>o</sub>
+                    {state.extraPairs > 0 ? ` + ${state.extraPairs}P (xP = extra pairs vs. free ion)` : ''}
+                  </>
+                ) : (
+                  <>
+                    Formula: (−0.6·{state.nLower} + 0.4·{state.nUpper}) Δ<sub>t</sub> (x = 0)
+                  </>
+                )}
+              </div>
+            </div>
+            <div className="py-2 flex items-center justify-between gap-2">
               <dt className="text-stone-500 dark:text-stone-400">Magnetic Behavior</dt>
-              <dd>{state.unpaired === 0 ? 'Diamagnetic (Repelled)' : 'Paramagnetic (Attracted)'}</dd>
+              <dd className="text-[#1A1918] dark:text-[#F5F3EF]">
+                {state.unpaired === 0 ? 'Diamagnetic (Repelled)' : 'Paramagnetic (Attracted)'}
+              </dd>
+            </div>
+            <div className="py-2 flex items-center justify-between gap-2">
+              <dt className="text-stone-500 dark:text-stone-400">NCERT Example</dt>
+              <dd className="text-right">
+                <div className="font-bold text-[#1A1918] dark:text-[#F5F3EF]">{complexEx.formula}</div>
+                <div className="text-[10px] text-stone-500 dark:text-stone-400">{complexEx.note}</div>
+              </dd>
             </div>
           </dl>
         </div>
 
-        <div className="pt-3 text-xs font-mono text-stone-600 dark:text-stone-300">
+        <div className="pt-1 text-xs font-mono text-stone-600 dark:text-stone-300">
           Δ<sub>t</sub> = (4/9) Δ<sub>o</sub> · Tetrahedral complexes are always High-Spin
         </div>
       </div>
