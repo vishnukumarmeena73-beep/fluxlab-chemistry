@@ -19,7 +19,6 @@ import {
 } from 'lucide-react';
 import {
   AtomicModel,
-  BeamMode,
   EnergySnapshot,
   InspectorMode,
   Rutherford3DHandle,
@@ -28,6 +27,10 @@ import {
   TARGET_SPECS,
   TargetMetalId,
 } from '../components/Rutherford3DScene';
+import {
+  Rutherford2DCanvas,
+  Rutherford2DHandle,
+} from '../components/Rutherford2DCanvas';
 
 interface AngularBins {
   undeflected: number; // 0°–5°
@@ -233,10 +236,10 @@ export const RutherfordLab: React.FC = () => {
   const [mode, setMode] = useState<RutherfordMode>('nucleus');
   const [targetId, setTargetId] = useState<TargetMetalId>('Au');
   const [model, setModel] = useState<AtomicModel>('rutherford');
-  const [beamMode, setBeamMode] = useState<BeamMode>('plane');
   const [inspectorMode, setInspectorMode] = useState<InspectorMode>('beam');
   const [showGuideCurves, setShowGuideCurves] = useState<boolean>(true);
   const [showVectors, setShowVectors] = useState<boolean>(true);
+  const [showGrid, setShowGrid] = useState<boolean>(true);
   const [kAlphaMeV, setKAlphaMeV] = useState<number>(5.5);
   const [probeBFm, setProbeBFm] = useState<number>(60);
   const [detectorAngleDeg, setDetectorAngleDeg] = useState<number>(45);
@@ -260,6 +263,7 @@ export const RutherfordLab: React.FC = () => {
   });
 
   const sceneRef = useRef<Rutherford3DHandle | null>(null);
+  const canvas2DRef = useRef<Rutherford2DHandle | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const audioOnRef = useRef<boolean>(false);
   audioOnRef.current = audioOn;
@@ -276,14 +280,16 @@ export const RutherfordLab: React.FC = () => {
 
   const spec = TARGET_SPECS[targetId];
   const r0Fm = (2.88 * spec.z) / kAlphaMeV;
+  const probeBAbs = Math.abs(probeBFm);
   const probeThetaDeg = useMemo(() => {
-    if (model === 'thomson') {
-      const frac = Math.sin(Math.min(1, probeBFm / 140) * Math.PI);
-      return Math.min(0.45, 0.28 * frac * (5.5 / kAlphaMeV));
-    }
-    if (probeBFm === 0) return 180;
-    return 2 * Math.atan(r0Fm / (2 * probeBFm)) * (180 / Math.PI);
-  }, [model, probeBFm, r0Fm, kAlphaMeV]);
+    if (model === 'thomson') return 0;
+    if (probeBAbs < 0.05) return 180;
+    return 2 * Math.atan(r0Fm / (2 * probeBAbs)) * (180 / Math.PI);
+  }, [model, probeBAbs, r0Fm]);
+  const probeRMinFm = useMemo(() => {
+    if (model === 'thomson') return probeBAbs;
+    return (r0Fm + Math.sqrt(r0Fm * r0Fm + 4 * probeBAbs * probeBAbs)) / 2;
+  }, [model, probeBAbs, r0Fm]);
 
   const totalHits = bins.undeflected + bins.small + bins.moderate + bins.back;
 
@@ -352,7 +358,11 @@ export const RutherfordLab: React.FC = () => {
   const handleReset = () => {
     setBins(EMPTY_BINS);
     setEyepieceDots([]);
-    sceneRef.current?.resetParticles();
+    if (mode === 'nucleus') {
+      canvas2DRef.current?.resetParticles();
+    } else {
+      sceneRef.current?.resetParticles();
+    }
   };
 
   const activeGraphAngle = mode === 'apparatus' ? detectorAngleDeg : probeThetaDeg;
@@ -398,17 +408,17 @@ export const RutherfordLab: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3E7] dark:bg-[#2F2116] border border-[#F1D5B5] dark:border-[#533822] text-[11px] font-mono font-semibold text-[#9A4B16] dark:text-amber-300">
             <Sparkles className="w-3 h-3" />
-            <span>Class XI · Ch 2 · Interactive 3D WebGL (Three.js)</span>
+            <span>Class XI · Ch 2 · Exact 2D Analytic + 1911 3D Apparatus</span>
           </span>
           <span className="px-3 py-1 rounded-full bg-[#F2EFEA] dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-[11px] font-mono text-stone-600 dark:text-stone-300">
-            Velocity-Verlet 3D Coulomb Physics
+            Exact Hyperbolic Coulomb Physics
           </span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-display font-bold text-[#1A1918] dark:text-[#F5F3EF]">
           Rutherford Gold-Foil Scattering Lab
         </h1>
         <p className="text-sm sm:text-base text-stone-600 dark:text-stone-300 max-w-3xl leading-relaxed">
-          Explore exact analytic Rutherford hyperbolas with tangent asymptotes, live velocity (v) and Coulomb repulsion (Fₑ) vectors, and a flight-progress scrubber—or switch to the 1911 3D Geiger–Marsden apparatus.
+          Explore exact distortion-free 2D Rutherford hyperbolas with tangent asymptotes, live velocity (v) and Coulomb repulsion (F<sub>e</sub>) vectors, and a flight-progress scrubber—or switch to the 1911 3D Geiger–Marsden apparatus.
         </p>
       </header>
 
@@ -432,7 +442,7 @@ export const RutherfordLab: React.FC = () => {
         </div>
         <div className="rounded-2xl bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] px-4 py-3">
           <div className="text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400">
-            Closest Approach <span className="normal-case">(r₀)</span>
+            Closest Approach <span className="normal-case">(r<sub>0</sub>)</span>
           </div>
           <div className="text-sm sm:text-lg font-bold text-[#B45309] dark:text-amber-300 whitespace-nowrap tabular-nums">
             {model === 'thomson' ? 'N/A (Diffuse)' : `${r0Fm.toFixed(1)} fm`}
@@ -443,17 +453,17 @@ export const RutherfordLab: React.FC = () => {
             Probe Aim &amp; Angle
           </div>
           <div className="text-sm sm:text-lg font-bold text-[#DB2777] dark:text-pink-400 whitespace-nowrap tabular-nums">
-            b = {probeBFm} fm → θ = {probeThetaDeg.toFixed(1)}°
+            b = {probeBFm < 0 ? `−${Math.abs(probeBFm)}` : probeBFm} fm → θ = {probeThetaDeg.toFixed(1)}°
           </div>
         </div>
       </div>
 
-      {/* Seamless 2-Tab Mode Bar (Lattice removed; 1911 Apparatus untouched as Tab 2) */}
+      {/* Seamless 2-Tab Mode Bar (Tab 1 = pure 2D SVG; Tab 2 = 1911 3D Apparatus untouched) */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           {(
             [
-              { id: 'nucleus', label: '1 · Single Nucleus Scattering', icon: Atom },
+              { id: 'nucleus', label: '1 · Single Nucleus Scattering (2D)', icon: Atom },
               { id: 'apparatus', label: '2 · 1911 Apparatus', icon: Box },
             ] as const
           ).map((tab) => {
@@ -476,150 +486,191 @@ export const RutherfordLab: React.FC = () => {
             );
           })}
         </div>
-
-        {/* 2-Way Focus Pill inside Mode 1 */}
-        {mode === 'nucleus' && (
-          <div className="inline-flex rounded-full p-1 bg-[#EFECE6] dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B]">
-            <button
-              type="button"
-              onClick={() => setInspectorMode('beam')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                inspectorMode === 'beam'
-                  ? 'bg-[#1D4ED8] text-white dark:bg-[#60A5FA] dark:text-[#121316]'
-                  : 'text-stone-600 dark:text-stone-300'
-              }`}
-            >
-              Beam + Inspector
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setInspectorMode('single');
-                setShowVectors(true);
-              }}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                inspectorMode === 'single'
-                  ? 'bg-[#DB2777] text-white dark:bg-pink-500 dark:text-white'
-                  : 'text-stone-600 dark:text-stone-300'
-              }`}
-            >
-              Single α Inspector
-            </button>
-          </div>
-        )}
       </div>
 
-      {/* Main 3D Stage + Right Control Dock */}
+      {/* Main Viewport + Right Control Dock */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        {/* 3D WebGL Viewport with HUD Overlays */}
-        <section className="lg:col-span-9 relative">
-          <Rutherford3DScene
-            ref={sceneRef}
-            mode={mode}
-            targetId={targetId}
-            model={model}
-            beamMode={beamMode}
-            inspectorMode={inspectorMode}
-            showGuideCurves={showGuideCurves}
-            showVectors={showVectors}
-            kAlphaMeV={kAlphaMeV}
-            probeBFm={probeBFm}
-            detectorAngleDeg={detectorAngleDeg}
-            slowMo={slowMo}
-            showTrails={showTrails}
-            isPlaying={isPlaying}
-            onChangeProbeB={setProbeBFm}
-            onEnergyUpdate={setEnergy}
-            onDetectorScintillate={handleDetectorScintillate}
-            onEyepieceFlash={handleEyepieceFlash}
-          />
+        {/* Tab 1: Pure 2D Exact Analytic SVG | Tab 2: 1911 3D WebGL Apparatus */}
+        <section className="lg:col-span-9 relative flex flex-col">
+          {mode === 'nucleus' ? (
+            <>
+              <Rutherford2DCanvas
+                ref={canvas2DRef}
+                targetId={targetId}
+                model={model}
+                inspectorMode={inspectorMode}
+                showGuideCurves={showGuideCurves}
+                showVectors={showVectors}
+                showTrails={showTrails}
+                showGrid={showGrid}
+                kAlphaMeV={kAlphaMeV}
+                probeBFm={probeBFm}
+                slowMo={slowMo}
+                isPlaying={isPlaying}
+                onChangeProbeB={setProbeBFm}
+                onEnergyUpdate={setEnergy}
+              />
 
-          {/* Mode 1 Bottom Dock: Motion Scrubber (H) + Freeze at rₘᵢₙ + Live KE ↔ PE Bar */}
-          {mode === 'nucleus' && (
-            <div className="absolute bottom-3 left-3 right-3 z-20 rounded-2xl bg-[#060913]/88 backdrop-blur-md border border-slate-600/60 px-3.5 py-2.5 text-slate-200 font-mono text-[10.5px] grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-              {/* Scrubber & Freeze Button */}
-              <div className="md:col-span-6 space-y-1">
-                <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-                  <span className="font-semibold text-slate-200">
-                    Flight Scrubber <span className="text-slate-400">(H = {energy.hValue.toFixed(2)})</span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sceneRef.current?.freezeAtClosest();
-                      setIsPlaying(false);
-                    }}
-                    className="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/70 text-amber-200 hover:bg-amber-500/35 text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer"
-                  >
-                    <Crosshair className="w-3 h-3" />
-                    <span>Freeze at rₘᵢₙ</span>
-                  </button>
-                </div>
-                <input
-                  type="range"
-                  min={-1}
-                  max={1}
-                  step={0.005}
-                  value={energy.hNorm}
-                  onChange={(e) => {
-                    const v = Number(e.target.value);
-                    sceneRef.current?.setProbeHNorm(v);
-                    setIsPlaying(false);
-                  }}
-                  aria-label="Hyperbola flight progress scrubber"
-                  className="w-full accent-rose-400 h-1.5"
-                />
-              </div>
+              {/* Docked Scrubber, Live KE ↔ PE Conservation Bar & 3-Pill Formula Strip */}
+              <div className="rounded-b-[24px] bg-[#0c1322] border border-t border-slate-700/70 px-4 py-3 text-slate-200 font-mono space-y-3">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                  {/* Flight Scrubber + Playback Quick Actions */}
+                  <div className="md:col-span-6 space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
+                      <span className="font-semibold text-slate-200 whitespace-nowrap">
+                        Flight Scrubber <span className="text-slate-400 tabular-nums">(H = {energy.hValue.toFixed(2)})</span>
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsPlaying((prev) => {
+                              const next = !prev;
+                              if (next) canvas2DRef.current?.resumeProbe();
+                              return next;
+                            });
+                          }}
+                          className="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-200 hover:bg-slate-700 text-[10px] font-semibold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                        >
+                          {isPlaying ? <Pause className="w-2.5 h-2.5" /> : <Play className="w-2.5 h-2.5" />}
+                          <span>{isPlaying ? 'Pause' : 'Play'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSlowMo((s) => !s)}
+                          className={`px-2 py-0.5 rounded-full border text-[10px] font-semibold cursor-pointer whitespace-nowrap ${
+                            slowMo
+                              ? 'bg-amber-500/20 border-amber-400/70 text-amber-200'
+                              : 'bg-slate-800 border-slate-600 text-slate-300 hover:bg-slate-700'
+                          }`}
+                        >
+                          {slowMo ? '0.3× Slow' : '1×'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            canvas2DRef.current?.freezeAtClosest();
+                            setIsPlaying(false);
+                          }}
+                          className="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/70 text-amber-200 hover:bg-amber-500/35 text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                        >
+                          <Crosshair className="w-3 h-3" />
+                          <span>Freeze at r<sub>min</sub></span>
+                        </button>
+                      </div>
+                    </div>
+                    <input
+                      type="range"
+                      min={-1}
+                      max={1}
+                      step={0.005}
+                      value={energy.hNorm}
+                      onChange={(e) => {
+                        const v = Number(e.target.value);
+                        canvas2DRef.current?.setProbeHNorm(v);
+                        setIsPlaying(false);
+                      }}
+                      aria-label="Hyperbola flight progress scrubber"
+                      className="w-full accent-rose-400 h-1.5"
+                    />
+                  </div>
 
-              {/* Synchronized Live Energy Bar */}
-              <div className="md:col-span-6 space-y-1">
-                <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-                  <span className="font-bold text-slate-100">
-                    {energy.atClosest
-                      ? `Closest Approach rₘᵢₙ = ${energy.rFm.toFixed(1)} fm`
-                      : `r = ${energy.rFm.toFixed(1)} fm · KE + PE = ${kAlphaMeV.toFixed(2)} MeV`}
-                  </span>
+                  {/* Live Stacked Energy Conservation Bar */}
+                  <div className="md:col-span-6 space-y-1 text-[10.5px]">
+                    <div className="flex items-center justify-between gap-2 whitespace-nowrap">
+                      <span className="font-bold text-slate-100 tabular-nums">
+                        {energy.atClosest
+                          ? <>Closest Approach r<sub>min</sub> = {energy.rFm.toFixed(1)} fm</>
+                          : <>r = {energy.rFm.toFixed(1)} fm · KE + PE = {kAlphaMeV.toFixed(2)} MeV</>}
+                      </span>
+                      <span className="text-[10px] text-slate-400">100% = K<sub>α</sub></span>
+                    </div>
+                    <div className="h-2.5 rounded-full overflow-hidden bg-slate-800 flex">
+                      <div className="bg-cyan-400 transition-all duration-75" style={{ width: `${kePct}%` }} />
+                      <div className="bg-amber-400 transition-all duration-75" style={{ width: `${pePct}%` }} />
+                    </div>
+                    <div className="flex items-center justify-between text-[10px] tabular-nums whitespace-nowrap">
+                      <span className="text-cyan-300">KE = {energy.keMeV.toFixed(2)} MeV</span>
+                      <span className="text-amber-300">PE = {energy.peMeV.toFixed(2)} MeV</span>
+                      <span className="text-slate-300">Total = {energy.totalMeV.toFixed(2)} MeV</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="h-2.5 rounded-full overflow-hidden bg-slate-800 flex">
-                  <div className="bg-sky-400 transition-all duration-75" style={{ width: `${kePct}%` }} />
-                  <div className="bg-amber-400 transition-all duration-75" style={{ width: `${pePct}%` }} />
-                </div>
-                <div className="flex items-center justify-between text-[10px] tabular-nums whitespace-nowrap">
-                  <span className="text-sky-300">KE = {energy.keMeV.toFixed(2)} MeV</span>
-                  <span className="text-amber-300">PE = {energy.peMeV.toFixed(2)} MeV</span>
-                </div>
-              </div>
-            </div>
-          )}
 
-          {/* Mode 3 HUD: Circular Live Microscope Eyepiece Inset */}
-          {mode === 'apparatus' && (
-            <div className="absolute bottom-3.5 right-3.5 z-10 flex flex-col items-center gap-1.5">
-              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#04120c]/92 border-[3px] border-amber-500/80 shadow-xl overflow-hidden backdrop-blur-md">
-                {/* Crosshair */}
-                <div className="absolute inset-x-0 top-1/2 h-px bg-emerald-500/35" />
-                <div className="absolute inset-y-0 left-1/2 w-px bg-emerald-500/35" />
-                <div className="absolute inset-3 rounded-full border border-emerald-500/25" />
-                {/* Flashing Scintillations */}
-                {eyepieceDots.map((d) => (
-                  <span
-                    key={d.id}
-                    className={`absolute w-2.5 h-2.5 -ml-1.5 -mt-1.5 rounded-full ${
-                      d.isBack
-                        ? 'bg-pink-400 shadow-[0_0_10px_#f472b6]'
-                        : 'bg-emerald-300 shadow-[0_0_10px_#34d399]'
-                    }`}
-                    style={{
-                      left: `${50 + d.x * 40}%`,
-                      top: `${50 + d.y * 40}%`,
-                    }}
-                  />
-                ))}
+                {/* Live Compact 3-Pill Formula Strip with real HTML <sub> */}
+                <div className="pt-2.5 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[10.5px]">
+                  <div className="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-200 tabular-nums whitespace-nowrap overflow-x-auto">
+                    r<sub>0</sub> = 2Ze<sup>2</sup>/(4πε<sub>0</sub>K<sub>α</sub>) ={' '}
+                    <span className="font-bold text-amber-300">
+                      {model === 'thomson' ? 'N/A' : `${r0Fm.toFixed(1)} fm`}
+                    </span>
+                  </div>
+                  <div className="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-200 tabular-nums whitespace-nowrap overflow-x-auto">
+                    θ = 2 arctan(r<sub>0</sub> / 2|b|) ={' '}
+                    <span className="font-bold text-pink-300">
+                      {probeThetaDeg.toFixed(1)}°
+                    </span>
+                  </div>
+                  <div className="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-200 tabular-nums whitespace-nowrap overflow-x-auto">
+                    r<sub>min</sub> = ½(r<sub>0</sub> + √(r<sub>0</sub><sup>2</sup> + 4b<sup>2</sup>)) ={' '}
+                    <span className="font-bold text-cyan-300">
+                      {probeRMinFm.toFixed(1)} fm
+                    </span>
+                  </div>
+                </div>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#060913]/85 border border-slate-600/60 text-[10px] font-mono font-semibold text-emerald-300 whitespace-nowrap">
-                Eyepiece · θ = {detectorAngleDeg}°
-              </span>
-            </div>
+            </>
+          ) : (
+            <>
+              <Rutherford3DScene
+                ref={sceneRef}
+                mode="apparatus"
+                targetId={targetId}
+                model={model}
+                beamMode="plane"
+                inspectorMode={inspectorMode}
+                showGuideCurves={showGuideCurves}
+                showVectors={showVectors}
+                kAlphaMeV={kAlphaMeV}
+                probeBFm={Math.abs(probeBFm)}
+                detectorAngleDeg={detectorAngleDeg}
+                slowMo={slowMo}
+                showTrails={showTrails}
+                isPlaying={isPlaying}
+                onChangeProbeB={setProbeBFm}
+                onEnergyUpdate={setEnergy}
+                onDetectorScintillate={handleDetectorScintillate}
+                onEyepieceFlash={handleEyepieceFlash}
+              />
+
+              {/* Mode 2 HUD: Circular Live Microscope Eyepiece Inset */}
+              <div className="absolute bottom-3.5 right-3.5 z-10 flex flex-col items-center gap-1.5">
+                <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#04120c]/92 border-[3px] border-amber-500/80 shadow-xl overflow-hidden backdrop-blur-md">
+                  {/* Crosshair */}
+                  <div className="absolute inset-x-0 top-1/2 h-px bg-emerald-500/35" />
+                  <div className="absolute inset-y-0 left-1/2 w-px bg-emerald-500/35" />
+                  <div className="absolute inset-3 rounded-full border border-emerald-500/25" />
+                  {/* Flashing Scintillations */}
+                  {eyepieceDots.map((d) => (
+                    <span
+                      key={d.id}
+                      className={`absolute w-2.5 h-2.5 -ml-1.5 -mt-1.5 rounded-full ${
+                        d.isBack
+                          ? 'bg-pink-400 shadow-[0_0_10px_#f472b6]'
+                          : 'bg-emerald-300 shadow-[0_0_10px_#34d399]'
+                      }`}
+                      style={{
+                        left: `${50 + d.x * 40}%`,
+                        top: `${50 + d.y * 40}%`,
+                      }}
+                    />
+                  ))}
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#060913]/85 border border-slate-600/60 text-[10px] font-mono font-semibold text-emerald-300 whitespace-nowrap">
+                  Eyepiece · θ = {detectorAngleDeg}°
+                </span>
+              </div>
+            </>
           )}
         </section>
 
@@ -710,40 +761,37 @@ export const RutherfordLab: React.FC = () => {
               />
             </div>
 
-            {/* Beam Mode & Guide Curves (Mode 1 only) */}
+            {/* View Mode & Guides (Tab 1 only) */}
             {mode === 'nucleus' && (
               <div className="space-y-2">
                 <div className="text-[10.5px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400 font-semibold">
-                  Beam Pattern
+                  View Mode
                 </div>
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
                   <button
                     type="button"
-                    onClick={() => {
-                      setBeamMode('plane');
-                      sceneRef.current?.resetParticles();
-                    }}
-                    className={`px-2.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${
-                      beamMode === 'plane'
+                    onClick={() => setInspectorMode('beam')}
+                    className={`px-2 py-1.5 rounded-xl border font-semibold cursor-pointer ${
+                      inspectorMode === 'beam'
                         ? 'bg-[#EFF6FF] dark:bg-[#162235] border-[#BFDBFE] dark:border-[#2C4A70] text-[#1D4ED8] dark:text-[#93C5FD]'
                         : 'bg-[#FAF8F6] dark:bg-[#121316] border-[#E5E0D8] dark:border-[#2E323B] text-stone-600 dark:text-stone-300'
                     }`}
                   >
-                    Scattering Plane
+                    Parallel Beam
                   </button>
                   <button
                     type="button"
                     onClick={() => {
-                      setBeamMode('cone');
-                      sceneRef.current?.resetParticles();
+                      setInspectorMode('single');
+                      setShowVectors(true);
                     }}
-                    className={`px-2.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${
-                      beamMode === 'cone'
-                        ? 'bg-[#EFF6FF] dark:bg-[#162235] border-[#BFDBFE] dark:border-[#2C4A70] text-[#1D4ED8] dark:text-[#93C5FD]'
+                    className={`px-2 py-1.5 rounded-xl border font-semibold cursor-pointer ${
+                      inspectorMode === 'single'
+                        ? 'bg-[#FDF2F8] dark:bg-[#2C1626] border-[#FBCFE8] dark:border-[#702459] text-[#DB2777] dark:text-pink-300'
                         : 'bg-[#FAF8F6] dark:bg-[#121316] border-[#E5E0D8] dark:border-[#2E323B] text-stone-600 dark:text-stone-300'
                     }`}
                   >
-                    3D Cone
+                    Single α Inspector
                   </button>
                 </div>
                 <label className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#FAF8F6] dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-mono text-stone-700 dark:text-stone-300 cursor-pointer">
@@ -756,7 +804,7 @@ export const RutherfordLab: React.FC = () => {
                   />
                 </label>
                 <label className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#FAF8F6] dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-mono text-stone-700 dark:text-stone-300 cursor-pointer">
-                  <span>Show v &amp; Fₑ Vectors</span>
+                  <span>Show v &amp; F<sub>e</sub> Vectors</span>
                   <input
                     type="checkbox"
                     checked={showVectors}
@@ -764,27 +812,39 @@ export const RutherfordLab: React.FC = () => {
                     className="accent-[#F97316]"
                   />
                 </label>
+                <label className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#FAF8F6] dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-mono text-stone-700 dark:text-stone-300 cursor-pointer">
+                  <span>Show 50 fm Grid</span>
+                  <input
+                    type="checkbox"
+                    checked={showGrid}
+                    onChange={(e) => setShowGrid(e.target.checked)}
+                    className="accent-slate-500"
+                  />
+                </label>
               </div>
             )}
 
-            {/* Impact Parameter b & Single-α Probe (Mode 1 only) */}
+            {/* Impact Parameter b & Single-α Probe (Tab 1 only) */}
             {mode === 'nucleus' && (
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="font-semibold text-stone-700 dark:text-stone-200">
                     Impact Parameter b
                   </span>
-                  <span className="font-bold text-[#DB2777] dark:text-pink-400 tabular-nums">
-                    {probeBFm} fm
+                  <span className="font-bold text-[#DB2777] dark:text-pink-400 tabular-nums whitespace-nowrap">
+                    {probeBFm < 0 ? `−${Math.abs(probeBFm)}` : probeBFm} fm
                   </span>
                 </div>
                 <input
                   type="range"
-                  min={0}
-                  max={150}
+                  min={-140}
+                  max={140}
                   step={1}
                   value={probeBFm}
-                  onChange={(e) => setProbeBFm(Number(e.target.value))}
+                  onChange={(e) => {
+                    const v = Number(e.target.value);
+                    setProbeBFm(Math.abs(v) <= 3 ? 0 : v);
+                  }}
                   aria-label="Impact parameter b in femtometres"
                   className="w-full accent-[#DB2777] dark:accent-pink-400"
                 />
@@ -803,7 +863,7 @@ export const RutherfordLab: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    sceneRef.current?.fireSingleProbe();
+                    canvas2DRef.current?.fireSingleProbe();
                     setIsPlaying(true);
                   }}
                   className="w-full min-h-[40px] px-3 py-2 rounded-full bg-[#DB2777] text-white text-xs font-mono font-bold inline-flex items-center justify-center gap-1.5 hover:opacity-90 cursor-pointer"
@@ -873,7 +933,10 @@ export const RutherfordLab: React.FC = () => {
               onClick={() => {
                 setIsPlaying((prev) => {
                   const next = !prev;
-                  if (next) sceneRef.current?.resumeProbe();
+                  if (next) {
+                    if (mode === 'nucleus') canvas2DRef.current?.resumeProbe();
+                    else sceneRef.current?.resumeProbe();
+                  }
                   return next;
                 });
               }}
