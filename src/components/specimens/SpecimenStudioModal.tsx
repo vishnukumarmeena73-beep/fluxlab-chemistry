@@ -23,33 +23,33 @@ interface SpecimenStudioModalProps {
 const CftAndSnDualStudio: React.FC = () => {
   const [subMode, setSubMode] = useState<'cft' | 'sn'>('cft');
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7E4DF] dark:border-[#2E323B] pb-3">
-        <div className="flex items-center gap-1.5">
+    <div className="pt-1 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7E4DF] dark:border-[#2E323B] pb-3.5">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setSubMode('cft')}
-            className={`px-3.5 py-1.5 text-xs font-mono transition-colors whitespace-nowrap shrink-0 ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               subMode === 'cft'
                 ? 'bg-[#1D4ED8] text-white'
-                : 'border border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300'
+                : 'border border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300 hover:border-[#1D4ED8]'
             }`}
           >
-            Part A: Crystal Field Splitting (Δₒ vs Δₜ)
+            Crystal Field Splitting (Δ<sub>o</sub> vs Δ<sub>t</sub>)
           </button>
           <button
             type="button"
             onClick={() => setSubMode('sn')}
-            className={`px-3.5 py-1.5 text-xs font-mono transition-colors whitespace-nowrap shrink-0 ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               subMode === 'sn'
                 ? 'bg-[#C2410C] text-white'
-                : 'border border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300'
+                : 'border border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300 hover:border-[#C2410C]'
             }`}
           >
-            Part B: SN1 vs SN2 Reaction Coordinate &amp; Inversion
+            S<sub>N</sub>1 / S<sub>N</sub>2 Mechanism
           </button>
         </div>
-        <span className="text-xs font-mono text-stone-500">
+        <span className="text-xs font-mono text-stone-500 dark:text-stone-400">
           WING IV · CLASS XII COORDINATION &amp; ORGANIC
         </span>
       </div>
@@ -123,13 +123,13 @@ export const SpecimenStudioModal: React.FC<SpecimenStudioModalProps> = ({
 
         {/* Interactive Specimen Switcher Ribbon */}
         {onSelectSpecimen && (
-          <div className="px-6 py-2.5 bg-[#F4F1EA] dark:bg-[#17191E] border-b border-[#E7E4DF] dark:border-[#2A2D34] flex items-center gap-2 overflow-x-auto museum-scroll">
+          <div className="px-4 sm:px-6 pt-2.5 pb-3.5 bg-[#F4F1EA] dark:bg-[#17191E] border-b border-[#E7E4DF] dark:border-[#2A2D34] flex items-center gap-2 overflow-x-auto museum-scroll shrink-0">
             {SPECIMEN_EXHIBITS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => onSelectSpecimen(item.id)}
-                className={`px-3 py-1 text-xs font-mono whitespace-nowrap shrink-0 transition-colors ${
+                className={`px-3 py-1.5 text-xs font-mono whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   item.id === specimenId
                     ? 'bg-[#1A1918] text-[#FBF9F6] dark:bg-[#F5F3EF] dark:text-[#121316]'
                     : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white'
@@ -142,7 +142,9 @@ export const SpecimenStudioModal: React.FC<SpecimenStudioModalProps> = ({
         )}
 
         {/* Active Specimen Canvas */}
-        <div className="p-6 max-h-[78vh] overflow-y-auto">{renderSpecimenBody(specimenId)}</div>
+        <div className="px-4 sm:px-6 py-6 max-h-[76vh] overflow-y-auto overflow-x-hidden">
+          {renderSpecimenBody(specimenId)}
+        </div>
       </div>
     </div>
   );

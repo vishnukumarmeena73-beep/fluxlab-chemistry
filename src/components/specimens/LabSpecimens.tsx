@@ -1206,26 +1206,26 @@ export const CrystalFieldExplorer: React.FC = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-6 flex flex-col justify-between">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-mono uppercase tracking-widest text-stone-500">
-            OCTAHEDRAL CRYSTAL FIELD SPLITTING (Δₒ)
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400">
+            OCTAHEDRAL CRYSTAL FIELD SPLITTING (<span className="normal-case">Δ<sub>o</sub></span>)
           </span>
           <span className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
-            t₂g^{state.t2gTotal} e_g^{state.egTotal} · {ligandStrength === 'strong' ? 'Low Spin (Δₒ > P)' : 'High Spin (Δₒ < P)'}
+            t<sub>2g</sub><sup>{state.t2gTotal}</sup> e<sub>g</sub><sup>{state.egTotal}</sup> · {ligandStrength === 'strong' ? <>Low Spin (Δ<sub>o</sub> &gt; P)</> : <>High Spin (Δ<sub>o</sub> &lt; P)</>}
           </span>
         </div>
 
         <div className="my-6 flex flex-col items-center gap-6">
           {/* Upper eg level */}
-          <div className="w-full flex items-center justify-between px-4">
-            <span className="text-xs font-mono text-[#C2410C] font-semibold">
-              e_g (d_x²-y², d_z²) · +0.6 Δₒ
+          <div className="w-full flex items-center justify-between px-4 gap-3">
+            <span className="text-xs font-mono text-[#C2410C] dark:text-amber-400 font-semibold">
+              e<sub>g</sub> (d<sub>x²−y²</sub>, d<sub>z²</sub>) · +0.6 Δ<sub>o</sub>
             </span>
             <div className="flex gap-2">
               {state.eg.map((b, i) => (
                 <div
                   key={i}
-                  className="w-10 h-10 bg-white dark:bg-[#121316] border-2 border-[#C2410C] flex items-center justify-center font-mono text-sm font-bold text-[#C2410C]"
+                  className="w-10 h-10 bg-white dark:bg-[#121316] border-2 border-[#C2410C] dark:border-amber-400 flex items-center justify-center font-mono text-sm font-bold text-[#C2410C] dark:text-amber-400"
                 >
                   {b.up && b.down ? '⇅' : b.up ? '↑' : ''}
                 </div>
@@ -1234,16 +1234,16 @@ export const CrystalFieldExplorer: React.FC = () => {
           </div>
 
           {/* Barycenter dashed line */}
-          <div className="w-full border-t border-dashed border-stone-400 relative">
-            <span className="absolute right-2 -top-2.5 bg-[#F4F1EA] dark:bg-[#17191E] px-2 text-[10px] font-mono text-stone-500">
+          <div className="w-full border-t border-dashed border-stone-400 dark:border-stone-600 relative">
+            <span className="absolute right-2 -top-2.5 bg-[#F4F1EA] dark:bg-[#17191E] px-2 text-[10px] font-mono text-stone-500 dark:text-stone-400">
               Barycenter (Average Energy)
             </span>
           </div>
 
           {/* Lower t2g level */}
-          <div className="w-full flex items-center justify-between px-4">
+          <div className="w-full flex items-center justify-between px-4 gap-3">
             <span className="text-xs font-mono text-[#1D4ED8] dark:text-[#60A5FA] font-semibold">
-              t₂g (d_xy, d_yz, d_zx) · −0.4 Δₒ
+              t<sub>2g</sub> (d<sub>xy</sub>, d<sub>yz</sub>, d<sub>xz</sub>) · −0.4 Δ<sub>o</sub>
             </span>
             <div className="flex gap-2">
               {state.t2g.map((b, i) => (
@@ -1272,7 +1272,7 @@ export const CrystalFieldExplorer: React.FC = () => {
           <div>
             <label className="flex justify-between text-xs font-mono mb-1">
               <span>Metal d-Electron Configuration:</span>
-              <span className="font-semibold">d^{dCount}</span>
+              <span className="font-semibold">d<sup>{dCount}</sup></span>
             </label>
             <input
               type="range"
@@ -1315,24 +1315,24 @@ export const CrystalFieldExplorer: React.FC = () => {
               <dd className="tabular-nums font-semibold">{state.unpaired}</dd>
             </div>
             <div className="py-2 flex justify-between">
-              <dt className="text-stone-500">Spin-Only Moment (μ_s)</dt>
+              <dt className="text-stone-500 dark:text-stone-400">Spin-Only Moment (μ<sub>s</sub>)</dt>
               <dd className="tabular-nums font-semibold text-[#047857] dark:text-emerald-400">
                 {state.mu} BM
               </dd>
             </div>
             <div className="py-2 flex justify-between">
-              <dt className="text-stone-500">CFSE Stabilization</dt>
-              <dd className="tabular-nums">{state.cfse} Δₒ</dd>
+              <dt className="text-stone-500 dark:text-stone-400">CFSE Stabilization</dt>
+              <dd className="tabular-nums">{state.cfse} Δ<sub>o</sub></dd>
             </div>
             <div className="py-2 flex justify-between">
-              <dt className="text-stone-500">Magnetic Behavior</dt>
+              <dt className="text-stone-500 dark:text-stone-400">Magnetic Behavior</dt>
               <dd>{state.unpaired === 0 ? 'Diamagnetic (Repelled)' : 'Paramagnetic (Attracted)'}</dd>
             </div>
           </dl>
         </div>
 
-        <div className="pt-3 text-xs text-stone-500">
-          <MathTex tex="\Delta_t = \frac{4}{9}\Delta_o \quad\text{(Tetrahedral complexes are always High-Spin)}" />
+        <div className="pt-3 text-xs font-mono text-stone-600 dark:text-stone-300">
+          Δ<sub>t</sub> = (4/9) Δ<sub>o</sub> · Tetrahedral complexes are always High-Spin
         </div>
       </div>
     </div>
@@ -1340,115 +1340,322 @@ export const CrystalFieldExplorer: React.FC = () => {
 };
 
 // ============================================================================
-// 8. SN1 vs SN2 MECHANISM STEP-THROUGH
+// 8. SN1 vs SN2 MECHANISM STEP-THROUGH (3D Wedge-Dash Stereochemistry)
 // ============================================================================
+const HashedDashBond: React.FC<{
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  colorClass?: string;
+}> = ({ x1, y1, x2, y2, colorClass = 'stroke-slate-600 dark:stroke-slate-300' }) => {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len;
+  const ny = dx / len;
+  const bars = 6;
+  return (
+    <g>
+      {Array.from({ length: bars }, (_, idx) => {
+        const f = (idx + 1) / (bars + 0.4);
+        const cx = x1 + dx * f;
+        const cy = y1 + dy * f;
+        const halfW = 1.6 + f * 4.8;
+        return (
+          <line
+            key={idx}
+            x1={cx - nx * halfW}
+            y1={cy - ny * halfW}
+            x2={cx + nx * halfW}
+            y2={cy + ny * halfW}
+            className={colorClass}
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        );
+      })}
+    </g>
+  );
+};
+
+const SolidWedgeBond: React.FC<{
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  width?: number;
+  colorClass?: string;
+}> = ({ x1, y1, x2, y2, width = 6.2, colorClass = 'fill-slate-700 dark:fill-slate-200' }) => {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len;
+  const ny = dx / len;
+  const pts = `${x1.toFixed(1)},${y1.toFixed(1)} ${(x2 - nx * width).toFixed(1)},${(y2 - ny * width).toFixed(1)} ${(x2 + nx * width).toFixed(1)},${(y2 + ny * width).toFixed(1)}`;
+  return <polygon points={pts} className={colorClass} />;
+};
+
 export const Sn1Sn2MechanismStudio: React.FC = () => {
   const [pathway, setPathway] = useState<'SN2' | 'SN1'>('SN2');
-  const [stepIndex, setStepIndex] = useState<number>(1); // 0: Reactants, 1: TS/Intermediate, 2: Product
+  const [stepIndex, setStepIndex] = useState<number>(1);
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+
+  React.useEffect(() => {
+    if (!isPlaying) return;
+    const timer = window.setInterval(() => {
+      setStepIndex((prev) => (prev + 1) % 3);
+    }, 2200);
+    return () => window.clearInterval(timer);
+  }, [isPlaying]);
+
+  const sn2Labels = ['1. Backside Approach', '2. Transition State ‡', '3. Walden Inversion'];
+  const sn1Labels = ['1. Slow Ionization (RDS)', '2. Planar sp² Carbocation', '3. (±) Racemic Mixture'];
+  const activeLabels = pathway === 'SN2' ? sn2Labels : sn1Labels;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-6 flex flex-col justify-between">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-mono uppercase tracking-widest text-stone-500">
-            STEREOCHEMICAL REACTION TRAJECTORY
+      <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-4 sm:p-5 flex flex-col justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[11px] font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400">
+            Stereochemical Reaction Trajectory
           </span>
-          <div className="flex gap-1.5">
+          <div className="flex flex-wrap gap-1.5">
             <button
               type="button"
-              onClick={() => setPathway('SN2')}
-              className={`px-3 py-1 text-xs font-mono ${
+              onClick={() => {
+                setPathway('SN2');
+                setStepIndex(1);
+                setIsPlaying(false);
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-colors cursor-pointer ${
                 pathway === 'SN2'
                   ? 'bg-[#1D4ED8] text-white'
-                  : 'bg-white dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2E323B]'
+                  : 'bg-white dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300'
               }`}
             >
-              S_N2 (Concerted Inversion)
+              S<sub>N</sub>2 (Concerted Inversion)
             </button>
             <button
               type="button"
-              onClick={() => setPathway('SN1')}
-              className={`px-3 py-1 text-xs font-mono ${
+              onClick={() => {
+                setPathway('SN1');
+                setStepIndex(1);
+                setIsPlaying(false);
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-colors cursor-pointer ${
                 pathway === 'SN1'
                   ? 'bg-[#C2410C] text-white'
-                  : 'bg-white dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2E323B]'
+                  : 'bg-white dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300'
               }`}
             >
-              S_N1 (Carbocation Racemization)
+              S<sub>N</sub>1 (Carbocation Racemization)
             </button>
           </div>
         </div>
 
-        {/* SVG Reaction Stage */}
-        <svg viewBox="0 0 380 205" className="w-full h-auto my-3 bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B]">
+        {/* Publication-Grade 3D Wedge-Dash SVG Stage */}
+        <svg
+          viewBox="0 0 560 320"
+          className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] rounded-xl select-none"
+          role="img"
+          aria-label={pathway === 'SN2' ? 'SN2 concerted backside attack and Walden inversion diagram' : 'SN1 carbocation intermediate and racemization diagram'}
+        >
+          <defs>
+            <marker id="sn-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669" />
+            </marker>
+            <marker id="sn-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706" />
+            </marker>
+          </defs>
+
           {pathway === 'SN2' ? (
             <g>
               {stepIndex === 0 && (
                 <g>
-                  <circle cx="70" cy="105" r="18" fill="#047857" />
-                  <text x="70" y="109" textAnchor="middle" className="fill-white font-mono text-xs font-bold">
+                  {/* Top Title */}
+                  <text x="280" y="34" textAnchor="middle" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[12px] font-bold">
+                    Step 1 · Backside Nucleophilic Approach (180° opposite C–Br)
+                  </text>
+
+                  {/* Incoming HO⁻ on left */}
+                  <circle cx="92" cy="148" r="22" fill="#059669" />
+                  <text x="92" y="153" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[12px] font-bold">
                     HO⁻
                   </text>
-                  <path d="M95 105 L145 105" stroke="#047857" strokeWidth="2" strokeDasharray="3 3" />
-                  <circle cx="190" cy="105" r="22" fill="#1E293B" />
-                  <text x="190" y="109" textAnchor="middle" className="fill-white font-mono text-xs font-bold">
+                  <path
+                    d="M 122 148 Q 186 122 252 142"
+                    fill="none"
+                    stroke="#059669"
+                    strokeWidth="2.4"
+                    strokeDasharray="6 4"
+                    markerEnd="url(#sn-arrow-emerald)"
+                  />
+                  <text x="184" y="118" textAnchor="middle" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[10.5px] font-bold">
+                    Backside attack (180°)
+                  </text>
+
+                  {/* Chiral tetrahedral substrate on center-right */}
+                  <line x1="305" y1="148" x2="298" y2="78" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.6" />
+                  <SolidWedgeBond x1={305} y1={148} x2={250} y2={206} />
+                  <HashedDashBond x1={305} y1={148} x2={262} y2={112} />
+                  <line x1="305" y1="148" x2="394" y2="148" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="3" />
+
+                  <circle cx="305" cy="148" r="20" className="fill-slate-800 dark:fill-slate-700" />
+                  <text x="305" y="153" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[13px] font-bold">
                     C
                   </text>
-                  <line x1="212" y1="105" x2="265" y2="105" stroke="#1E293B" strokeWidth="3" />
-                  <circle cx="280" cy="105" r="18" fill="#C2410C" />
-                  <text x="280" y="109" textAnchor="middle" className="fill-white font-mono text-xs font-bold">
+
+                  {/* Substituent Labels */}
+                  <text x="298" y="66" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 font-mono text-[12px] font-bold">
+                    R₁
+                  </text>
+                  <text x="236" y="222" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 font-mono text-[12px] font-bold">
+                    R₂
+                  </text>
+                  <text x="242" y="104" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300 font-mono text-[12px] font-bold">
+                    R₃
+                  </text>
+
+                  {/* Leaving Group Br */}
+                  <circle cx="416" cy="148" r="20" fill="#C2410C" />
+                  <text x="416" y="153" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[12px] font-bold">
                     Br
                   </text>
-                  <text x="190" y="178" textAnchor="middle" className="fill-stone-600 font-mono text-[10px]">
-                    Stage 1: Backside nucleophilic approach opposite to C–Br bond
+                  <text x="416" y="182" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[9.5px]">
+                    Leaving group (δ⁻)
+                  </text>
+
+                  {/* Legend */}
+                  <text x="280" y="266" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[9.5px]">
+                    Solid wedge = coming out toward you  ·  Hashed dash = going back away from you
+                  </text>
+                  <text x="280" y="294" textAnchor="middle" className="fill-stone-700 dark:fill-stone-200 font-mono text-[10.5px] font-semibold">
+                    Single concerted step: Rate = k[RX][HO⁻] (2nd order)
                   </text>
                 </g>
               )}
+
               {stepIndex === 1 && (
                 <g>
-                  <text x="190" y="34" textAnchor="middle" className="fill-[#1D4ED8] font-mono text-xs font-bold">
-                    ‡ Pentacoordinate Transition State (sp² Planar)
+                  <text x="280" y="34" textAnchor="middle" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[12px] font-bold">
+                    Step 2 · Pentacoordinate Transition State [HO···C···Br]‡
                   </text>
-                  <circle cx="100" cy="105" r="17" fill="#047857" />
-                  <text x="100" y="109" textAnchor="middle" className="fill-white font-mono text-xs">
-                    δ⁻HO
+
+                  {/* Outer Square Brackets */}
+                  <path d="M 122 54 L 106 54 L 106 244 L 122 244" fill="none" className="stroke-slate-500 dark:stroke-slate-400" strokeWidth="2.4" />
+                  <path d="M 438 54 L 454 54 L 454 244 L 438 244" fill="none" className="stroke-slate-500 dark:stroke-slate-400" strokeWidth="2.4" />
+                  <text x="466" y="64" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[18px] font-bold">
+                    ‡
                   </text>
-                  <line x1="120" y1="105" x2="168" y2="105" stroke="#047857" strokeDasharray="4 3" strokeWidth="2.5" />
-                  <circle cx="190" cy="105" r="22" fill="#1D4ED8" />
-                  <text x="190" y="109" textAnchor="middle" className="fill-white font-mono text-xs font-bold">
+
+                  {/* Partial forming & breaking horizontal bonds */}
+                  <line x1="176" y1="148" x2="256" y2="148" stroke="#059669" strokeWidth="2.8" strokeDasharray="6 4" />
+                  <line x1="304" y1="148" x2="384" y2="148" stroke="#C2410C" strokeWidth="2.8" strokeDasharray="6 4" />
+
+                  {/* Flattened trigonal planar bonds (90° to HO···C···Br axis) */}
+                  <line x1="280" y1="148" x2="280" y2="82" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.6" />
+                  <SolidWedgeBond x1={280} y1={148} x2={262} y2={216} />
+                  <HashedDashBond x1={280} y1={148} x2={306} y2={114} />
+
+                  {/* Faint vertical plane guide */}
+                  <ellipse cx="280" cy="148" rx="34" ry="76" fill="rgba(29,78,216,0.06)" stroke="#3B82F6" strokeWidth="1" strokeDasharray="3 3" />
+
+                  {/* Central C atom */}
+                  <circle cx="280" cy="148" r="20" fill="#1D4ED8" />
+                  <text x="280" y="153" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[13px] font-bold">
                     C
                   </text>
-                  <line x1="190" y1="52" x2="190" y2="158" stroke="#64748B" strokeWidth="2.5" />
-                  <line x1="212" y1="105" x2="260" y2="105" stroke="#C2410C" strokeDasharray="4 3" strokeWidth="2.5" />
-                  <circle cx="280" cy="105" r="17" fill="#C2410C" />
-                  <text x="280" y="109" textAnchor="middle" className="fill-white font-mono text-xs">
-                    Brδ⁻
+
+                  {/* Substituents */}
+                  <text x="280" y="70" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 font-mono text-[12px] font-bold">
+                    R₁
                   </text>
-                  <text x="190" y="182" textAnchor="middle" className="fill-stone-600 font-mono text-[10px]">
-                    Stage 2: Simultaneous C–OH bond making & C–Br bond breaking
+                  <text x="258" y="232" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 font-mono text-[12px] font-bold">
+                    R₂
+                  </text>
+                  <text x="322" y="108" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300 font-mono text-[12px] font-bold">
+                    R₃
+                  </text>
+
+                  {/* HO (δ⁻ above) */}
+                  <circle cx="154" cy="148" r="20" fill="#059669" />
+                  <text x="154" y="153" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[12px] font-bold">
+                    HO
+                  </text>
+                  <text x="154" y="120" textAnchor="middle" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[11px] font-bold">
+                    δ⁻
+                  </text>
+                  <text x="216" y="168" textAnchor="middle" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[9px]">
+                    forming
+                  </text>
+
+                  {/* Br (δ⁻ above) */}
+                  <circle cx="406" cy="148" r="20" fill="#C2410C" />
+                  <text x="406" y="153" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[12px] font-bold">
+                    Br
+                  </text>
+                  <text x="406" y="120" textAnchor="middle" className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[11px] font-bold">
+                    δ⁻
+                  </text>
+                  <text x="344" y="168" textAnchor="middle" className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[9px]">
+                    breaking
+                  </text>
+
+                  <text x="280" y="294" textAnchor="middle" className="fill-stone-700 dark:fill-stone-200 font-mono text-[10.5px] font-semibold">
+                    Simultaneous C–OH making &amp; C–Br breaking · Central C transiently sp² planar
                   </text>
                 </g>
               )}
+
               {stepIndex === 2 && (
                 <g>
-                  <circle cx="105" cy="105" r="18" fill="#047857" />
-                  <text x="105" y="109" textAnchor="middle" className="fill-white font-mono text-xs font-bold">
+                  <text x="280" y="34" textAnchor="middle" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[12px] font-bold">
+                    Step 3 · Complete Walden Inversion (Umbrella Flip)
+                  </text>
+
+                  {/* HO on LEFT bonded to C */}
+                  <line x1="170" y1="148" x2="238" y2="148" stroke="#059669" strokeWidth="3" />
+                  <circle cx="148" cy="148" r="20" fill="#059669" />
+                  <text x="148" y="153" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[12px] font-bold">
                     HO
                   </text>
-                  <line x1="123" y1="105" x2="168" y2="105" stroke="#1E293B" strokeWidth="3" />
-                  <circle cx="190" cy="105" r="22" fill="#1E293B" />
-                  <text x="190" y="109" textAnchor="middle" className="fill-white font-mono text-xs font-bold">
+
+                  {/* Inverted tetrahedral R groups flipped RIGHT like an umbrella */}
+                  <line x1="258" y1="148" x2="278" y2="78" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.6" />
+                  <SolidWedgeBond x1={258} y1={148} x2={314} y2={206} />
+                  <HashedDashBond x1={258} y1={148} x2={306} y2={112} />
+
+                  <circle cx="258" cy="148" r="20" className="fill-slate-800 dark:fill-slate-700" />
+                  <text x="258" y="153" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[13px] font-bold">
                     C
                   </text>
-                  {/* Inverted umbrella bonds */}
-                  <line x1="208" y1="92" x2="245" y2="62" stroke="#1E293B" strokeWidth="2.5" />
-                  <line x1="208" y1="118" x2="245" y2="148" stroke="#1E293B" strokeWidth="2.5" />
-                  <circle cx="315" cy="105" r="17" fill="#C2410C" />
-                  <text x="315" y="109" textAnchor="middle" className="fill-white font-mono text-xs">
+
+                  <text x="282" y="66" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 font-mono text-[12px] font-bold">
+                    R₁
+                  </text>
+                  <text x="328" y="222" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 font-mono text-[12px] font-bold">
+                    R₂
+                  </text>
+                  <text x="324" y="104" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300 font-mono text-[12px] font-bold">
+                    R₃
+                  </text>
+
+                  {/* Departed Br⁻ cleanly separated */}
+                  <text x="396" y="153" textAnchor="middle" className="fill-stone-400 font-mono text-[16px] font-bold">
+                    +
+                  </text>
+                  <circle cx="456" cy="148" r="20" fill="#C2410C" />
+                  <text x="456" y="153" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[12px] font-bold">
                     Br⁻
                   </text>
-                  <text x="190" y="182" textAnchor="middle" className="fill-[#047857] font-mono text-[10px] font-bold">
-                    Stage 3: 100% Walden Inversion of Configuration (Umbrella flip)
+                  <text x="456" y="182" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[9.5px]">
+                    Departed ion
+                  </text>
+
+                  <text x="280" y="294" textAnchor="middle" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[11px] font-bold">
+                    100% Inversion of Configuration · Single Inverted Enantiomer
                   </text>
                 </g>
               )}
@@ -1457,56 +1664,245 @@ export const Sn1Sn2MechanismStudio: React.FC = () => {
             <g>
               {stepIndex === 0 && (
                 <g>
-                  <circle cx="160" cy="105" r="24" fill="#1E293B" />
-                  <text x="160" y="109" textAnchor="middle" className="fill-white font-mono text-xs font-bold">
-                    3° R₃C
+                  <text x="280" y="34" textAnchor="middle" className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[12px] font-bold">
+                    Step 1 · Slow Heterolytic Ionization (Rate-Determining Step)
                   </text>
-                  <line x1="184" y1="105" x2="240" y2="105" stroke="#C2410C" strokeDasharray="4 3" strokeWidth="2.5" />
-                  <circle cx="260" cy="105" r="18" fill="#C2410C" />
-                  <text x="260" y="109" textAnchor="middle" className="fill-white font-mono text-xs">
-                    Brδ⁻
+
+                  {/* 3° Chiral substrate */}
+                  <line x1="236" y1="148" x2="222" y2="78" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.6" />
+                  <SolidWedgeBond x1={236} y1={148} x2={180} y2={206} />
+                  <HashedDashBond x1={236} y1={148} x2={188} y2={112} />
+
+                  <circle cx="236" cy="148" r="21" className="fill-slate-800 dark:fill-slate-700" />
+                  <text x="236" y="153" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[12.5px] font-bold">
+                    C
                   </text>
-                  <text x="190" y="182" textAnchor="middle" className="fill-stone-600 font-mono text-[10px]">
-                    Step 1 (Slow RDS): Heterolytic C–X cleavage in polar protic solvent
+
+                  <text x="218" y="66" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 font-mono text-[12px] font-bold">
+                    R₁
+                  </text>
+                  <text x="166" y="222" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 font-mono text-[12px] font-bold">
+                    R₂
+                  </text>
+                  <text x="168" y="106" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300 font-mono text-[12px] font-bold">
+                    R₃
+                  </text>
+
+                  {/* Stretching breaking bond */}
+                  <line x1="258" y1="148" x2="352" y2="148" stroke="#C2410C" strokeWidth="2.8" strokeDasharray="6 4" markerEnd="url(#sn-arrow-amber)" />
+                  <text x="308" y="132" textAnchor="middle" className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[10px] font-bold">
+                    Slow (RDS)
+                  </text>
+
+                  <circle cx="388" cy="148" r="20" fill="#C2410C" />
+                  <text x="388" y="153" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[12px] font-bold">
+                    Br
+                  </text>
+                  <text x="388" y="120" textAnchor="middle" className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[11px] font-bold">
+                    δ⁻
+                  </text>
+
+                  <text x="280" y="266" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[9.5px]">
+                    Polar protic solvent stabilizes leaving Br⁻ &amp; forming 3° carbocation
+                  </text>
+                  <text x="280" y="294" textAnchor="middle" className="fill-stone-700 dark:fill-stone-200 font-mono text-[10.5px] font-semibold">
+                    Nu⁻ does NOT enter until Step 2 · Rate = k[RX] (1st order)
                   </text>
                 </g>
               )}
+
               {stepIndex === 1 && (
                 <g>
-                  <ellipse cx="190" cy="105" rx="18" ry="56" fill="rgba(29, 78, 216, 0.22)" stroke="#1D4ED8" strokeWidth="1.8" />
-                  <circle cx="190" cy="105" r="22" fill="#C2410C" />
-                  <text x="190" y="109" textAnchor="middle" className="fill-white font-mono text-xs font-bold">
-                    C⁺ (sp²)
+                  <text x="280" y="30" textAnchor="middle" className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[12px] font-bold">
+                    Step 2 · Planar sp² Carbocation (Equal Attack on Both Faces)
                   </text>
-                  <text x="90" y="108" className="fill-[#047857] font-mono text-xs font-bold">
-                    HO⁻ (50% Front) →
+
+                  {/* 1. Vertical empty 2p orbital drawn FIRST (behind carbon) */}
+                  <g>
+                    <path
+                      d="M 280 142 C 254 114 252 60 280 56 C 308 60 306 114 280 142 Z"
+                      fill="rgba(56, 189, 248, 0.24)"
+                      stroke="#0284C7"
+                      strokeWidth="1.8"
+                    />
+                    <path
+                      d="M 280 154 C 254 182 252 236 280 240 C 308 236 306 182 280 154 Z"
+                      fill="rgba(56, 189, 248, 0.24)"
+                      stroke="#0284C7"
+                      strokeWidth="1.8"
+                    />
+                    <text x="322" y="232" className="fill-[#0284C7] dark:fill-sky-300 font-mono text-[9.5px] font-semibold">
+                      empty 2p orbital
+                    </text>
+                  </g>
+
+                  {/* 2. Subtle horizontal trigonal planar disk */}
+                  <ellipse
+                    cx="280"
+                    cy="148"
+                    rx="84"
+                    ry="24"
+                    fill="rgba(148, 163, 184, 0.12)"
+                    className="stroke-slate-400 dark:stroke-slate-500"
+                    strokeWidth="1.2"
+                    strokeDasharray="4 3"
+                  />
+
+                  {/* 3. Three planar substituents at 120° in perspective */}
+                  <line x1="280" y1="148" x2="216" y2="132" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.4" />
+                  <HashedDashBond x1={280} y1={148} x2={344} y2={132} />
+                  <SolidWedgeBond x1={280} y1={148} x2={280} y2={184} width={5.8} />
+
+                  {/* Central sp² C⁺ atom */}
+                  <circle cx="280" cy="148" r="19" fill="#C2410C" className="stroke-white dark:stroke-[#121316]" strokeWidth="1.8" />
+                  <text x="280" y="153" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[13px] font-bold">
+                    C⁺
                   </text>
-                  <text x="235" y="108" className="fill-[#047857] font-mono text-xs font-bold">
-                    ← (50% Back) HO⁻
+
+                  {/* Substituent pill labels (clear of C⁺ and attack arrows) */}
+                  <text x="200" y="136" textAnchor="end" className="fill-slate-800 dark:fill-slate-100 font-mono text-[11.5px] font-bold">
+                    R₁
                   </text>
-                  <text x="190" y="184" textAnchor="middle" className="fill-stone-600 font-mono text-[10px]">
-                    Planar sp² Carbocation Intermediate: Vulnerable from both faces
+                  <text x="360" y="136" textAnchor="start" className="fill-slate-600 dark:fill-slate-300 font-mono text-[11.5px] font-bold">
+                    R₃
+                  </text>
+                  <rect x="267" y="187" width="26" height="17" rx="5" className="fill-white/95 dark:fill-[#121316]/95" />
+                  <text x="280" y="200" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 font-mono text-[11.5px] font-bold">
+                    R₂
+                  </text>
+
+                  {/* 4. Left Nucleophile Attack (well-spaced x ≈ 55–228) */}
+                  <g>
+                    <circle cx="78" cy="108" r="19" fill="#059669" />
+                    <text x="78" y="113" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[11.5px] font-bold">
+                      HO⁻
+                    </text>
+                    <path
+                      d="M 104 104 Q 168 82 240 100"
+                      fill="none"
+                      stroke="#059669"
+                      strokeWidth="2.4"
+                      markerEnd="url(#sn-arrow-emerald)"
+                    />
+                    <text x="150" y="78" textAnchor="middle" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[10px] font-bold">
+                      50% Front Attack
+                    </text>
+                    <text x="90" y="170" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[10px] font-semibold">
+                      (Retention)
+                    </text>
+                  </g>
+
+                  {/* 5. Right Nucleophile Attack (well-spaced x ≈ 332–505) */}
+                  <g>
+                    <circle cx="482" cy="108" r="19" fill="#059669" />
+                    <text x="482" y="113" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[11.5px] font-bold">
+                      ⁻OH
+                    </text>
+                    <path
+                      d="M 456 104 Q 392 82 320 100"
+                      fill="none"
+                      stroke="#059669"
+                      strokeWidth="2.4"
+                      markerEnd="url(#sn-arrow-emerald)"
+                    />
+                    <text x="410" y="78" textAnchor="middle" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[10px] font-bold">
+                      50% Back Attack
+                    </text>
+                    <text x="470" y="170" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[10px] font-semibold">
+                      (Inversion)
+                    </text>
+                  </g>
+
+                  <text x="280" y="294" textAnchor="middle" className="fill-stone-700 dark:fill-stone-200 font-mono text-[10.5px] font-semibold">
+                    Planar sp² carbocation (empty 2p orbital): equal attack from both faces
                   </text>
                 </g>
               )}
+
               {stepIndex === 2 && (
                 <g>
-                  <rect x="45" y="65" width="125" height="75" fill="rgba(29, 78, 216, 0.1)" stroke="#1D4ED8" />
-                  <text x="107" y="98" textAnchor="middle" className="fill-[#1D4ED8] font-mono text-xs font-bold">
-                    50% d-Enantiomer
+                  <text x="280" y="32" textAnchor="middle" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[12px] font-bold">
+                    Step 3 · Equal Pair of Mirror-Image Enantiomers
                   </text>
-                  <text x="107" y="118" textAnchor="middle" className="fill-stone-500 font-mono text-[10px]">
-                    (Retention)
+
+                  {/* Dashed Mirror Plane */}
+                  <line x1="280" y1="62" x2="280" y2="254" className="stroke-stone-400 dark:stroke-stone-500" strokeWidth="1.6" strokeDasharray="5 4" />
+                  <text x="280" y="54" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[9.5px] font-semibold">
+                    mirror
                   </text>
-                  <rect x="210" y="65" width="125" height="75" fill="rgba(194, 65, 12, 0.1)" stroke="#C2410C" />
-                  <text x="272" y="98" textAnchor="middle" className="fill-[#C2410C] font-mono text-xs font-bold">
-                    50% l-Enantiomer
-                  </text>
-                  <text x="272" y="118" textAnchor="middle" className="fill-stone-500 font-mono text-[10px]">
-                    (Inversion)
-                  </text>
-                  <text x="190" y="182" textAnchor="middle" className="fill-[#047857] font-mono text-[10px] font-bold">
-                    Result: (±) Racemic Mixture (Optically Inactive, Zero Net Rotation)
+
+                  {/* Left Product: 50% Retention (OH on RIGHT, same side as departed Br) */}
+                  <g>
+                    <rect x="34" y="54" width="222" height="196" rx="14" fill="rgba(29,78,216,0.06)" stroke="#3B82F6" strokeWidth="1.3" />
+                    <text x="145" y="76" textAnchor="middle" className="fill-[#1D4ED8] dark:fill-[#60A5FA] font-mono text-[11px] font-bold">
+                      50% Retention (d)
+                    </text>
+
+                    <line x1="138" y1="158" x2="124" y2="104" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.4" />
+                    <SolidWedgeBond x1={138} y1={158} x2={88} y2={206} width={5.2} />
+                    <HashedDashBond x1={138} y1={158} x2={94} y2={132} />
+                    <line x1="156" y1="158" x2="206" y2="158" stroke="#059669" strokeWidth="2.8" />
+
+                    <circle cx="138" cy="158" r="17" className="fill-slate-800 dark:fill-slate-700" />
+                    <text x="138" y="162" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[12px] font-bold">
+                      C
+                    </text>
+                    <circle cx="216" cy="158" r="16" fill="#059669" />
+                    <text x="216" y="162" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[10.5px] font-bold">
+                      OH
+                    </text>
+
+                    <text x="122" y="96" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 font-mono text-[10.5px] font-bold">
+                      R₁
+                    </text>
+                    <text x="74" y="218" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 font-mono text-[10.5px] font-bold">
+                      R₂
+                    </text>
+                    <text x="78" y="128" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300 font-mono text-[10.5px] font-bold">
+                      R₃
+                    </text>
+                    <text x="145" y="238" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[9px]">
+                      OH on same side as Br
+                    </text>
+                  </g>
+
+                  {/* Right Product: 50% Inversion (HO on LEFT, opposite side) */}
+                  <g>
+                    <rect x="304" y="54" width="222" height="196" rx="14" fill="rgba(194,65,12,0.06)" stroke="#C2410C" strokeWidth="1.3" />
+                    <text x="415" y="76" textAnchor="middle" className="fill-[#C2410C] dark:fill-amber-400 font-mono text-[11px] font-bold">
+                      50% Inversion (l)
+                    </text>
+
+                    <line x1="422" y1="158" x2="436" y2="104" className="stroke-slate-700 dark:stroke-slate-200" strokeWidth="2.4" />
+                    <SolidWedgeBond x1={422} y1={158} x2={472} y2={206} width={5.2} />
+                    <HashedDashBond x1={422} y1={158} x2={466} y2={132} />
+                    <line x1="404" y1="158" x2="354" y2="158" stroke="#059669" strokeWidth="2.8" />
+
+                    <circle cx="422" cy="158" r="17" className="fill-slate-800 dark:fill-slate-700" />
+                    <text x="422" y="162" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[12px] font-bold">
+                      C
+                    </text>
+                    <circle cx="344" cy="158" r="16" fill="#059669" />
+                    <text x="344" y="162" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[10.5px] font-bold">
+                      HO
+                    </text>
+
+                    <text x="438" y="96" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 font-mono text-[10.5px] font-bold">
+                      R₁
+                    </text>
+                    <text x="486" y="218" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 font-mono text-[10.5px] font-bold">
+                      R₂
+                    </text>
+                    <text x="482" y="128" textAnchor="middle" className="fill-slate-600 dark:fill-slate-300 font-mono text-[10.5px] font-bold">
+                      R₃
+                    </text>
+                    <text x="415" y="238" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[9px]">
+                      HO flipped to opposite side
+                    </text>
+                  </g>
+
+                  <text x="280" y="294" textAnchor="middle" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[10.2px] font-bold">
+                    50% Retention + 50% Inversion = Optically Inactive (±) Racemic Mixture
                   </text>
                 </g>
               )}
@@ -1514,60 +1910,97 @@ export const Sn1Sn2MechanismStudio: React.FC = () => {
           )}
         </svg>
 
-        <div className="flex items-center justify-between pt-2">
-          {['1. Initial Approach', '2. Transition / Intermediate', '3. Stereochemical Product'].map(
-            (label, idx) => (
+        {/* Step Controls + Play Animation Toggle */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div className="flex flex-wrap gap-1.5">
+            {activeLabels.map((label, idx) => (
               <button
                 key={label}
                 type="button"
-                onClick={() => setStepIndex(idx)}
-                className={`px-3 py-1.5 text-xs font-mono transition-colors ${
+                onClick={() => {
+                  setStepIndex(idx);
+                  setIsPlaying(false);
+                }}
+                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
                   stepIndex === idx
-                    ? 'bg-[#1A1918] text-white dark:bg-white dark:text-[#121316]'
-                    : 'border border-[#E7E4DF] dark:border-[#2E323B]'
+                    ? 'bg-[#1A1918] text-white dark:bg-white dark:text-[#121316] font-semibold'
+                    : 'bg-white dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-300 hover:border-stone-400'
                 }`}
               >
                 {label}
               </button>
-            )
-          )}
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsPlaying((p) => !p)}
+            className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+              isPlaying
+                ? 'bg-[#047857] text-white border-[#047857]'
+                : 'bg-white dark:bg-[#1B1D22] border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-200 hover:border-[#047857]'
+            }`}
+          >
+            {isPlaying ? 'Pause Animation' : 'Play Animation'}
+          </button>
         </div>
       </div>
 
-      <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-6 flex flex-col justify-between">
+      {/* Mechanistic Comparison Dossier */}
+      <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-5 sm:p-6 flex flex-col justify-between gap-4">
         <div>
-          <span className="text-xs font-mono uppercase tracking-widest text-stone-500">
-            MECHANISTIC COMPARISON DOSSIER
+          <span className="text-xs font-mono uppercase tracking-widest text-stone-500 dark:text-stone-400">
+            Mechanistic Comparison Dossier
           </span>
-          <h4 className="text-xl font-display font-semibold mt-1">
-            {pathway === 'SN2'
-              ? 'Bimolecular Nucleophilic Substitution (SN2)'
-              : 'Unimolecular Nucleophilic Substitution (SN1)'}
+          <h4 className="text-xl font-display font-semibold mt-1 text-[#1A1918] dark:text-[#F5F3EF]">
+            {pathway === 'SN2' ? (
+              <>
+                Bimolecular Nucleophilic Substitution (S<sub>N</sub>2)
+              </>
+            ) : (
+              <>
+                Unimolecular Nucleophilic Substitution (S<sub>N</sub>1)
+              </>
+            )}
           </h4>
 
+          {/* Energy Profile Mini-Badge */}
+          <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-[11px] font-mono font-semibold bg-[#F4F1EA] dark:bg-[#121316] border-[#E7E4DF] dark:border-[#2E323B] text-stone-700 dark:text-stone-200">
+            <span
+              className={`w-2 h-2 rounded-full ${
+                pathway === 'SN2' ? 'bg-[#1D4ED8]' : 'bg-[#C2410C]'
+              }`}
+            />
+            <span>
+              {pathway === 'SN2' ? (
+                <>S<sub>N</sub>2: 1-step, 1 transition state (‡)</>
+              ) : (
+                <>S<sub>N</sub>1: 2-step, carbocation intermediate valley</>
+              )}
+            </span>
+          </div>
+
           <dl className="mt-4 divide-y divide-[#E7E4DF] dark:divide-[#2E323B] border-y border-[#E7E4DF] dark:border-[#2E323B] text-xs font-mono">
-            <div className="py-2.5 flex justify-between">
-              <dt className="text-stone-500">Kinetic Rate Law</dt>
-              <dd>
-                <MathTex
-                  tex={
-                    pathway === 'SN2'
-                      ? '\\text{Rate} = k[\\text{RX}][\\text{Nu}^-]'
-                      : '\\text{Rate} = k[\\text{RX}]'
-                  }
-                />
+            <div className="py-2.5 flex items-center justify-between gap-3">
+              <dt className="text-stone-500 dark:text-stone-400">Kinetic Rate Law</dt>
+              <dd className="text-xs font-mono font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
+                {pathway === 'SN2' ? 'Rate = k[RX][HO⁻]' : 'Rate = k[RX]'}
               </dd>
             </div>
-            <div className="py-2.5 flex justify-between">
-              <dt className="text-stone-500">Molecularity & Order</dt>
-              <dd>{pathway === 'SN2' ? 'Bimolecular · Order 2' : 'Unimolecular · Order 1'}</dd>
+            <div className="py-2.5 flex items-center justify-between gap-3">
+              <dt className="text-stone-500 dark:text-stone-400">Molecularity &amp; Order</dt>
+              <dd className="text-[#1A1918] dark:text-[#F5F3EF]">
+                {pathway === 'SN2' ? 'Bimolecular · Order 2' : 'Unimolecular · Order 1'}
+              </dd>
             </div>
-            <div className="py-2.5 flex justify-between">
-              <dt className="text-stone-500">Alkyl Halide Reactivity</dt>
-              <dd>{pathway === 'SN2' ? 'CH₃X > 1° > 2° >> 3°' : '3° > 2° > 1° > CH₃X'}</dd>
+            <div className="py-2.5 flex items-center justify-between gap-3">
+              <dt className="text-stone-500 dark:text-stone-400">Alkyl Halide Reactivity</dt>
+              <dd className="text-[#1A1918] dark:text-[#F5F3EF]">
+                {pathway === 'SN2' ? 'CH₃X > 1° > 2° >> 3°' : '3° > 2° > 1° > CH₃X'}
+              </dd>
             </div>
-            <div className="py-2.5 flex justify-between">
-              <dt className="text-stone-500">Stereochemical Outcome</dt>
+            <div className="py-2.5 flex items-center justify-between gap-3">
+              <dt className="text-stone-500 dark:text-stone-400">Stereochemical Outcome</dt>
               <dd className="font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
                 {pathway === 'SN2' ? '100% Walden Inversion' : '(±) Racemization'}
               </dd>
@@ -1575,10 +2008,16 @@ export const Sn1Sn2MechanismStudio: React.FC = () => {
           </dl>
         </div>
 
-        <div className="pt-3 text-xs text-stone-500 leading-relaxed">
-          {pathway === 'SN2'
-            ? 'Steric hindrance around tertiary carbon blocks backside nucleophilic attack; thus 3° halides do not undergo SN2.'
-            : 'Allylic and benzylic halides show rapid SN1 reactivity due to resonance stabilization of the carbocation intermediate.'}
+        <div className="pt-2 text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+          {pathway === 'SN2' ? (
+            <>
+              Steric hindrance around tertiary carbon blocks backside nucleophilic attack; thus 3° halides do not undergo S<sub>N</sub>2.
+            </>
+          ) : (
+            <>
+              Allylic and benzylic halides show rapid S<sub>N</sub>1 reactivity due to resonance stabilization of the planar carbocation intermediate.
+            </>
+          )}
         </div>
       </div>
     </div>
