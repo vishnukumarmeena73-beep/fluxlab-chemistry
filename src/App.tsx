@@ -47,6 +47,11 @@ const LazyPhotoelectricLab = React.lazy(() =>
 const LazyOrbitals3DLab = React.lazy(() =>
   import('./pages/Orbitals3DLab').then((m) => ({ default: m.Orbitals3DLab }))
 );
+const LazyChemicalKineticsGraphsLab = React.lazy(() =>
+  import('./pages/ChemicalKineticsGraphsLab').then((m) => ({
+    default: m.ChemicalKineticsGraphsLab,
+  }))
+);
 const LazySpecimenStudioModal = React.lazy(() =>
   import('./components/specimens/SpecimenStudioModal').then((m) => ({
     default: m.SpecimenStudioModal,
@@ -222,6 +227,10 @@ export default function App() {
               <Route
                 path="/labs/orbitals-3d"
                 element={<LazyOrbitals3DLab />}
+              />
+              <Route
+                path="/labs/chemical-kinetics-graphs"
+                element={<LazyChemicalKineticsGraphsLab />}
               />
               <Route
                 path="/atlas"

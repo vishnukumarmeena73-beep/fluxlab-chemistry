@@ -25,6 +25,7 @@ import {
   Droplets,
   Sun,
   Orbit,
+  LineChart,
 } from 'lucide-react';
 import { ClassId, SpecimenId } from '../types/chemistry';
 import { getChaptersByClass, getWingMeta, WINGS_METADATA } from '../data/wingsIndex';
@@ -754,6 +755,23 @@ export const WingReadingRoom: React.FC<WingReadingRoomProps> = ({
                 >
                   <Orbit className="w-3.5 h-3.5" />
                   <span>3D Orbitals Studio</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
+            )}
+
+            {/* Quick-Launch Interactive Lab for Class XII · Chapter 3 (Chemical Kinetics) */}
+            {activeChapter.id === 'c12-ch3' && (
+              <div className="no-print mt-4 flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400 mr-1">
+                  Interactive Ch 3 Lab:
+                </span>
+                <Link
+                  to="/labs/chemical-kinetics-graphs"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#ECFDF5] dark:bg-[#112620] border border-[#A7F3D0] dark:border-[#245746] text-xs font-mono font-semibold text-[#047857] dark:text-emerald-300 hover:border-[#047857] dark:hover:border-emerald-400 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <LineChart className="w-3.5 h-3.5" />
+                  <span>Chemical Kinetics Graph Studio + 12 Qs</span>
                   <ArrowRight className="w-3 h-3" />
                 </Link>
               </div>
