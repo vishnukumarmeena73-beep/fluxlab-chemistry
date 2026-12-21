@@ -66,9 +66,24 @@ export const MixturesSeparationLab: React.FC = () => {
 
   // Distillation state (Acetone 56 °C + Water 100 °C)
   const [heaterTemp, setHeaterTemp] = useState<number>(62);
+  const [distillPhase, setDistillPhase] = useState<number>(0);
 
   // Paper Chromatography state (solvent progress 0–100%)
   const [solventRun, setSolventRun] = useState<number>(85);
+
+  useEffect(() => {
+    if (labTab !== 'distillation' || heaterTemp < 56) {
+      return;
+    }
+    let rafId = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      setDistillPhase((now - start) * 0.003);
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [labTab, heaterTemp]);
 
   useEffect(() => {
     if (labTab !== 'tyndall' || mixture === 'solution' || (mixture === 'suspension' && settled)) {
@@ -99,12 +114,19 @@ export const MixturesSeparationLab: React.FC = () => {
   const effectiveBeamOpacity =
     !beamOn ? 0 : isSolution ? 0 : isSuspension && settled ? 0 : isColloid ? 0.92 : 0.62;
 
-  // Distillation derived metrics
-  const acetoneDistilledPct =
-    heaterTemp < 56 ? 0 : heaterTemp <= 65 ? Math.round(((heaterTemp - 56) / 9) * 100) : 100;
-  const waterBoiling = heaterTemp >= 100;
+  // Distillation derived metrics (distinguish mantle T from side-arm vapour thermometer)
+  const isWarming = heaterTemp < 56;
+  const isOverheating = heaterTemp >= 95;
+  const vapourTemp = isWarming
+    ? heaterTemp
+    : !isOverheating
+    ? 56
+    : Math.min(100, Math.round(56 + ((heaterTemp - 95) / 15) * 44));
+  const acetoneDistilledPct = isWarming
+    ? 0
+    : Math.min(100, Math.round(((heaterTemp - 56) / 19) * 100));
 
-  // Chromatography derived heights (solvent front max 120px = 10.0 cm)
+  // Chromatography derived heights (0–10.0 cm scale aligned to pencil baseline)
   const frontCm = +(solventRun * 0.1).toFixed(1);
   const yellowCm = +(frontCm * 0.82).toFixed(2);
   const cyanCm = +(frontCm * 0.54).toFixed(2);
@@ -479,252 +501,476 @@ export const MixturesSeparationLab: React.FC = () => {
       )}
 
       {/* TAB 2: SIMPLE DISTILLATION */}
-      {labTab === 'distillation' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-6">
-            <div className="flex items-center justify-between mb-3 text-xs font-mono">
-              <span className="uppercase tracking-widest text-stone-500">
-                LIEBIG CONDENSER APPARATUS (ACETONE 56 °C + WATER 100 °C)
-              </span>
-              <span className="font-semibold text-[#C2410C] tabular-nums">
-                Thermometer: {heaterTemp} °C
-              </span>
-            </div>
+      {labTab === 'distillation' && (() => {
+        const dropT = (distillPhase * 0.45) % 1;
+        const dropX = 160 + dropT * 148;
+        const dropY = 94.3 + dropT * 42.3;
+        const dripY = 140 + ((distillPhase * 0.7) % 1) * 42;
+        const distillateFillTop = 190 - acetoneDistilledPct * 0.26;
+        const distillateColor = isOverheating
+          ? 'rgba(14, 165, 233, 0.35)'
+          : 'rgba(4, 120, 87, 0.35)';
+        const dropletColor = isOverheating ? '#0284C7' : '#047857';
 
-            <svg
-              viewBox="0 0 430 220"
-              className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B]"
-            >
-              {/* Distillation Flask */}
-              <circle cx="95" cy="138" r="36" fill="rgba(29, 78, 216, 0.14)" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="2" />
-              <rect x="85" y="54" width="20" height="52" fill="none" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="2" />
-              {/* Cork Stopper */}
-              <rect x="83" y="48" width="24" height="8" rx="1" fill="#A8A29E" />
-              {/* Thermometer with bulb positioned right at the side-arm (vapor temperature) */}
-              <line x1="95" y1="20" x2="95" y2="75" stroke="#DC2626" strokeWidth="2" />
-              <circle cx="95" cy="76" r="3.4" fill="#DC2626" />
-              <text x="78" y="34" textAnchor="end" className="fill-stone-500 dark:fill-stone-400 font-mono text-[8px]">
-                Bulb at side-arm
-              </text>
-              {/* Burner Flame */}
-              <path
-                d="M84 191 Q95 166 106 191 Z"
-                fill={heaterTemp > 40 ? '#EA580C' : '#94A3B8'}
-                opacity="0.85"
-              />
-              {/* Vapor Side Arm & Liebig Water Condenser */}
-              <line x1="105" y1="76" x2="305" y2="132" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="4" />
-              <g transform="rotate(15.6 150 86)">
-                <rect
-                  x="150"
-                  y="75"
-                  width="116"
-                  height="22"
-                  rx="2"
+        return (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-6">
+              <div className="flex items-center justify-between gap-3 mb-3 text-xs font-mono">
+                <span className="uppercase tracking-wider text-stone-500 truncate">
+                  LIEBIG CONDENSER · ACETONE (56 °C) + WATER (100 °C)
+                </span>
+                <span
+                  className={`font-semibold tabular-nums whitespace-nowrap shrink-0 ${
+                    isOverheating
+                      ? 'text-red-600 dark:text-red-400'
+                      : !isWarming
+                      ? 'text-[#047857] dark:text-emerald-400'
+                      : 'text-[#C2410C] dark:text-amber-400'
+                  }`}
+                >
+                  Vapour T: {vapourTemp} °C
+                </span>
+              </div>
+
+              <svg
+                viewBox="0 0 460 232"
+                className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B]"
+              >
+                <defs>
+                  <clipPath id="distillFlaskClip">
+                    <circle cx="100" cy="146" r="35" />
+                  </clipPath>
+                </defs>
+
+                {/* Distillation Flask (~50% liquid fill clipped to lower semicircle) */}
+                <g clipPath="url(#distillFlaskClip)">
+                  <rect x="64" y="146" width="72" height="38" fill="rgba(29, 78, 216, 0.22)" />
+                  {/* Horizontal Liquid Meniscus */}
+                  <line x1="64" y1="146" x2="136" y2="146" stroke="#1D4ED8" strokeWidth="1.2" opacity="0.65" />
+                  {/* Animated Boiling Bubbles when T_mantle >= 56 °C */}
+                  {!isWarming &&
+                    Array.from({ length: 6 }, (_, idx) => {
+                      const p = (distillPhase * 0.55 + idx * 0.17) % 1;
+                      const bx = 80 + idx * 8 + Math.sin(distillPhase + idx * 2) * 1.6;
+                      const by = 176 - p * 30;
+                      return (
+                        <circle
+                          key={`bb-${idx}`}
+                          cx={bx}
+                          cy={by}
+                          r={1.6 + (idx % 2) * 0.7}
+                          fill="#FFFFFF"
+                          opacity={0.75 * (1 - p * 0.5)}
+                        />
+                      );
+                    })}
+                </g>
+                <circle cx="100" cy="146" r="36" fill="none" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="2" />
+                <rect x="90" y="58" width="20" height="54" fill="none" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="2" />
+                {/* Cork Stopper */}
+                <rect x="88" y="51" width="24" height="8" rx="1" fill="#A8A29E" />
+
+                {/* Rising Vapour Trail up neck toward side-arm */}
+                {!isWarming &&
+                  Array.from({ length: 4 }, (_, idx) => {
+                    const p = (distillPhase * 0.48 + idx * 0.25) % 1;
+                    const vx = 100 + Math.sin(distillPhase * 1.5 + idx * 1.8) * 3.5;
+                    const vy = 142 - p * 56;
+                    return (
+                      <circle
+                        key={`vp-${idx}`}
+                        cx={vx}
+                        cy={vy}
+                        r={2 + p * 1.4}
+                        fill={isOverheating ? '#38BDF8' : '#34D399'}
+                        opacity={0.48 * (1 - p * 0.45)}
+                      />
+                    );
+                  })}
+
+                {/* Thermometer with bulb directly at side-arm junction (100, 80) */}
+                <line x1="100" y1="22" x2="100" y2="79" stroke="#DC2626" strokeWidth="2" />
+                <circle cx="100" cy="80" r="3.6" fill="#DC2626" />
+                {/* Pointer line from label to red bulb */}
+                <text x="72" y="34" textAnchor="end" className="fill-stone-600 dark:fill-stone-300 font-mono text-[8px]">
+                  Bulb at side-arm
+                </text>
+                <polyline
+                  points="75,32 82,32 96,75"
+                  fill="none"
+                  className="stroke-stone-400 dark:stroke-stone-500"
+                  strokeWidth="0.9"
+                  strokeDasharray="2 2"
+                />
+
+                {/* Burner Flame */}
+                <path
+                  d="M89 198 Q100 174 111 198 Z"
+                  fill={heaterTemp > 40 ? (isOverheating ? '#DC2626' : '#EA580C') : '#94A3B8'}
+                  opacity="0.88"
+                />
+
+                {/* Vapor Side Arm */}
+                <line x1="110" y1="80" x2="320" y2="140" className="stroke-stone-700 dark:stroke-stone-300" strokeWidth="4" />
+
+                {/* Liebig Cooling Jacket (aligned cleanly to side-arm angle 15.95°) */}
+                <polygon
+                  points="159.2,82.6 272.7,115.0 266.7,136.2 153.2,103.8"
                   fill="rgba(2, 132, 199, 0.16)"
                   stroke="#0284C7"
                   strokeWidth="1.5"
                 />
-                {/* Water IN (bottom / lower end) */}
-                <line x1="254" y1="97" x2="254" y2="112" stroke="#0284C7" strokeWidth="2" />
-                {/* Water OUT (top / upper end) */}
-                <line x1="162" y1="75" x2="162" y2="60" stroke="#0284C7" strokeWidth="2" />
-              </g>
-              <text x="242" y="140" textAnchor="middle" className="fill-[#0284C7] dark:fill-sky-400 font-mono text-[7.5px]">
-                Cold water IN (bottom)
-              </text>
-              <text x="166" y="54" textAnchor="middle" className="fill-[#0284C7] dark:fill-sky-400 font-mono text-[7.5px]">
-                Warm water OUT (top)
-              </text>
-              {/* Vapor / Condensing droplets */}
-              {heaterTemp >= 56 && (
-                <g>
-                  <circle cx="168" cy="94" r="2.8" fill="#047857" />
-                  <circle cx="215" cy="107" r="2.8" fill="#047857" />
-                  <circle cx="264" cy="121" r="2.8" fill="#047857" />
-                  <circle cx="312" cy="147" r="3.4" fill="#047857" />
-                </g>
-              )}
-              {/* Receiving Conical Flask */}
-              <path
-                d="M300 138 L283 185 L343 185 L326 138"
-                fill="none"
-                className="stroke-stone-700 dark:stroke-stone-300"
-                strokeWidth="2"
-              />
-              {/* Distillate liquid level */}
-              {acetoneDistilledPct > 0 && (
-                <polygon
-                  points={`291,${183 - acetoneDistilledPct * 0.25} 335,${183 - acetoneDistilledPct * 0.25} 341,184 285,184`}
-                  fill="rgba(4, 120, 87, 0.35)"
+
+                {/* Upper Nozzle: Warm Water OUT (top) */}
+                <line x1="171" y1="86" x2="171" y2="66" stroke="#0284C7" strokeWidth="2" />
+                <polygon points="171,61 167.5,68 174.5,68" fill="#0284C7" />
+                <text x="171" y="54" textAnchor="middle" className="fill-[#0284C7] dark:fill-sky-400 font-mono text-[8px] font-medium">
+                  Warm water OUT (top)
+                </text>
+
+                {/* Lower Nozzle: Cold Water IN (bottom) — arrow up into jacket, label cleanly lower/left */}
+                <line x1="255" y1="133" x2="255" y2="152" stroke="#0284C7" strokeWidth="2" />
+                <polygon points="255,134 251.5,141 258.5,141" fill="#0284C7" />
+                <text x="236" y="170" textAnchor="middle" className="fill-[#0284C7] dark:fill-sky-400 font-mono text-[8px] font-medium">
+                  Cold water IN (bottom)
+                </text>
+
+                {/* Subtle counter-current coolant arrow inside jacket */}
+                <text x="213" y="114" textAnchor="middle" transform="rotate(15.95 213 114)" className="fill-[#0284C7] dark:fill-sky-300 font-mono text-[7.5px]" opacity="0.75">
+                  ← coolant
+                </text>
+
+                {/* Condensing droplets along tube & dripping into receiver */}
+                {!isWarming && (
+                  <g>
+                    <circle cx={dropX} cy={dropY} r="2.8" fill={dropletColor} />
+                    <circle cx="212" cy="109.1" r="2.4" fill={dropletColor} opacity="0.65" />
+                    <circle cx="334" cy={dripY} r="3" fill={dropletColor} opacity="0.9" />
+                  </g>
+                )}
+
+                {/* Receiving Conical Flask */}
+                <path
+                  d="M321 142 L303 192 L365 192 L347 142"
+                  fill="none"
+                  className="stroke-stone-700 dark:stroke-stone-300"
+                  strokeWidth="2"
                 />
-              )}
-              <text x="95" y="207" textAnchor="middle" className="fill-stone-600 dark:fill-stone-300 font-mono text-[9px]">
-                Acetone + Water Mixture
-              </text>
-              <text x="313" y="207" textAnchor="middle" className="fill-[#047857] dark:fill-emerald-400 font-mono text-[9px] font-bold">
-                Pure Acetone ({acetoneDistilledPct}%)
-              </text>
-            </svg>
+                {/* Distillate liquid level */}
+                {acetoneDistilledPct > 0 && (
+                  <polygon
+                    points={`${319 - acetoneDistilledPct * 0.14},${distillateFillTop} ${349 + acetoneDistilledPct * 0.14},${distillateFillTop} 363,191 305,191`}
+                    fill={distillateColor}
+                  />
+                )}
 
-            <div className="mt-4">
-              <label className="flex justify-between text-xs font-mono mb-1">
-                <span>Heating Mantle Temperature:</span>
-                <span>{heaterTemp} °C</span>
-              </label>
-              <input
-                type="range"
-                min={25}
-                max={105}
-                value={heaterTemp}
-                onChange={(e) => setHeaterTemp(parseInt(e.target.value, 10))}
-                className="w-full accent-[#C2410C]"
-              />
+                <text x="100" y="216" textAnchor="middle" className="fill-stone-600 dark:fill-stone-300 font-mono text-[9px]">
+                  Acetone + Water Mixture
+                </text>
+                <text
+                  x="334"
+                  y="216"
+                  textAnchor="middle"
+                  className={`font-mono text-[9px] font-bold ${
+                    isOverheating
+                      ? 'fill-[#0284C7] dark:fill-sky-400'
+                      : 'fill-[#047857] dark:fill-emerald-400'
+                  }`}
+                >
+                  {isOverheating ? `Mixed Distillate (${acetoneDistilledPct}%)` : `Pure Acetone (${acetoneDistilledPct}%)`}
+                </text>
+              </svg>
+
+              <div className="mt-4">
+                <label className="flex items-center justify-between gap-2 text-xs font-mono mb-1">
+                  <span>Heating Mantle Temperature (T<sub>mantle</sub>):</span>
+                  <span className="font-semibold tabular-nums whitespace-nowrap">{heaterTemp} °C</span>
+                </label>
+                <input
+                  type="range"
+                  min={25}
+                  max={110}
+                  value={heaterTemp}
+                  onChange={(e) => setHeaterTemp(parseInt(e.target.value, 10))}
+                  className="w-full accent-[#C2410C]"
+                />
+                <div className="flex justify-between text-[10px] font-mono text-stone-500 mt-0.5 tabular-nums">
+                  <span>25 °C</span>
+                  <span>56 °C (Acetone b.p.)</span>
+                  <span>95 °C (Overheat)</span>
+                  <span>110 °C</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-6 space-y-4">
+              <div className="text-xs font-mono uppercase tracking-widest text-stone-500">
+                THERMAL PHASE STATUS
+              </div>
+              <h4 className="text-xl font-display font-semibold">
+                {isWarming
+                  ? 'Warming Miscible Mixture (No Vaporization)'
+                  : !isOverheating
+                  ? 'Acetone Boiling Plateau (Vapour at 56 °C)'
+                  : 'Warning: Overheating — Water Co-Vaporising'}
+              </h4>
+              <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                {isWarming
+                  ? 'Both acetone (b.p. 56 °C) and water (b.p. 100 °C) remain liquid. Raise the mantle temperature to 56 °C to start distillation.'
+                  : !isOverheating
+                  ? 'The side-arm thermometer holds steady at 56 °C while pure acetone vaporises, condenses in the cold-water Liebig jacket, and collects cleanly while water remains in the flask.'
+                  : 'Above 95 °C mantle heat, vapour temperature climbs toward 100 °C as water starts co-vaporising with acetone. Keep mantle near 60–75 °C for a pure distillate.'}
+              </p>
+
+              {/* Compact 2-Row Live Telemetry Mini-Card */}
+              <dl className="divide-y divide-[#E7E4DF] dark:divide-[#2E323B] border border-[#E7E4DF] dark:border-[#2E323B] bg-[#FBF9F6] dark:bg-[#121316] text-xs font-mono">
+                <div className="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                  <dt className="text-stone-500">Vapour Thermometer</dt>
+                  <dd className="text-right font-semibold tabular-nums whitespace-nowrap">
+                    {vapourTemp} °C{' '}
+                    <span className="font-normal text-stone-500">
+                      ({isWarming ? 'warming' : !isOverheating ? 'plateau' : 'climbing'})
+                    </span>
+                  </dd>
+                </div>
+                <div className="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                  <dt className="text-stone-500">Distillate Purity</dt>
+                  <dd
+                    className={`text-right font-semibold whitespace-nowrap ${
+                      isWarming
+                        ? 'text-stone-500'
+                        : !isOverheating
+                        ? 'text-[#047857] dark:text-emerald-400'
+                        : 'text-red-600 dark:text-red-400'
+                    }`}
+                  >
+                    {isWarming ? '— (None yet)' : !isOverheating ? 'Pure Acetone' : 'Acetone + Water'}
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="pt-3 border-t border-[#E7E4DF] dark:border-[#2E323B] text-xs font-mono text-stone-500">
+                Boiling Point Gap: ΔT<sub>b</sub> = 100 °C − 56 °C = 44 °C (&gt; 25 °C criterion for Simple Distillation).
+              </div>
             </div>
           </div>
-
-          <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-6 space-y-4">
-            <div className="text-xs font-mono uppercase tracking-widest text-stone-500">
-              THERMAL PHASE STATUS
-            </div>
-            <h4 className="text-xl font-display font-semibold">
-              {heaterTemp < 56
-                ? 'Warming Miscible Mixture (No Vaporization)'
-                : !waterBoiling
-                ? 'Selective Vaporisation of Acetone (56 °C)'
-                : 'Warning: Water Also Boiling (≥ 100 °C)'}
-            </h4>
-            <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-              {heaterTemp < 56
-                ? 'Both acetone (b.p. 56 °C) and water (b.p. 100 °C) remain in the liquid phase. Increase heat to 56 °C to initiate distillation.'
-                : !waterBoiling
-                ? 'Acetone vaporises cleanly, enters the cold-water-jacketed Liebig condenser, and collects as pure liquid acetone while water stays in the flask.'
-                : 'At 100 °C, water begins boiling alongside any remaining acetone, contaminating the distillate. Hold temperature between 56 °C and 65 °C.'}
-            </p>
-            <div className="pt-3 border-t border-[#E7E4DF] dark:border-[#2E323B] text-xs font-mono text-stone-500">
-              Boiling Point Gap: ΔT<sub>b</sub> = 100 °C − 56 °C = 44 °C (&gt; 25 °C criterion for Simple Distillation).
-            </div>
-          </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* TAB 3: PAPER CHROMATOGRAPHY */}
-      {labTab === 'chromatography' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-6">
-            <div className="flex items-center justify-between mb-3 text-xs font-mono">
-              <span className="uppercase tracking-widest text-stone-500">
-                ASCENDING PAPER CHROMATOGRAM (BLACK INK RESOLUTION)
-              </span>
-              <span className="font-semibold text-[#1D4ED8] tabular-nums">
-                Solvent Front: {frontCm.toFixed(1)} cm
-              </span>
-            </div>
+      {labTab === 'chromatography' && (() => {
+        const baselineY = 234;
+        const pxPerCm = 17;
+        const frontY = baselineY - frontCm * pxPerCm;
+        const yellowY = baselineY - yellowCm * pxPerCm;
+        const cyanY = baselineY - cyanCm * pxPerCm;
+        const magentaY = baselineY - magentaCm * pxPerCm;
 
-            <svg
-              viewBox="0 0 380 215"
-              className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B]"
-            >
-              {/* Glass Jar */}
-              <rect x="115" y="18" width="150" height="182" fill="none" stroke="#78716C" strokeWidth="2" />
-              {/* Mobile Phase Solvent Pool at bottom */}
-              <rect x="116" y="178" width="148" height="21" fill="rgba(2, 132, 199, 0.2)" />
-              {/* Filter Paper Strip */}
-              <rect x="155" y="26" width="70" height="162" fill="#FBF9F6" stroke="#A8A29E" />
-              {/* Pencil Baseline */}
-              <line x1="155" y1="166" x2="225" y2="166" stroke="#57534E" strokeDasharray="3 2" />
-              <text x="108" y="169" textAnchor="end" className="fill-stone-500 font-mono text-[9px]">
-                Pencil Line (0 cm)
-              </text>
+        // Enforce minimal vertical separation on right-hand text labels at very low solvent runs
+        const yellowLabelY = Math.min(yellowY, baselineY - 30);
+        const cyanLabelY = Math.max(yellowLabelY + 14, Math.min(cyanY, baselineY - 16));
+        const magentaLabelY = Math.max(cyanLabelY + 14, magentaY);
 
-              {/* Rising Solvent Front */}
-              <line
-                x1="155"
-                y1={166 - frontCm * 12}
-                x2="225"
-                y2={166 - frontCm * 12}
-                stroke="#0284C7"
-                strokeWidth="1.5"
-                strokeDasharray="4 2"
-              />
-              <text
-                x="108"
-                y={169 - frontCm * 12}
-                textAnchor="end"
-                className="fill-[#0284C7] dark:fill-sky-400 font-mono text-[8.5px]"
+        return (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-7 bg-[#F4F1EA] dark:bg-[#17191E] border border-[#E7E4DF] dark:border-[#2A2D34] p-6">
+              <div className="flex items-center justify-between gap-3 mb-3 text-xs font-mono">
+                <span className="uppercase tracking-wider text-stone-500 truncate">
+                  ASCENDING PAPER CHROMATOGRAM (BLACK INK)
+                </span>
+                <span className="font-semibold text-[#1D4ED8] dark:text-[#60A5FA] tabular-nums whitespace-nowrap shrink-0">
+                  Solvent Front: {frontCm.toFixed(1)} cm
+                </span>
+              </div>
+
+              <svg
+                viewBox="0 0 540 310"
+                className="w-full h-auto bg-white dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B]"
               >
-                Solvent Front ({frontCm.toFixed(1)} cm)
-              </text>
+                {/* Glass Lid Label */}
+                <text x="255" y="16" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[9px]">
+                  Glass lid (keeps vapour saturated)
+                </text>
+                {/* Glass Lid / Cover Plate */}
+                <rect x="172" y="23" width="166" height="8" rx="1.5" fill="rgba(148, 163, 184, 0.25)" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="1.4" />
 
-              {/* Three Resolved Pigment Spots */}
-              <circle cx="190" cy={166 - yellowCm * 12} r="7" fill="#EAB308" opacity="0.9" />
-              <circle cx="190" cy={166 - cyanCm * 12} r="7" fill="#0284C7" opacity="0.9" />
-              <circle cx="190" cy={166 - magentaCm * 12} r="7" fill="#DB2777" opacity="0.9" />
+                {/* Glass Jar (centered cleanly x=180..330) */}
+                <rect x="180" y="31" width="150" height="245" fill="none" className="stroke-stone-600 dark:stroke-stone-400" strokeWidth="2" />
 
-              {/* Labels on Right */}
-              <text x="275" y={170 - yellowCm * 12} className="fill-amber-600 font-mono text-[10px]">
-                Yellow (R<tspan dy="2" fontSize="7">f</tspan><tspan dy="-2"> = 0.82)</tspan>
-              </text>
-              <text x="275" y={170 - cyanCm * 12} className="fill-[#0284C7] font-mono text-[10px]">
-                Cyan (R<tspan dy="2" fontSize="7">f</tspan><tspan dy="-2"> = 0.54)</tspan>
-              </text>
-              <text x="275" y={170 - magentaCm * 12} className="fill-[#DB2777] font-mono text-[10px]">
-                Magenta (R<tspan dy="2" fontSize="7">f</tspan><tspan dy="-2"> = 0.28)</tspan>
-              </text>
-            </svg>
+                {/* Mobile Phase Solvent Pool at bottom */}
+                <rect x="181" y="250" width="148" height="25" fill="rgba(2, 132, 199, 0.2)" />
+                <line x1="181" y1="250" x2="329" y2="250" stroke="#0284C7" strokeWidth="1" opacity="0.55" />
 
-            <div className="mt-4">
-              <label className="flex justify-between text-xs font-mono mb-1">
-                <span>Capillary Ascent Progress:</span>
-                <span>{solventRun}% ({frontCm.toFixed(1)} cm)</span>
-              </label>
-              <input
-                type="range"
-                min={10}
-                max={100}
-                value={solventRun}
-                onChange={(e) => setSolventRun(parseInt(e.target.value, 10))}
-                className="w-full accent-[#1D4ED8]"
-              />
+                {/* Horizontal Glass Rod / Suspension Clip */}
+                <line x1="184" y1="43" x2="326" y2="43" className="stroke-stone-500 dark:stroke-stone-400" strokeWidth="2.5" />
+                <rect x="249" y="38" width="12" height="11" rx="1" fill="#57534E" />
+
+                {/* Filter Paper Strip */}
+                <rect x="216" y="47" width="78" height="217" fill="#FBF9F6" stroke="#A8A29E" strokeWidth="1.2" />
+
+                {/* Vertical 0–10 cm Ruler Scale along left edge of paper strip (0 cm = Pencil Baseline) */}
+                {Array.from({ length: 11 }, (_, cm) => {
+                  const ty = baselineY - cm * pxPerCm;
+                  const major = cm % 2 === 0;
+                  return (
+                    <g key={`cm-${cm}`}>
+                      <line
+                        x1={major ? 210 : 213}
+                        y1={ty}
+                        x2={216}
+                        y2={ty}
+                        className="stroke-stone-500 dark:stroke-stone-400"
+                        strokeWidth={major ? 1.1 : 0.8}
+                      />
+                      {major && (
+                        <text
+                          x="206"
+                          y={ty + 3}
+                          textAnchor="end"
+                          className="fill-stone-500 dark:fill-stone-400 font-mono text-[8px] tabular-nums"
+                        >
+                          {cm}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+
+                {/* Pencil Baseline (0 cm) */}
+                <line x1="216" y1={baselineY} x2="294" y2={baselineY} stroke="#57534E" strokeWidth="1.2" strokeDasharray="3 2" />
+                <line x1="172" y1={baselineY} x2="191" y2={baselineY} stroke="#78716C" strokeWidth="0.9" strokeDasharray="2 2" />
+                <text x="166" y={baselineY + 3.5} textAnchor="end" className="fill-stone-600 dark:fill-stone-300 font-mono text-[10px]">
+                  Pencil Line (0 cm)
+                </text>
+
+                {/* Solvent Pool Label */}
+                <text x="166" y="265" textAnchor="end" className="fill-[#0284C7] dark:fill-sky-400 font-mono text-[9.5px]">
+                  Solvent (mobile phase)
+                </text>
+
+                {/* Rising Solvent Front */}
+                <line
+                  x1="216"
+                  y1={frontY}
+                  x2="294"
+                  y2={frontY}
+                  stroke="#0284C7"
+                  strokeWidth="1.7"
+                  strokeDasharray="4 2"
+                />
+                <line x1="172" y1={frontY} x2="191" y2={frontY} stroke="#0284C7" strokeWidth="0.9" strokeDasharray="2 2" opacity="0.7" />
+                <text
+                  x="166"
+                  y={frontY + 3.5}
+                  textAnchor="end"
+                  className="fill-[#0284C7] dark:fill-sky-400 font-mono text-[10px] font-medium"
+                >
+                  Solvent Front ({frontCm.toFixed(1)} cm)
+                </text>
+
+                {/* Subtle dotted horizontal guides from spots to right-side labels */}
+                <polyline
+                  points={`263,${yellowY} 342,${yellowLabelY}`}
+                  fill="none"
+                  stroke="#D97706"
+                  strokeWidth="0.9"
+                  strokeDasharray="2 2"
+                  opacity="0.7"
+                />
+                <polyline
+                  points={`263,${cyanY} 342,${cyanLabelY}`}
+                  fill="none"
+                  stroke="#0284C7"
+                  strokeWidth="0.9"
+                  strokeDasharray="2 2"
+                  opacity="0.7"
+                />
+                <polyline
+                  points={`263,${magentaY} 342,${magentaLabelY}`}
+                  fill="none"
+                  stroke="#DB2777"
+                  strokeWidth="0.9"
+                  strokeDasharray="2 2"
+                  opacity="0.7"
+                />
+
+                {/* Three Resolved Pigment Spots */}
+                <circle cx="255" cy={yellowY} r="7.5" fill="#EAB308" opacity="0.92" />
+                <circle cx="255" cy={cyanY} r="7.5" fill="#0284C7" opacity="0.92" />
+                <circle cx="255" cy={magentaY} r="7.5" fill="#DB2777" opacity="0.92" />
+
+                {/* Right-side Labels (generous margin x >= 348) */}
+                <text x="348" y={yellowLabelY + 3.5} textAnchor="start" className="fill-amber-600 dark:fill-amber-400 font-mono text-[11px] font-medium">
+                  Yellow (R<tspan baselineShift="sub" fontSize="8">f</tspan> = 0.82)
+                </text>
+                <text x="348" y={cyanLabelY + 3.5} textAnchor="start" className="fill-[#0284C7] dark:fill-sky-400 font-mono text-[11px] font-medium">
+                  Cyan (R<tspan baselineShift="sub" fontSize="8">f</tspan> = 0.54)
+                </text>
+                <text x="348" y={magentaLabelY + 3.5} textAnchor="start" className="fill-[#DB2777] dark:fill-pink-400 font-mono text-[11px] font-medium">
+                  Magenta (R<tspan baselineShift="sub" fontSize="8">f</tspan> = 0.28)
+                </text>
+
+                <text x="255" y="297" textAnchor="middle" className="fill-stone-500 dark:fill-stone-400 font-mono text-[9.5px]">
+                  Mobile phase ascends by capillary action (0 cm = pencil baseline)
+                </text>
+              </svg>
+
+              <div className="mt-4">
+                <label className="flex items-center justify-between gap-2 text-xs font-mono mb-1">
+                  <span>Capillary Ascent Progress:</span>
+                  <span className="tabular-nums whitespace-nowrap">{solventRun}% ({frontCm.toFixed(1)} cm)</span>
+                </label>
+                <input
+                  type="range"
+                  min={10}
+                  max={100}
+                  value={solventRun}
+                  onChange={(e) => setSolventRun(parseInt(e.target.value, 10))}
+                  className="w-full accent-[#1D4ED8]"
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-6 flex flex-col justify-between">
-            <div>
+            <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1B1D22] border border-[#E7E4DF] dark:border-[#2A2D34] p-6 space-y-4">
               <div className="text-xs font-mono uppercase tracking-widest text-stone-500">
                 RETENTION FACTOR CALCULATOR
               </div>
-              <dl className="mt-4 divide-y divide-[#E7E4DF] dark:divide-[#2E323B] border-y border-[#E7E4DF] dark:border-[#2E323B] text-xs font-mono">
-                <div className="py-2.5 flex justify-between">
+              <dl className="divide-y divide-[#E7E4DF] dark:divide-[#2E323B] border-y border-[#E7E4DF] dark:border-[#2E323B] text-xs font-mono">
+                <div className="py-2.5 flex items-center justify-between gap-3">
                   <dt className="text-stone-500">Solvent Front (d<sub>f</sub>)</dt>
-                  <dd className="tabular-nums font-semibold">{frontCm.toFixed(1)} cm</dd>
+                  <dd className="tabular-nums font-semibold whitespace-nowrap">{frontCm.toFixed(1)} cm</dd>
                 </div>
-                <div className="py-2.5 flex justify-between">
-                  <dt className="text-amber-600 font-semibold">Yellow Pigment (d<sub>s</sub>)</dt>
-                  <dd className="tabular-nums">{yellowCm.toFixed(2)} cm → R<sub>f</sub> = 0.82</dd>
+                <div className="py-2.5 flex items-center justify-between gap-3">
+                  <dt className="text-amber-600 dark:text-amber-400 font-semibold">Yellow Pigment (d<sub>s</sub>)</dt>
+                  <dd className="tabular-nums whitespace-nowrap">{yellowCm.toFixed(2)} cm → R<sub>f</sub> = 0.82</dd>
                 </div>
-                <div className="py-2.5 flex justify-between">
-                  <dt className="text-[#0284C7] font-semibold">Cyan Pigment (d<sub>s</sub>)</dt>
-                  <dd className="tabular-nums">{cyanCm.toFixed(2)} cm → R<sub>f</sub> = 0.54</dd>
+                <div className="py-2.5 flex items-center justify-between gap-3">
+                  <dt className="text-[#0284C7] dark:text-sky-400 font-semibold">Cyan Pigment (d<sub>s</sub>)</dt>
+                  <dd className="tabular-nums whitespace-nowrap">{cyanCm.toFixed(2)} cm → R<sub>f</sub> = 0.54</dd>
                 </div>
-                <div className="py-2.5 flex justify-between">
-                  <dt className="text-[#DB2777] font-semibold">Magenta Pigment (d<sub>s</sub>)</dt>
-                  <dd className="tabular-nums">{magentaCm.toFixed(2)} cm → R<sub>f</sub> = 0.28</dd>
+                <div className="py-2.5 flex items-center justify-between gap-3">
+                  <dt className="text-[#DB2777] dark:text-pink-400 font-semibold">Magenta Pigment (d<sub>s</sub>)</dt>
+                  <dd className="tabular-nums whitespace-nowrap">{magentaCm.toFixed(2)} cm → R<sub>f</sub> = 0.28</dd>
                 </div>
               </dl>
-            </div>
-            <div className="pt-3 text-xs text-stone-500">
-              <div className="font-mono text-sm font-semibold text-[#1A1918] dark:text-[#F5F3EF] bg-[#FBF9F6] dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] px-3 py-2">
-                R<sub>f</sub> = d(spot) / d(solvent front) &nbsp;
-                <span className="text-xs font-normal text-stone-500">(0 &lt; R<sub>f</sub> &lt; 1)</span>
+
+              <div className="space-y-3 text-xs text-stone-600 dark:text-stone-300">
+                <div className="font-mono text-sm font-semibold text-[#1A1918] dark:text-[#F5F3EF] bg-[#FBF9F6] dark:bg-[#121316] border border-[#E7E4DF] dark:border-[#2E323B] px-3 py-2">
+                  R<sub>f</sub> = d(spot) / d(solvent front) &nbsp;
+                  <span className="text-xs font-normal text-stone-500">(0 &lt; R<sub>f</sub> &lt; 1)</span>
+                </div>
+                <div className="p-2.5 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-amber-900 dark:text-amber-200">
+                  <strong className="font-mono text-[11px] uppercase tracking-wider">NCERT Exam Note: </strong>
+                  Why pencil, not pen? Graphite is insoluble in the solvent; ink would dissolve and interfere with separation.
+                </div>
+                <p className="text-stone-500">
+                  Higher R<sub>f</sub> indicates stronger solubility in the ascending mobile solvent; lower R<sub>f</sub> indicates stronger adsorption to stationary cellulose paper.
+                </p>
               </div>
-              <p className="mt-2">
-                Higher R<sub>f</sub> indicates stronger solubility in the ascending mobile solvent; lower R<sub>f</sub> indicates stronger adsorption to stationary cellulose paper.
-              </p>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 };
