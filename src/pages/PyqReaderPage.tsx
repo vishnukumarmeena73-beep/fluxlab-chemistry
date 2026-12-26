@@ -1,22 +1,19 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import katex from 'katex';
 import {
   ArrowLeft,
   BookOpen,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  KeyRound,
+  FileText,
   ListChecks,
   Lock,
   RotateCcw,
   Shuffle,
   XCircle,
-  ZoomIn,
-  ZoomOut,
 } from 'lucide-react';
 import { CHEM_PYQ_CATALOG, assetUrl } from '../data/pyqBankCatalog';
+import { PyqBookViewer } from '../components/PyqBookViewer';
 
 interface PyqQuizTable {
   headers: string[];
@@ -52,7 +49,6 @@ interface PyqQuizFile {
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
-const ZOOM_LEVELS = [75, 100, 125, 150];
 const quizCache = new Map<string, PyqQuizFile>();
 
 function escapeHtml(raw: string): string {
@@ -150,12 +146,6 @@ export const PyqReaderPage: React.FC = () => {
   const activeTab: 'bank' | 'quiz' =
     searchParams.get('tab') === 'quiz' ? 'quiz' : 'bank';
 
-  // Read-only viewer state
-  const [zoom, setZoom] = useState<number>(100);
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const pageRefs = useRef<Map<number, HTMLDivElement>>(new Map());
-  const observerPausedUntilRef = useRef<number>(0);
-
   // Quiz state
   const [quizData, setQuizData] = useState<PyqQuizFile | null>(null);
   const [quizLoading, setQuizLoading] = useState<boolean>(false);
@@ -168,8 +158,6 @@ export const PyqReaderPage: React.FC = () => {
 
   // Reset chapter-scoped state when switching slugs
   useEffect(() => {
-    setCurrentPage(1);
-    setZoom(100);
     setTypeFilter('all');
     setTopicFilter('all');
     setShuffled(false);
@@ -229,72 +217,6 @@ export const PyqReaderPage: React.FC = () => {
       void loadQuiz();
     }
   }, [activeTab, chapter, loadQuiz]);
-
-  // Smooth jump to a specific page in Read-Only viewer
-  const jumpToPage = useCallback(
-    (pageNum: number) => {
-      if (!chapter) return;
-      const clamped = Math.max(1, Math.min(chapter.pageCount, pageNum));
-      setCurrentPage(clamped);
-      observerPausedUntilRef.current = Date.now() + 900;
-      const node = pageRefs.current.get(clamped);
-      if (node) {
-        node.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    },
-    [chapter]
-  );
-
-  // Track visible page via IntersectionObserver
-  useEffect(() => {
-    if (activeTab !== 'bank' || !chapter) return;
-    const ratios = new Map<number, number>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (Date.now() < observerPausedUntilRef.current) return;
-        for (const entry of entries) {
-          const num = Number((entry.target as HTMLElement).dataset.pageNum);
-          if (!Number.isNaN(num)) {
-            ratios.set(num, entry.intersectionRatio);
-          }
-        }
-        let bestPage = 0;
-        let bestRatio = 0;
-        ratios.forEach((ratio, num) => {
-          if (ratio > bestRatio) {
-            bestRatio = ratio;
-            bestPage = num;
-          }
-        });
-        if (bestPage > 0 && bestRatio > 0.12) {
-          setCurrentPage(bestPage);
-        }
-      },
-      { threshold: [0.15, 0.35, 0.6, 0.85] }
-    );
-
-    pageRefs.current.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [activeTab, chapter]);
-
-  // Keyboard navigation in Read-Only viewer
-  useEffect(() => {
-    if (activeTab !== 'bank' || !chapter) return;
-    const handleKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const tag = target?.tagName;
-      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || target?.isContentEditable) {
-        return;
-      }
-      if (e.key === 'ArrowRight' && currentPage < chapter.pageCount) {
-        jumpToPage(currentPage + 1);
-      } else if (e.key === 'ArrowLeft' && currentPage > 1) {
-        jumpToPage(currentPage - 1);
-      }
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [activeTab, chapter, currentPage, jumpToPage]);
 
   // Topic list & filtered quiz questions
   const topicOptions = useMemo(() => {
@@ -369,16 +291,11 @@ export const PyqReaderPage: React.FC = () => {
     );
   }
 
-  const pageNumbers = Array.from({ length: chapter.pageCount }, (_, i) => i + 1);
-
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Inline print guardrail keeping read-only pages hidden without editing global CSS */}
-      <style>{`@media print { .pyq-readonly-container { display: none !important; } }`}</style>
-
       {/* Sticky Top Control Header */}
       <div className="no-print sticky top-14 lg:top-16 z-20 border-b border-[#E5E0D8] dark:border-[#2A2D34] bg-[#FAF8F6]/96 dark:bg-[#121316]/96 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
             {/* Back + Title */}
             <div className="flex items-center gap-2.5 min-w-0">
@@ -400,201 +317,61 @@ export const PyqReaderPage: React.FC = () => {
               </span>
             </div>
 
-            {/* 2-Tab Switcher */}
-            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#EFEBE4] dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] self-start md:self-auto shrink-0">
+            {/* Right: Teaser Pill + 2-Tab Switcher */}
+            <div className="flex flex-wrap items-center gap-2 self-start md:self-auto shrink-0">
               <button
                 type="button"
-                onClick={() => setActiveTab('bank')}
-                className={`min-h-[34px] px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
-                  activeTab === 'bank'
-                    ? 'bg-[#1A1918] text-[#FAF8F6] dark:bg-[#F5F3EF] dark:text-[#121316]'
-                    : 'text-stone-600 dark:text-stone-300 hover:text-[#1A1918] dark:hover:text-white'
-                }`}
+                disabled
+                aria-disabled="true"
+                title="Printable PDF download access is coming in Phase 3"
+                className="min-h-[36px] px-3 py-1.5 rounded-full bg-[#F4F1EA]/85 dark:bg-[#1B1D22] border border-dashed border-stone-300 dark:border-slate-700 text-[11px] font-sans font-medium text-stone-500 dark:text-stone-400 inline-flex items-center gap-1.5 cursor-not-allowed whitespace-nowrap"
               >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Read-Only PYQ Bank</span>
+                <FileText className="w-3.5 h-3.5 shrink-0" />
+                <span>Printable PDF Coming Soon</span>
+                <Lock className="w-3 h-3 shrink-0 opacity-75" />
               </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('quiz')}
-                className={`min-h-[34px] px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
-                  activeTab === 'quiz'
-                    ? 'bg-[#047857] text-white dark:bg-emerald-500 dark:text-[#121316]'
-                    : 'text-stone-600 dark:text-stone-300 hover:text-[#047857] dark:hover:text-emerald-300'
-                }`}
-              >
-                <ListChecks className="w-3.5 h-3.5" />
-                <span>Interactive Quiz ({chapter.quizCount} Qs)</span>
-              </button>
+
+              <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#EFEBE4] dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] max-w-full overflow-x-auto no-scrollbar shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('bank')}
+                  className={`min-h-[34px] px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                    activeTab === 'bank'
+                      ? 'bg-[#1A1918] text-[#FAF8F6] dark:bg-[#F5F3EF] dark:text-[#121316]'
+                      : 'text-stone-600 dark:text-stone-300 hover:text-[#1A1918] dark:hover:text-white'
+                  }`}
+                >
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                  <span>Read-Only PYQ Bank</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('quiz')}
+                  className={`min-h-[34px] px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+                    activeTab === 'quiz'
+                      ? 'bg-[#047857] text-white dark:bg-emerald-500 dark:text-[#121316]'
+                      : 'text-stone-600 dark:text-stone-300 hover:text-[#047857] dark:hover:text-emerald-300'
+                  }`}
+                >
+                  <ListChecks className="w-3.5 h-3.5 shrink-0" />
+                  <span>Interactive Quiz ({chapter.quizCount} Qs)</span>
+                </button>
+              </div>
             </div>
           </div>
-
-          {/* Read-Only Viewer Controls Row */}
-          {activeTab === 'bank' && (
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E5E0D8]/80 dark:border-[#2A2D34]">
-              {/* Prev / Page Jump / Next */}
-              <div className="flex flex-wrap items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => jumpToPage(currentPage - 1)}
-                  disabled={currentPage <= 1}
-                  aria-label="Previous page"
-                  className="min-h-[34px] px-2.5 rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-sans disabled:opacity-40 hover:border-stone-400 inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <ChevronLeft className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Prev</span>
-                </button>
-                <label className="inline-flex items-center gap-1.5 text-xs font-sans text-stone-600 dark:text-stone-300">
-                  <span className="sr-only">Jump to page</span>
-                  <select
-                    value={currentPage}
-                    onChange={(e) => jumpToPage(Number(e.target.value))}
-                    className="min-h-[34px] px-2.5 rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-sans font-semibold text-[#1A1918] dark:text-[#F5F3EF] tabular-nums cursor-pointer"
-                  >
-                    {pageNumbers.map((n) => (
-                      <option key={n} value={n}>
-                        Page {n}
-                        {n === chapter.pageCount ? ' (Answer Key)' : ''}
-                      </option>
-                    ))}
-                  </select>
-                  <span className="tabular-nums text-stone-500 dark:text-stone-400">
-                    / {chapter.pageCount}
-                  </span>
-                </label>
-                <button
-                  type="button"
-                  onClick={() => jumpToPage(currentPage + 1)}
-                  disabled={currentPage >= chapter.pageCount}
-                  aria-label="Next page"
-                  className="min-h-[34px] px-2.5 rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-sans disabled:opacity-40 hover:border-stone-400 inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <span className="hidden sm:inline">Next</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => jumpToPage(chapter.pageCount)}
-                  className="min-h-[34px] px-3 rounded-full bg-[#FFFBEB] dark:bg-[#211A10] border border-[#FDE68A] dark:border-[#5C441A] text-[#B45309] dark:text-amber-300 text-xs font-sans font-semibold inline-flex items-center gap-1.5 hover:border-amber-500 transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  <KeyRound className="w-3.5 h-3.5" />
-                  <span>Jump to Answer Key</span>
-                </button>
-              </div>
-
-              {/* Zoom Controls */}
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => setZoom((z) => Math.max(75, z - 25))}
-                  disabled={zoom <= 75}
-                  aria-label="Zoom out"
-                  className="min-h-[34px] min-w-[34px] rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] flex items-center justify-center disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <ZoomOut className="w-3.5 h-3.5" />
-                </button>
-                <div className="hidden sm:inline-flex items-center rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] p-0.5">
-                  {ZOOM_LEVELS.map((lvl) => (
-                    <button
-                      key={lvl}
-                      type="button"
-                      onClick={() => setZoom(lvl)}
-                      className={`px-2 py-1 rounded-full text-[11px] font-sans tabular-nums cursor-pointer transition-colors ${
-                        zoom === lvl
-                          ? 'bg-[#1D4ED8] text-white dark:bg-[#60A5FA] dark:text-[#121316] font-semibold'
-                          : 'text-stone-600 dark:text-stone-300 hover:text-[#1A1918] dark:hover:text-white'
-                      }`}
-                    >
-                      {lvl}%
-                    </button>
-                  ))}
-                </div>
-                <span className="sm:hidden px-2 text-xs font-sans font-semibold tabular-nums text-stone-700 dark:text-stone-200">
-                  {zoom}%
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setZoom((z) => Math.min(150, z + 25))}
-                  disabled={zoom >= 150}
-                  aria-label="Zoom in"
-                  className="min-h-[34px] min-w-[34px] rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] flex items-center justify-center disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <ZoomIn className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          )}
         </div>
       </div>
 
-      {/* TAB 1: PROTECTED READ-ONLY WEBP VIEWER */}
+      {/* TAB 1: BOOK-STYLE PROTECTED READ-ONLY WEBP VIEWER */}
       {activeTab === 'bank' && (
-        <main
-          className="pyq-readonly-container flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-5 pb-24 lg:pb-16 select-none"
-          onContextMenu={(e) => e.preventDefault()}
-        >
-          {/* Subtle Notice Bar */}
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[11px] font-sans text-stone-500 dark:text-stone-400">
-            <span className="inline-flex items-center gap-1.5">
-              <Lock className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
-              <span>
-                Read-only viewer · {chapter.totalQuestions} questions · {chapter.totalMarks} marks · {chapter.yearRange}
-              </span>
-            </span>
-            <span>Use ← / → arrow keys to flip pages · Answer key on page {chapter.pageCount}</span>
-          </div>
-
-          <div className="w-full overflow-x-auto pb-4">
-            <div
-              className="mx-auto space-y-5 transition-[width] duration-150"
-              style={{
-                width: `${zoom}%`,
-                maxWidth: zoom <= 100 ? '896px' : `${Math.round(896 * (zoom / 100))}px`,
-              }}
-            >
-              {pageNumbers.map((pageNum) => {
-                const padded = String(pageNum).padStart(2, '0');
-                const imgSrc = assetUrl(`pyq-pages/${chapter.id}/page-${padded}.webp`);
-                const isAnswerKey = pageNum === chapter.pageCount;
-                return (
-                  <div
-                    key={pageNum}
-                    id={`pyq-page-${pageNum}`}
-                    data-page-num={pageNum}
-                    ref={(el) => {
-                      if (el) pageRefs.current.set(pageNum, el);
-                      else pageRefs.current.delete(pageNum);
-                    }}
-                    onContextMenu={(e) => e.preventDefault()}
-                    className="relative scroll-mt-44 rounded-xl overflow-hidden bg-white border border-[#D8D2C7] dark:border-[#2E323B] shadow-sm select-none"
-                  >
-                    <img
-                      src={imgSrc}
-                      alt={`${chapter.title} PYQ Bank — Page ${pageNum} of ${chapter.pageCount}`}
-                      loading="lazy"
-                      decoding="async"
-                      draggable={false}
-                      onContextMenu={(e) => e.preventDefault()}
-                      className="w-full h-auto block bg-white pointer-events-none select-none"
-                    />
-                    {/* Transparent Protective Overlay */}
-                    <div
-                      aria-hidden="true"
-                      onContextMenu={(e) => e.preventDefault()}
-                      onDragStart={(e) => e.preventDefault()}
-                      className="absolute inset-0 z-10 select-none bg-transparent"
-                    />
-                    <div className="absolute top-2.5 right-2.5 z-20 px-2.5 py-1 rounded-full bg-[#1A1918]/80 text-[#FAF8F6] text-[10px] font-sans tabular-nums backdrop-blur-sm">
-                      {isAnswerKey
-                        ? `Page ${pageNum} / ${chapter.pageCount} · Answer Key`
-                        : `Page ${pageNum} / ${chapter.pageCount}`}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </main>
+        <PyqBookViewer
+          chapterId={chapter.id}
+          chapterTitle={chapter.title}
+          yearRange={chapter.yearRange}
+          pageCount={chapter.pageCount}
+          totalQuestions={chapter.totalQuestions}
+          totalMarks={chapter.totalMarks}
+        />
       )}
 
       {/* TAB 2: INTERACTIVE OBJECTIVE QUIZ */}
