@@ -1,0 +1,1018 @@
+{
+  "chapterNumber": 10,
+  "slug": "biomolecules",
+  "title": "Biomolecules",
+  "yearRange": "2023–26 & SQPs 2023–27",
+  "totalQuestions": 57,
+  "mcqCount": 39,
+  "arCount": 18,
+  "questions": [
+    {
+      "id": "ch10-q01",
+      "qNo": 1,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "The glycosidic linkage involved in linking the glucose units in amylose part of starch is:",
+      "options": [
+        "C1–C6 α linkage",
+        "C1–C6 β linkage",
+        "C1–C4 α linkage",
+        "C1–C4 β linkage"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/1/1)",
+      "keyNote": "Amylose is a linear polymer of α-D-(+)-glucose units linked by C1–C4 α-glycosidic bonds."
+    },
+    {
+      "id": "ch10-q02",
+      "qNo": 2,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "On hydrolysis, which of the following carbohydrates gives only glucose?",
+      "options": [
+        "Starch",
+        "Fructose",
+        "Lactose",
+        "Sucrose"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/3/1)",
+      "keyNote": "Starch is a homopolysaccharide of α-D-glucose units; sucrose gives glucose + fructose and lactose gives glucose + galactose."
+    },
+    {
+      "id": "ch10-q03",
+      "qNo": 3,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "Which of the following structures represents α-D-glucose?",
+      "options": [
+        "Structure (a)",
+        "Structure (b)",
+        "Structure (c)",
+        "Structure (d)"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/4/1)",
+      "keyNote": "In α-D-(+)-glucopyranose, the anomeric C1 –OH group is downwards (trans to the C5 –CH$_{2}$OH group).",
+      "diagram": "pyq-quiz-diagrams/ch10/fig_2023_56_4_1_q3.webp"
+    },
+    {
+      "id": "ch10-q04",
+      "qNo": 4,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "On hydrolysis, which of the following carbohydrates gives only glucose?",
+      "options": [
+        "Maltose",
+        "Sucrose",
+        "Lactose",
+        "Galactose"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/4/1); 2026 (56/3/1)",
+      "keyNote": "Maltose is composed of two α-D-glucose units joined by a C1–C4 glycosidic linkage."
+    },
+    {
+      "id": "ch10-q05",
+      "qNo": 5,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "Hydrolysis of sucrose is called:",
+      "options": [
+        "inversion",
+        "hydration",
+        "esterification",
+        "saponification"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/5/1)",
+      "keyNote": "Hydrolysis of dextrorotatory sucrose (+66.5°) yields an equimolar laevorotatory mixture (invert sugar)."
+    },
+    {
+      "id": "ch10-q06",
+      "qNo": 6,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "Which functional groups of glucose interact to form cyclic hemiacetal leading to pyranose structure?",
+      "options": [
+        "Aldehyde group and hydroxyl group at C–4",
+        "Aldehyde group and hydroxyl group at C–5",
+        "Ketone group and hydroxyl group at C–4",
+        "Ketone group and hydroxyl group at C–5"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (56/1/1)",
+      "keyNote": "Intramolecular addition of the C5 –OH group to the C1 –CHO group forms the six-membered pyranose ring."
+    },
+    {
+      "id": "ch10-q07",
+      "qNo": 7,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "Which of the following is a polysaccharide?",
+      "options": [
+        "Maltose",
+        "Glucose",
+        "Cellulose",
+        "Sucrose"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56(B)); 2026 (56/5/1)",
+      "keyNote": "Cellulose is a straight-chain polysaccharide of β-D-glucose units."
+    },
+    {
+      "id": "ch10-q08",
+      "qNo": 8,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "Which of the following statements is not true about glucose?",
+      "options": [
+        "It is an aldohexose.",
+        "On heating with HI it forms n-hexane.",
+        "It exists in furanose form.",
+        "It does not give Schiff's test."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/1/1)",
+      "keyNote": "Glucose exists in a six-membered pyranose ring form, not a five-membered furanose form."
+    },
+    {
+      "id": "ch10-q09",
+      "qNo": 9,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "In the Haworth structure of the following carbohydrate, various carbon atoms have been numbered. The anomeric carbon is numbered as:",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/4/1)",
+      "keyNote": "C1 is the hemiacetal (anomeric) carbon in aldopyranoses such as β-D-glucopyranose.",
+      "diagram": "pyq-quiz-diagrams/ch10/fig_2025_56_4_1_q4.webp"
+    },
+    {
+      "id": "ch10-q10",
+      "qNo": 10,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "Pyranose ring of glucose is formed due to the reaction between:",
+      "options": [
+        "C1 and C3",
+        "C1 and C5",
+        "C1 and C4",
+        "C1 and C2"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/6/1)",
+      "keyNote": "Cyclic hemiacetal formation occurs between the C1 aldehydic group and the C5 hydroxyl group."
+    },
+    {
+      "id": "ch10-q11",
+      "qNo": 11,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "In the ring structure of fructose, the anomeric carbon is:",
+      "options": [
+        "C2",
+        "C3",
+        "C4",
+        "C1"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56(B))",
+      "keyNote": "Fructose is a ketohexose; its ketonic carbon C2 forms the cyclic hemiketal with C5 –OH."
+    },
+    {
+      "id": "ch10-q12",
+      "qNo": 12,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "Which of the following reactions is not explained by the open chain structure of glucose?",
+      "options": [
+        "Glucose on prolonged heating with HI forms n-hexane.",
+        "Glucose reacts with hydroxylamine to form an oxime.",
+        "Glucose gets oxidized to gluconic acid on reaction with bromine water.",
+        "Glucose exists in two different crystalline forms, alpha (α) and beta (β)."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/2/1)",
+      "keyNote": "Existence of α- and β-anomers requires the cyclic hemiacetal (pyranose) structure."
+    },
+    {
+      "id": "ch10-q13",
+      "qNo": 13,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "Which of the following statements is not true about glucose?",
+      "options": [
+        "It is an aldohexose.",
+        "It gives 2,4-DNP test.",
+        "It is present in pyranose form.",
+        "On heating with HI it forms n-hexane."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 Comp (56(B)/S)",
+      "keyNote": "Despite having a –CHO group in open-chain form, glucose does not give Schiff's test or 2,4-DNP test."
+    },
+    {
+      "id": "ch10-q14",
+      "qNo": 14,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "Glucose on reaction with Br$_{2}$ water gives:",
+      "options": [
+        "Gluconic acid",
+        "Hexanoic acid",
+        "Saccharic acid",
+        "Glycolic acid"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 Comp (56/S/1)",
+      "keyNote": "Mild oxidation with Br$_{2}$ water selectively oxidizes the –CHO group of glucose to –COOH (gluconic acid)."
+    },
+    {
+      "id": "ch10-q15",
+      "qNo": 15,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "Glucose on reaction with nitric acid gives:",
+      "options": [
+        "Gluconic acid",
+        "Hexanoic acid",
+        "Saccharic acid",
+        "Glycolic acid"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 Comp (56/S/2)",
+      "keyNote": "Conc. HNO$_{3}$ oxidizes both the –CHO group and primary –CH$_{2}$OH group to yield dicarboxylic saccharic acid."
+    },
+    {
+      "id": "ch10-q16",
+      "qNo": 16,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "Glucose on reaction with hydrogen iodide gives:",
+      "options": [
+        "Gluconic acid",
+        "n-Hexane",
+        "Saccharic acid",
+        "Hexanoic acid"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 Comp (56/S/3)",
+      "keyNote": "Prolonged heating of glucose with HI reduces it completely to n-hexane, proving a 6-carbon straight chain."
+    },
+    {
+      "id": "ch10-q17",
+      "qNo": 17,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "Which of the following contains only β-D-glucose as its monosaccharide unit?",
+      "options": [
+        "Sucrose",
+        "Cellulose",
+        "Starch",
+        "Maltose"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2024-25",
+      "keyNote": "Cellulose is a linear polymer of β-D-glucose units linked via C1–C4 β-glycosidic linkages."
+    },
+    {
+      "id": "ch10-q18",
+      "qNo": 18,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "mcq",
+      "question": "Which of the following is laevorotatory in nature?",
+      "options": [
+        "α-D-glucose",
+        "β-D-glucose",
+        "β-D-fructose",
+        "Sucrose"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2025-26",
+      "keyNote": "D-(–)-Fructose is strongly laevorotatory ($[\\alpha]_D$ = –92.4°), whereas D-glucose and sucrose are dextrorotatory."
+    },
+    {
+      "id": "ch10-q19",
+      "qNo": 19,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "assertion-reason",
+      "assertion": "Fructose is a reducing sugar.",
+      "reason": "Fructose does not reduce Fehling's solution and Tollens' reagent.",
+      "question": "Assertion (A): Fructose is a reducing sugar.\nReason (R): Fructose does not reduce Fehling's solution and Tollens' reagent.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/4/1)",
+      "keyNote": "A is true, R is false; fructose reduces both Fehling's solution and Tollens' reagent in alkaline medium."
+    },
+    {
+      "id": "ch10-q20",
+      "qNo": 20,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "assertion-reason",
+      "assertion": "The pentaacetate of glucose does not react with H$_{2}$N–OH.",
+      "reason": "It indicates the presence of free –CHO group in glucose.",
+      "question": "Assertion (A): The pentaacetate of glucose does not react with H$_{2}$N–OH.\nReason (R): It indicates the presence of free –CHO group in glucose.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/1/1)",
+      "keyNote": "A is true, R is false; non-reaction with NH$_{2}$OH indicates the absence of a free –CHO group."
+    },
+    {
+      "id": "ch10-q21",
+      "qNo": 21,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "assertion-reason",
+      "assertion": "Glucose gets oxidized to six carbon gluconic acid on reaction with bromine water.",
+      "reason": "The carbonyl group is absent in the open chain structure of glucose.",
+      "question": "Assertion (A): Glucose gets oxidized to six carbon gluconic acid on reaction with bromine water.\nReason (R): The carbonyl group is absent in the open chain structure of glucose.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/2/1)",
+      "keyNote": "A is true, R is false; open-chain glucose contains an aldehydic carbonyl group at C1."
+    },
+    {
+      "id": "ch10-q22",
+      "qNo": 22,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "assertion-reason",
+      "assertion": "D(+)-Glucose is dextrorotatory in nature.",
+      "reason": "(+) represents dextrorotatory nature and D represents the configuration.",
+      "question": "Assertion (A): D(+)-Glucose is dextrorotatory in nature.\nReason (R): (+) represents dextrorotatory nature and D represents the configuration.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/5/1)",
+      "keyNote": "Both A and R are true and R correctly explains the D(+) notation."
+    },
+    {
+      "id": "ch10-q23",
+      "qNo": 23,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "assertion-reason",
+      "assertion": "D(+)-Glucose is dextrorotatory.",
+      "reason": "Symbol 'D' represents its dextrorotatory nature.",
+      "question": "Assertion (A): D(+)-Glucose is dextrorotatory.\nReason (R): Symbol 'D' represents its dextrorotatory nature.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 Comp (56/C/1)",
+      "keyNote": "A is true, R is false; 'D' denotes relative configuration (to D-glyceraldehyde), while '(+)' denotes dextrorotation."
+    },
+    {
+      "id": "ch10-q24",
+      "qNo": 24,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "assertion-reason",
+      "assertion": "Glucose gets oxidised to six carbon carboxylic acid on reaction with bromine water.",
+      "reason": "Glucose contains a ketonic group.",
+      "question": "Assertion (A): Glucose gets oxidised to six carbon carboxylic acid on reaction with bromine water.\nReason (R): Glucose contains a ketonic group.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 Comp (56/C/3)",
+      "keyNote": "A is true, R is false; glucose contains an aldehydic (–CHO) group, not a ketonic group."
+    },
+    {
+      "id": "ch10-q25",
+      "qNo": 25,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "assertion-reason",
+      "assertion": "Sucrose is a non-reducing sugar.",
+      "reason": "Sucrose has a glycosidic linkage.",
+      "question": "Assertion (A): Sucrose is a non-reducing sugar.\nReason (R): Sucrose has a glycosidic linkage.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 Comp (56/C/B)",
+      "keyNote": "Both A and R are true, but R alone is not the explanation (maltose and lactose also have glycosidic linkages yet are reducing; in sucrose, both C1 of glucose and C2 of fructose are bonded)."
+    },
+    {
+      "id": "ch10-q26",
+      "qNo": 26,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "assertion-reason",
+      "assertion": "Maltose is a reducing sugar.",
+      "reason": "Maltose is composed of two glucose units in which C-1 of one glucose unit is linked to C-4 of another glucose unit.",
+      "question": "Assertion (A): Maltose is a reducing sugar.\nReason (R): Maltose is composed of two glucose units in which C-1 of one glucose unit is linked to C-4 of another glucose unit.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 Comp (56/S/1, 56/S/2)",
+      "keyNote": "Both A and R are true and R explains A, since C1 of the second glucose unit remains free to produce a free –CHO group in solution."
+    },
+    {
+      "id": "ch10-q27",
+      "qNo": 27,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "assertion-reason",
+      "assertion": "Maltose is a non-reducing sugar.",
+      "reason": "Maltose is composed of two glucose units in which C-1 of one glucose unit is linked to C-4 of another glucose unit.",
+      "question": "Assertion (A): Maltose is a non-reducing sugar.\nReason (R): Maltose is composed of two glucose units in which C-1 of one glucose unit is linked to C-4 of another glucose unit.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 Comp (56/S/3)",
+      "keyNote": "A is false (maltose is a reducing sugar), R is true."
+    },
+    {
+      "id": "ch10-q28",
+      "qNo": 28,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "assertion-reason",
+      "assertion": "Sucrose is a non-reducing sugar.",
+      "reason": "A free aldehydic functional group is present in sucrose.",
+      "question": "Assertion (A): Sucrose is a non-reducing sugar.\nReason (R): A free aldehydic functional group is present in sucrose.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 Comp (56(B)/7)",
+      "keyNote": "A is true, R is false; sucrose has no free aldehydic or ketonic group."
+    },
+    {
+      "id": "ch10-q29",
+      "qNo": 29,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "assertion-reason",
+      "assertion": "Glucose does not form the hydrogensulphite addition product with NaHSO$_{3}$.",
+      "reason": "Glucose exists in a six-membered cyclic structure called pyranose structure.",
+      "question": "Assertion (A): Glucose does not form the hydrogensulphite addition product with NaHSO$_{3}$.\nReason (R): Glucose exists in a six-membered cyclic structure called pyranose structure.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2024-25",
+      "keyNote": "Both A and R are true and R explains A, as the –CHO group is locked in a cyclic hemiacetal."
+    },
+    {
+      "id": "ch10-q30",
+      "qNo": 30,
+      "topicNumber": 1,
+      "topicTitle": "Carbohydrates",
+      "type": "assertion-reason",
+      "assertion": "Starch forms colloidal solution with water.",
+      "reason": "Starch contains 80–85% of amylopectin which is insoluble in water.",
+      "question": "Assertion (A): Starch forms colloidal solution with water.\nReason (R): Starch contains 80–85% of amylopectin which is insoluble in water.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2025-26",
+      "keyNote": "Both A and R are true and R explains why starch forms a colloidal dispersion rather than a true solution."
+    },
+    {
+      "id": "ch10-q72",
+      "qNo": 72,
+      "topicNumber": 2,
+      "topicTitle": "Proteins & Amino Acids",
+      "type": "mcq",
+      "question": "The α-helix structure of proteins is stabilized by:",
+      "options": [
+        "peptide bonds",
+        "disulphide bonds",
+        "hydrogen bonds",
+        "van der Waals forces"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56(B)); 2025 Comp (56(B)/S)",
+      "keyNote": "Intramolecular H-bonding between –NH– and >C=O groups of the peptide backbone stabilizes the α-helix."
+    },
+    {
+      "id": "ch10-q73",
+      "qNo": 73,
+      "topicNumber": 2,
+      "topicTitle": "Proteins & Amino Acids",
+      "type": "mcq",
+      "question": "An α-helix is a structural feature of:",
+      "options": [
+        "Sucrose",
+        "Starch",
+        "Polypeptides",
+        "Nucleotides"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/1/1, 56/2/1)",
+      "keyNote": "α-Helix is one of the two major secondary structures of polypeptide chains in proteins."
+    },
+    {
+      "id": "ch10-q74",
+      "qNo": 74,
+      "topicNumber": 2,
+      "topicTitle": "Proteins & Amino Acids",
+      "type": "mcq",
+      "question": "The specific sequence in which amino acids are arranged in a protein is called its:",
+      "options": [
+        "Primary structure",
+        "Secondary structure",
+        "Tertiary structure",
+        "Quaternary structure"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/5/1); 2026 (56/5/1)",
+      "keyNote": "Primary structure refers strictly to the linear sequence of α-amino acids in a polypeptide chain."
+    },
+    {
+      "id": "ch10-q75",
+      "qNo": 75,
+      "topicNumber": 2,
+      "topicTitle": "Proteins & Amino Acids",
+      "type": "mcq",
+      "question": "Which of the following is/are examples of denaturation of protein?",
+      "options": [
+        "Coagulation of egg white",
+        "Curdling of milk",
+        "Clotting of blood",
+        "Both (A) and (B)"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56/2/1)",
+      "keyNote": "Coagulation of egg white on boiling and curdling of milk by lactic acid are classic NCERT examples of denaturation."
+    },
+    {
+      "id": "ch10-q76",
+      "qNo": 76,
+      "topicNumber": 2,
+      "topicTitle": "Proteins & Amino Acids",
+      "type": "mcq",
+      "question": "α-helix structure refers to:",
+      "options": [
+        "primary structure of protein",
+        "secondary structure of protein",
+        "tertiary structure of protein",
+        "quaternary structure of protein"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/7/1)",
+      "keyNote": "α-Helix and β-pleated sheet are the two common secondary structures of proteins."
+    },
+    {
+      "id": "ch10-q77",
+      "qNo": 77,
+      "topicNumber": 2,
+      "topicTitle": "Proteins & Amino Acids",
+      "type": "mcq",
+      "question": "Proteins are polymers of α-amino acids which are joined to each other by:",
+      "options": [
+        "Covalent Bond",
+        "Peptide Bond",
+        "Glycosidic Bond",
+        "Coordinate Bond"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (56/2/1)",
+      "keyNote": "α-Amino acids condense via –CO–NH– amide linkages known as peptide bonds."
+    },
+    {
+      "id": "ch10-q78",
+      "qNo": 78,
+      "topicNumber": 2,
+      "topicTitle": "Proteins & Amino Acids",
+      "type": "mcq",
+      "question": "The amino acid HOOC–CH$_{2}$–CH$_{2}$–CH(NH$_{2}$)COOH can be synthesised within our body. Which of the following is true about this amino acid? HOOC–CH$_{2}$–CH$_{2}$–CH(NH$_{2}$)COOH is:",
+      "options": [
+        "an acidic and non-essential amino acid.",
+        "a neutral and non-essential amino acid.",
+        "an acidic and essential amino acid.",
+        "a neutral and essential amino acid."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2026-27",
+      "keyNote": "Two –COOH groups vs one –NH$_{2}$ group makes it acidic (glutamic acid); synthesis in body makes it non-essential."
+    },
+    {
+      "id": "ch10-q79",
+      "qNo": 79,
+      "topicNumber": 2,
+      "topicTitle": "Proteins & Amino Acids",
+      "type": "assertion-reason",
+      "assertion": "Proteins are polymers of α-amino acids connected by a peptide bond.",
+      "reason": "A tetrapeptide contains 4 amino acids linked by 4 peptide bonds.",
+      "question": "Assertion (A): Proteins are polymers of α-amino acids connected by a peptide bond.\nReason (R): A tetrapeptide contains 4 amino acids linked by 4 peptide bonds.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/5/1)",
+      "keyNote": "A is true, R is false; 4 amino acids are linked by 3 peptide bonds."
+    },
+    {
+      "id": "ch10-q80",
+      "qNo": 80,
+      "topicNumber": 2,
+      "topicTitle": "Proteins & Amino Acids",
+      "type": "assertion-reason",
+      "assertion": "Proteins are found to have two different types of secondary structures viz. alpha-helix and beta-pleated sheet structure.",
+      "reason": "The secondary structure of proteins is stabilized by hydrogen bonding.",
+      "question": "Assertion (A): Proteins are found to have two different types of secondary structures viz. alpha-helix and beta-pleated sheet structure.\nReason (R): The secondary structure of proteins is stabilized by hydrogen bonding.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2022-23",
+      "keyNote": "Both A and R are true, but R does not explain why there are two distinct types of secondary structures (CBSE SQP MS)."
+    },
+    {
+      "id": "ch10-q97",
+      "qNo": 97,
+      "topicNumber": 3,
+      "topicTitle": "Enzymes, Vitamins & Hormones",
+      "type": "mcq",
+      "question": "The deficiency of which Vitamin causes rickets?",
+      "options": [
+        "Vitamin A",
+        "Vitamin B",
+        "Vitamin C",
+        "Vitamin D"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56(B))",
+      "keyNote": "Deficiency of Vitamin D causes rickets (bone deformities in children) and osteomalacia in adults."
+    },
+    {
+      "id": "ch10-q98",
+      "qNo": 98,
+      "topicNumber": 3,
+      "topicTitle": "Enzymes, Vitamins & Hormones",
+      "type": "mcq",
+      "question": "Which of the following vitamins is water soluble?",
+      "options": [
+        "Vitamin A",
+        "Vitamin D",
+        "Vitamin E",
+        "Vitamin C"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56/3/1)",
+      "keyNote": "B-group vitamins and Vitamin C are water soluble; A, D, E and K are fat soluble."
+    },
+    {
+      "id": "ch10-q99",
+      "qNo": 99,
+      "topicNumber": 3,
+      "topicTitle": "Enzymes, Vitamins & Hormones",
+      "type": "mcq",
+      "question": "Deficiency of which of the following vitamins causes Pernicious anaemia?",
+      "options": [
+        "Vitamin B$_{1}$",
+        "Vitamin B$_{2}$",
+        "Vitamin B$_{6}$",
+        "Vitamin B$_{12}$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56/4/1); 2025 Comp (56(B)/S)",
+      "keyNote": "Vitamin B$_{12}$ (cyanocobalamin) deficiency leads to RBC deficiency in haemoglobin (pernicious anaemia)."
+    },
+    {
+      "id": "ch10-q100",
+      "qNo": 100,
+      "topicNumber": 3,
+      "topicTitle": "Enzymes, Vitamins & Hormones",
+      "type": "mcq",
+      "question": "The vitamin which plays an important role in coagulating blood is:",
+      "options": [
+        "Vitamin A",
+        "Vitamin E",
+        "Vitamin D",
+        "Vitamin K"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/3/1)",
+      "keyNote": "Vitamin K is essential for blood clotting; its deficiency increases blood clotting time."
+    },
+    {
+      "id": "ch10-q101",
+      "qNo": 101,
+      "topicNumber": 3,
+      "topicTitle": "Enzymes, Vitamins & Hormones",
+      "type": "mcq",
+      "question": "Which of the following acids represents Vitamin C?",
+      "options": [
+        "Saccharic acid",
+        "Gluconic acid",
+        "Ascorbic acid",
+        "Benzoic acid"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/4/1)",
+      "keyNote": "Vitamin C is chemically L-ascorbic acid."
+    },
+    {
+      "id": "ch10-q102",
+      "qNo": 102,
+      "topicNumber": 3,
+      "topicTitle": "Enzymes, Vitamins & Hormones",
+      "type": "mcq",
+      "question": "Scurvy is caused due to deficiency of:",
+      "options": [
+        "Vitamin B$_{1}$",
+        "Vitamin B$_{2}$",
+        "Ascorbic acid",
+        "Glutamic acid"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/2/1)",
+      "keyNote": "Deficiency of Vitamin C (ascorbic acid) causes scurvy (bleeding gums)."
+    },
+    {
+      "id": "ch10-q103",
+      "qNo": 103,
+      "topicNumber": 3,
+      "topicTitle": "Enzymes, Vitamins & Hormones",
+      "type": "mcq",
+      "question": "Vitamin B$_{12}$ is a complex compound of:",
+      "options": [
+        "Fe$^{2+}$",
+        "Mg$^{2+}$",
+        "Co$^{3+}$",
+        "Cu$^{2+}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56(B))",
+      "keyNote": "Vitamin B$_{12}$ (cyanocobalamin) is a coordination complex of cobalt (Co$^{3+}$)."
+    },
+    {
+      "id": "ch10-q104",
+      "qNo": 104,
+      "topicNumber": 3,
+      "topicTitle": "Enzymes, Vitamins & Hormones",
+      "type": "mcq",
+      "question": "The deficiency of which of the following vitamins causes increased fragility of red blood cells and muscular weakness?",
+      "options": [
+        "Vitamin A",
+        "Vitamin K",
+        "Vitamin E",
+        "Vitamin D"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/1/1)",
+      "keyNote": "NCERT Table 10.3: Vitamin E deficiency causes increased fragility of RBCs and muscular weakness."
+    },
+    {
+      "id": "ch10-q105",
+      "qNo": 105,
+      "topicNumber": 3,
+      "topicTitle": "Enzymes, Vitamins & Hormones",
+      "type": "mcq",
+      "question": "Vitamin B$_{12}$ is also called:",
+      "options": [
+        "Riboflavin",
+        "Thiamine",
+        "Pyridoxine",
+        "Cyanocobalamine"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 Comp (56/C/B)",
+      "keyNote": "B$_{1}$ = Thiamine, B$_{2}$ = Riboflavin, B$_{6}$ = Pyridoxine, B$_{12}$ = Cyanocobalamine."
+    },
+    {
+      "id": "ch10-q106",
+      "qNo": 106,
+      "topicNumber": 3,
+      "topicTitle": "Enzymes, Vitamins & Hormones",
+      "type": "mcq",
+      "question": "The vitamins which can be stored in our body are:",
+      "options": [
+        "Vitamin A, B, D and E",
+        "Vitamin A, C, D and K",
+        "Vitamin A, B, C and D",
+        "Vitamin A, D, E and K"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2023-24",
+      "keyNote": "Fat-soluble vitamins (A, D, E and K) are stored in liver and adipose (fat-storing) tissues."
+    },
+    {
+      "id": "ch10-q107",
+      "qNo": 107,
+      "topicNumber": 3,
+      "topicTitle": "Enzymes, Vitamins & Hormones",
+      "type": "assertion-reason",
+      "assertion": "Vitamin C cannot be stored in our body.",
+      "reason": "Vitamin C is fat soluble and is excreted from the body in urine.",
+      "question": "Assertion (A): Vitamin C cannot be stored in our body.\nReason (R): Vitamin C is fat soluble and is excreted from the body in urine.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/B)",
+      "keyNote": "A is true, R is false; Vitamin C is water soluble (not fat soluble), hence readily excreted in urine."
+    },
+    {
+      "id": "ch10-q108",
+      "qNo": 108,
+      "topicNumber": 3,
+      "topicTitle": "Enzymes, Vitamins & Hormones",
+      "type": "assertion-reason",
+      "assertion": "Vitamin D cannot be stored in our body.",
+      "reason": "Vitamin D is fat soluble vitamin and is not excreted from the body in urine.",
+      "question": "Assertion (A): Vitamin D cannot be stored in our body.\nReason (R): Vitamin D is fat soluble vitamin and is not excreted from the body in urine.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56/2/1)",
+      "keyNote": "A is false (Vitamin D can be stored in liver and adipose tissue), R is true."
+    },
+    {
+      "id": "ch10-q109",
+      "qNo": 109,
+      "topicNumber": 3,
+      "topicTitle": "Enzymes, Vitamins & Hormones",
+      "type": "assertion-reason",
+      "assertion": "Vitamin K can be stored in our body.",
+      "reason": "Vitamin K is a water soluble vitamin.",
+      "question": "Assertion (A): Vitamin K can be stored in our body.\nReason (R): Vitamin K is a water soluble vitamin.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/7/1)",
+      "keyNote": "A is true, R is false; Vitamin K is a fat-soluble vitamin."
+    },
+    {
+      "id": "ch10-q113",
+      "qNo": 113,
+      "topicNumber": 4,
+      "topicTitle": "Nucleic Acids",
+      "type": "mcq",
+      "question": "Two among the three components of DNA are β-D-2-deoxyribose and a heterocyclic base. The third component is:",
+      "options": [
+        "Adenine",
+        "Phosphoric acid",
+        "Sulphuric acid",
+        "Uracil"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (56/1/1)",
+      "keyNote": "Complete hydrolysis of DNA yields a pentose sugar (β-D-2-deoxyribose), phosphoric acid, and nitrogenous bases."
+    },
+    {
+      "id": "ch10-q114",
+      "qNo": 114,
+      "topicNumber": 4,
+      "topicTitle": "Nucleic Acids",
+      "type": "mcq",
+      "question": "Nucleotides are joined together by:",
+      "options": [
+        "Glycosidic linkage",
+        "Peptide linkage",
+        "Hydrogen bonding",
+        "Phosphodiester linkage"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56/2/1)",
+      "keyNote": "Nucleotides link between the 5' and 3' carbon atoms of pentose sugars via a phosphodiester linkage."
+    },
+    {
+      "id": "ch10-q115",
+      "qNo": 115,
+      "topicNumber": 4,
+      "topicTitle": "Nucleic Acids",
+      "type": "mcq",
+      "question": "The base which is present in DNA but not in RNA is:",
+      "options": [
+        "Guanine",
+        "Cytosine",
+        "Thymine",
+        "Adenine"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/2/1)",
+      "keyNote": "DNA contains A, G, C and Thymine (T), whereas RNA contains Uracil (U) in place of Thymine."
+    },
+    {
+      "id": "ch10-q116",
+      "qNo": 116,
+      "topicNumber": 4,
+      "topicTitle": "Nucleic Acids",
+      "type": "mcq",
+      "question": "Which one among the following bases is present in RNA but usually not in DNA?",
+      "options": [
+        "Uracil",
+        "Thymine",
+        "Adenine",
+        "Guanine"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 Comp (56/C/B)",
+      "keyNote": "Uracil is unique to RNA; DNA contains Thymine instead."
+    },
+    {
+      "id": "ch10-q117",
+      "qNo": 117,
+      "topicNumber": 4,
+      "topicTitle": "Nucleic Acids",
+      "type": "assertion-reason",
+      "assertion": "Uracil base is present in DNA.",
+      "reason": "DNA undergoes self-replication.",
+      "question": "Assertion (A): Uracil base is present in DNA.\nReason (R): DNA undergoes self-replication.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/2/1)",
+      "keyNote": "A is false (Uracil is present in RNA, not DNA), R is true."
+    }
+  ]
+}

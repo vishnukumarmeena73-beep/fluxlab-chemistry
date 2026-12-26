@@ -1,0 +1,1175 @@
+{
+  "chapterNumber": 9,
+  "slug": "amines",
+  "title": "Amines",
+  "yearRange": "2022–26 & SQPs 2023–27",
+  "totalQuestions": 66,
+  "mcqCount": 46,
+  "arCount": 20,
+  "questions": [
+    {
+      "id": "ch09-q01",
+      "qNo": 1,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "The Gabriel phthalimide synthesis is used for the preparation of:",
+      "options": [
+        "primary aromatic amines",
+        "primary aliphatic amines",
+        "secondary amines",
+        "tertiary amines"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56(B)); 2025 (56(B)); 2025 Comp (56(B)/S)",
+      "keyNote": "Alkyl halides undergo $\\mathrm{S_N2}$ with potassium phthalimide; aryl halides do not"
+    },
+    {
+      "id": "ch09-q02",
+      "qNo": 2,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "CH$_{3}$CONH$_{2}$ on reaction with NaOH and Br$_{2}$ in alcoholic medium gives:",
+      "options": [
+        "CH$_{3}$COONa",
+        "CH$_{3}$NH$_{2}$",
+        "CH$_{3}$CH$_{2}$Br",
+        "CH$_{3}$CH$_{2}$NH$_{2}$"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/1/1)",
+      "keyNote": "Hoffmann bromamide degradation removes carbonyl carbon: CH$_{3}$CONH$_{2}$ -> CH$_{3}$NH$_{2}$"
+    },
+    {
+      "id": "ch09-q03",
+      "qNo": 3,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "Which of the following would not be a good choice for reducing nitrobenzene to aniline?",
+      "options": [
+        "LiAlH$_{4}$",
+        "H$_{2}$ / Ni",
+        "Fe and HCl",
+        "Sn and HCl"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/5/1)",
+      "keyNote": "LiAlH$_{4}$ reduces nitrobenzene to azobenzene rather than aniline"
+    },
+    {
+      "id": "ch09-q04",
+      "qNo": 4,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "Hoffmann bromamide degradation reaction is given by:",
+      "options": [
+        "Option (A) — see diagram above",
+        "Option (B) — see diagram above",
+        "Option (C) — see diagram above",
+        "Option (D) — see diagram above"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 Comp (56/C/1,2,3)",
+      "keyNote": "Only primary amides (CH$_{3}$CH$_{2}$CONH$_{2}$) undergo Hoffmann bromamide degradation",
+      "diagram": "pyq-quiz-diagrams/ch09/fig_2023c_56c1_q11.webp"
+    },
+    {
+      "id": "ch09-q05",
+      "qNo": 5,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "Identify the tertiary amine from the following:",
+      "options": [
+        "(CH$_{3}$)$_{3}$N",
+        "CH$_{3}$–CH(NH$_{2}$)–CH$_{3}$",
+        "CH$_{3}$–NH–CH$_{2}$–CH$_{3}$",
+        "(C$_{2}$H$_{5}$)$_{2}$CHNH$_{2}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/4/1)",
+      "keyNote": "Trimethylamine has three alkyl groups bonded directly to nitrogen"
+    },
+    {
+      "id": "ch09-q06",
+      "qNo": 6,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "Reduction of aromatic nitro compounds using Sn and HCl gives:",
+      "options": [
+        "Aromatic amide",
+        "Aromatic oxime",
+        "Aromatic primary amine",
+        "Aromatic hydrocarbon"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56(B))",
+      "keyNote": "Ar–NO$_{2}$ + 6[H] —(Sn/HCl)→ Ar–NH$_{2}$ + 2H$_{2}$O"
+    },
+    {
+      "id": "ch09-q07",
+      "qNo": 7,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "Amides can be converted into amines by the reaction named:",
+      "options": [
+        "Diazotisation",
+        "Carbylamine",
+        "Ammonolysis",
+        "Hoffmann bromamide degradation"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 Comp (56(B)/S)",
+      "keyNote": "R–CONH$_{2}$ + Br$_{2}$ + 4NaOH -> R–NH$_{2}$ + Na$_{2}$CO$_{3}$ + 2NaBr + 2H$_{2}$O"
+    },
+    {
+      "id": "ch09-q08",
+      "qNo": 8,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "Which of the following would be a better choice for reducing nitrobenzene to aniline?",
+      "options": [
+        "H$_{2}$ / Ni",
+        "LiAlH$_{4}$",
+        "Fe and HCl",
+        "Sn and HCl"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 Comp (56(B)/S)",
+      "keyNote": "Fe/HCl is preferred because FeCl$_{2}$ formed hydrolyses to regenerate HCl"
+    },
+    {
+      "id": "ch09-q09",
+      "qNo": 9,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "The best reagent for converting propanamide into propanamine is:",
+      "options": [
+        "excess H$_{2}$",
+        "Br$_{2}$ in aqueous NaOH",
+        "iodine in the presence of red phosphorus",
+        "LiAlH$_{4}$ in ether"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56/1/1)",
+      "keyNote": "LiAlH$_{4}$ reduces RCONH$_{2}$ to RCH$_{2}$NH$_{2}$ with the same number of carbons"
+    },
+    {
+      "id": "ch09-q10",
+      "qNo": 10,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "Hoffmann bromamide degradation reaction is given by:",
+      "options": [
+        "ArNO$_{2}$",
+        "ArNH$_{2}$",
+        "ArCONH$_{2}$",
+        "ArCH$_{2}$NH$_{2}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/4/1)",
+      "keyNote": "Primary amides (ArCONH$_{2}$) yield primary amines (ArNH$_{2}$)"
+    },
+    {
+      "id": "ch09-q11",
+      "qNo": 11,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "The IUPAC name for CH$_{3}$–CH$_{2}$–N(CH$_{3}$)–CH$_{2}$–CH$_{2}$–CH$_{3}$ is:",
+      "options": [
+        "N-methylpentan-2-amine",
+        "N-ethyl-N-methylpropan-1-amine",
+        "N,N-diethylpropan-1-amine",
+        "N,N-dimethylpropan-1-amine"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/5/1)",
+      "keyNote": "Longest chain is propan-1-amine with N-ethyl and N-methyl substituents"
+    },
+    {
+      "id": "ch09-q12",
+      "qNo": 12,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "When alkyl iodide is treated with large excess of ammonia, the major product obtained is:",
+      "options": [
+        "Tertiary amine",
+        "Quaternary ammonium salt",
+        "Secondary amine",
+        "Primary amine"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56/7/1)",
+      "keyNote": "Large excess of NH$_{3}$ suppresses polyalkylation and gives 1° amine as major product"
+    },
+    {
+      "id": "ch09-q13",
+      "qNo": 13,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "The reaction of ammonia with a large excess of ethyl chloride will give mainly:",
+      "options": [
+        "Ethylamine",
+        "Tetraethylammonium chloride",
+        "Triethylamine",
+        "Diethylamine"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (56(B))",
+      "keyNote": "Excess R–X drives exhaustive alkylation to quaternary ammonium salt (C$_{2}$H$_{5}$)$_{4}$N$^{+}$Cl$^{-}$"
+    },
+    {
+      "id": "ch09-q14",
+      "qNo": 14,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "Acetamide reacts with Br$_{2}$ and aqueous KOH to form:",
+      "options": [
+        "Ethanamine",
+        "Ammonia",
+        "Methanamine",
+        "Ethanenitrile"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56(B))",
+      "keyNote": "Hoffmann bromamide degradation of CH$_{3}$CONH$_{2}$ yields CH$_{3}$NH$_{2}$"
+    },
+    {
+      "id": "ch09-q15",
+      "qNo": 15,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "Identify the compound produced by the reduction of ethanenitrile with lithium aluminium hydride:",
+      "options": [
+        "Ethylamine",
+        "Ethanal",
+        "Propylamine",
+        "Methylamine"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/2/1)",
+      "keyNote": "CH$_{3}$CN + 4[H] —(LiAlH$_{4}$)→ CH$_{3}$CH$_{2}$NH$_{2}$"
+    },
+    {
+      "id": "ch09-q16",
+      "qNo": 16,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "Which of the following reagents are used to prepare primary amines by Hoffmann bromamide degradation reaction?\n(i) R–CONH$_{2}$ (ii) NaOH (iii) Br$_{2}$ (iv) CHCl$_{3}$",
+      "options": [
+        "(i), (ii) and (iv)",
+        "(i) and (iii)",
+        "(i), (ii) and (iii)",
+        "(i), (iii) and (iv)"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/5/1)",
+      "keyNote": "Primary amide + Br$_{2}$ + aq./ethanolic NaOH"
+    },
+    {
+      "id": "ch09-q17",
+      "qNo": 17,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "Nitrobenzene on reduction with Fe and HCl will yield:",
+      "options": [
+        "Chlorobenzene",
+        "Phenol",
+        "Aniline",
+        "Benzonitrile"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 Comp (56(B)/7)",
+      "keyNote": "Fe/HCl reduces nitro group to –NH$_{2}$"
+    },
+    {
+      "id": "ch09-q18",
+      "qNo": 18,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "Which of the following reactions is used for the preparation of aniline?",
+      "options": [
+        "Reaction of ethanolic NH$_{3}$ with C$_{6}$H$_{5}$Cl",
+        "Reaction of nitrobenzene with hydrogen gas in presence of finely divided nickel",
+        "Reaction of benzamide with LiAlH$_{4}$",
+        "Reaction of benzonitrile with LiAlH$_{4}$"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 Comp (56/7/1,2,3)",
+      "keyNote": "Catalytic hydrogenation of nitrobenzene gives aniline (C & D give benzylamine)"
+    },
+    {
+      "id": "ch09-q19",
+      "qNo": 19,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "mcq",
+      "question": "A student was preparing aniline in the lab. She took a compound 'X' and reduced it in the presence of Ni as a catalyst. What could be the compound 'X'?",
+      "options": [
+        "Nitrobenzene",
+        "1-Nitrohexane",
+        "Benzonitrile",
+        "1-Hexanenitrile"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2024-25",
+      "keyNote": "C$_{6}$H$_{5}$NO$_{2}$ + 3H$_{2}$ —(Ni)→ C$_{6}$H$_{5}$NH$_{2}$ + 2H$_{2}$O"
+    },
+    {
+      "id": "ch09-q20",
+      "qNo": 20,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "assertion-reason",
+      "assertion": "Ammonolysis of alkyl halides is not a suitable method for the preparation of pure primary amines.",
+      "reason": "Ammonolysis of alkyl halides yields mainly tertiary amines.",
+      "question": "Assertion (A): Ammonolysis of alkyl halides is not a suitable method for the preparation of pure primary amines.\nReason (R): Ammonolysis of alkyl halides yields mainly tertiary amines.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 Comp (56/C/B)",
+      "keyNote": "A is true; R is false (it yields a mixture of 1°, 2°, 3° amines & 4° ammonium salt)"
+    },
+    {
+      "id": "ch09-q21",
+      "qNo": 21,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "assertion-reason",
+      "assertion": "Aliphatic primary amines can be prepared by Gabriel phthalimide synthesis.",
+      "reason": "Alkyl halides undergo nucleophilic substitution with anion formed by phthalimide.",
+      "question": "Assertion (A): Aliphatic primary amines can be prepared by Gabriel phthalimide synthesis.\nReason (R): Alkyl halides undergo nucleophilic substitution with anion formed by phthalimide.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/2/1)",
+      "keyNote": "Both true and R correctly explains why aliphatic 1° amines are formed"
+    },
+    {
+      "id": "ch09-q22",
+      "qNo": 22,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "assertion-reason",
+      "assertion": "Aromatic primary amines cannot be prepared by Gabriel phthalimide synthesis.",
+      "reason": "Aryl halides do not undergo nucleophilic substitution reaction with the anion formed by phthalimide.",
+      "question": "Assertion (A): Aromatic primary amines cannot be prepared by Gabriel phthalimide synthesis.\nReason (R): Aryl halides do not undergo nucleophilic substitution reaction with the anion formed by phthalimide.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/2/1)",
+      "keyNote": "Both true and R explains why arylamines cannot be made this way"
+    },
+    {
+      "id": "ch09-q23",
+      "qNo": 23,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "assertion-reason",
+      "assertion": "Aromatic primary amines can be prepared by Gabriel phthalimide synthesis.",
+      "reason": "Aryl halides do not undergo nucleophilic substitution with the anion formed by phthalimide.",
+      "question": "Assertion (A): Aromatic primary amines can be prepared by Gabriel phthalimide synthesis.\nReason (R): Aryl halides do not undergo nucleophilic substitution with the anion formed by phthalimide.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/2/1)",
+      "keyNote": "A is false (aromatic 1° amines cannot be prepared); R is true"
+    },
+    {
+      "id": "ch09-q24",
+      "qNo": 24,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "assertion-reason",
+      "assertion": "Aromatic primary amines cannot be prepared by Gabriel phthalimide synthesis.",
+      "reason": "Gabriel phthalimide synthesis is used for the preparation of primary aliphatic amines.",
+      "question": "Assertion (A): Aromatic primary amines cannot be prepared by Gabriel phthalimide synthesis.\nReason (R): Gabriel phthalimide synthesis is used for the preparation of primary aliphatic amines.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (56/3/1)",
+      "keyNote": "Both true, but R merely restates scope without giving the aryl halide S$_{N}$ reason"
+    },
+    {
+      "id": "ch09-q25",
+      "qNo": 25,
+      "topicNumber": 1,
+      "topicTitle": "Structure, Classification, Nomenclature & Preparation of Amines",
+      "type": "assertion-reason",
+      "assertion": "Ammonolysis of alkyl halides involves the reaction of an alkyl halide with an ethanolic solution of ammonia.",
+      "reason": "Ammonolysis is not a good method to prepare pure primary amines.",
+      "question": "Assertion (A): Ammonolysis of alkyl halides involves the reaction of an alkyl halide with an ethanolic solution of ammonia.\nReason (R): Ammonolysis is not a good method to prepare pure primary amines.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 Comp (56(B)/7)",
+      "keyNote": "Both statements are true, but R does not explain A"
+    },
+    {
+      "id": "ch09-q43",
+      "qNo": 43,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "mcq",
+      "question": "Three compounds are given below. The correct decreasing order of their basic strength is:",
+      "options": [
+        "II > III > I",
+        "III > II > I",
+        "III > I > II",
+        "I > III > II"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 Comp (56/C/1)",
+      "keyNote": "+I/+H group (–CH$_{3}$) increases basicity; –M/–I group (–NO$_{2}$) decreases basicity",
+      "diagram": "pyq-quiz-diagrams/ch09/fig_2023c_56c1_q7.webp"
+    },
+    {
+      "id": "ch09-q44",
+      "qNo": 44,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "mcq",
+      "question": "Three compounds are given below: C$_{2}$H$_{5}$NH$_{2}$ (I), (C$_{2}$H$_{5}$)$_{2}$NH (II), (C$_{2}$H$_{5}$)$_{3}$N (III). The correct decreasing order of their basic strength in an aqueous solution is:",
+      "options": [
+        "II > III > I",
+        "III > II > I",
+        "I > II > III",
+        "I > III > II"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 Comp (56/C/2)",
+      "keyNote": "In aqueous phase for ethyl amines: 2° > 3° > 1°"
+    },
+    {
+      "id": "ch09-q45",
+      "qNo": 45,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "mcq",
+      "question": "Three compounds are given below: (C$_{2}$H$_{5}$)$_{3}$N (I), C$_{2}$H$_{5}$NH$_{2}$ (II), (C$_{2}$H$_{5}$)$_{2}$NH (III). Identify the correct decreasing order of their basic strength in gas phase:",
+      "options": [
+        "II > III > I",
+        "III > I > II",
+        "III > II > I",
+        "I > III > II"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 Comp (56/C/3)",
+      "keyNote": "In gas phase only +I effect operates: 3° > 2° > 1°"
+    },
+    {
+      "id": "ch09-q46",
+      "qNo": 46,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "mcq",
+      "question": "The order of increasing basicities of CH$_{3}$NH$_{2}$ (I), (CH$_{3}$)$_{2}$NH (II), (CH$_{3}$)$_{3}$N (III) and C$_{6}$H$_{5}$NH$_{2}$ (IV) in aqueous media is:",
+      "options": [
+        "IV < III < I < II",
+        "II < I < IV < III",
+        "I < II < III < IV",
+        "II < III < I < IV"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/3/1)",
+      "keyNote": "Aqueous methylamines: C$_{6}$H$_{5}$NH$_{2}$ < (CH$_{3}$)$_{3}$N < CH$_{3}$NH$_{2}$ < (CH$_{3}$)$_{2}$NH"
+    },
+    {
+      "id": "ch09-q47",
+      "qNo": 47,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "mcq",
+      "question": "Which one of the following has the lowest $\\mathrm{p}K_b$ value?",
+      "options": [
+        "Ammonia",
+        "Aniline",
+        "Methylamine",
+        "Dimethylamine"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56(B))",
+      "keyNote": "Strongest base in aqueous solution is (CH$_{3}$)$_{2}$NH (lowest $\\mathrm{p}K_b$ = 3.27)"
+    },
+    {
+      "id": "ch09-q48",
+      "qNo": 48,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "mcq",
+      "question": "Out of the following, the strongest base in aqueous solution is:",
+      "options": [
+        "Methylamine",
+        "Dimethylamine",
+        "Trimethylamine",
+        "Aniline"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 Comp (56(B)/S)",
+      "keyNote": "For methylamines in water: 2° > 1° > 3° > aniline"
+    },
+    {
+      "id": "ch09-q49",
+      "qNo": 49,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "mcq",
+      "question": "If amines are arranged in increasing order of their basic strength in gaseous phase, then the correct order will be:",
+      "options": [
+        "NH$_{3}$ < CH$_{3}$NH$_{2}$ < (CH$_{3}$)$_{3}$N < (CH$_{3}$)$_{2}$NH",
+        "NH$_{3}$ < (CH$_{3}$)$_{2}$NH < (CH$_{3}$)$_{3}$N < CH$_{3}$NH$_{2}$",
+        "(CH$_{3}$)$_{3}$N < (CH$_{3}$)$_{2}$NH < CH$_{3}$NH$_{2}$ < NH$_{3}$",
+        "NH$_{3}$ < CH$_{3}$NH$_{2}$ < (CH$_{3}$)$_{2}$NH < (CH$_{3}$)$_{3}$N"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 Comp (56/S/1,3)",
+      "keyNote": "More +I alkyl groups increase electron density on N in gas phase"
+    },
+    {
+      "id": "ch09-q50",
+      "qNo": 50,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "mcq",
+      "question": "If amines are arranged in decreasing order of their basic strength in gaseous phase, then the correct order will be:",
+      "options": [
+        "(CH$_{3}$)$_{3}$N > (CH$_{3}$)$_{2}$NH > CH$_{3}$NH$_{2}$ > NH$_{3}$",
+        "NH$_{3}$ > CH$_{3}$NH$_{2}$ > (CH$_{3}$)$_{2}$NH > (CH$_{3}$)$_{3}$N",
+        "CH$_{3}$NH$_{2}$ > (CH$_{3}$)$_{3}$N > (CH$_{3}$)$_{2}$NH > NH$_{3}$",
+        "(CH$_{3}$)$_{2}$NH > (CH$_{3}$)$_{3}$N > CH$_{3}$NH$_{2}$ > NH$_{3}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 Comp (56/S/2)",
+      "keyNote": "Gas-phase basicity order is 3° > 2° > 1° > NH$_{3}$"
+    },
+    {
+      "id": "ch09-q51",
+      "qNo": 51,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "mcq",
+      "question": "Which of the following amines has the highest boiling point?",
+      "options": [
+        "2,2-Dimethylpropanamine",
+        "3-Methylbutanamine",
+        "2-Methylbutanamine",
+        "Pentanamine"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 Comp (56/S/1,2,3)",
+      "keyNote": "Unbranched pentanamine has maximum surface area and intermolecular forces"
+    },
+    {
+      "id": "ch09-q52",
+      "qNo": 52,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "mcq",
+      "question": "Which of the following amines has lowest $\\mathrm{p}K_b$ value?",
+      "options": [
+        "C$_{6}$H$_{5}$–N(CH$_{3}$)$_{2}$",
+        "C$_{6}$H$_{5}$–NH(CH$_{3}$)",
+        "C$_{6}$H$_{5}$–NH$_{2}$",
+        "p-O$_{2}$N–C$_{6}$H$_{4}$–NH$_{2}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/1/1)",
+      "keyNote": "Two +I methyl groups on N make N,N-dimethylaniline most basic ($\\mathrm{p}K_b$ = 8.92)"
+    },
+    {
+      "id": "ch09-q53",
+      "qNo": 53,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "mcq",
+      "question": "The correct order of decreasing basicities of C$_{2}$H$_{5}$NH$_{2}$, (C$_{2}$H$_{5}$)$_{2}$NH and (C$_{2}$H$_{5}$)$_{3}$N in aqueous solution is:",
+      "options": [
+        "(C$_{2}$H$_{5}$)$_{3}$N > (C$_{2}$H$_{5}$)$_{2}$NH > C$_{2}$H$_{5}$NH$_{2}$",
+        "(C$_{2}$H$_{5}$)$_{2}$NH > C$_{2}$H$_{5}$NH$_{2}$ > (C$_{2}$H$_{5}$)$_{3}$N",
+        "C$_{2}$H$_{5}$NH$_{2}$ > (C$_{2}$H$_{5}$)$_{2}$NH > (C$_{2}$H$_{5}$)$_{3}$N",
+        "(C$_{2}$H$_{5}$)$_{2}$NH > (C$_{2}$H$_{5}$)$_{3}$N > C$_{2}$H$_{5}$NH$_{2}$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/4/1)",
+      "keyNote": "Ethylamines in aqueous phase: (C$_{2}$H$_{5}$)$_{2}$NH > (C$_{2}$H$_{5}$)$_{3}$N > C$_{2}$H$_{5}$NH$_{2}$"
+    },
+    {
+      "id": "ch09-q54",
+      "qNo": 54,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "mcq",
+      "question": "Consider the compounds: C$_{2}$H$_{5}$NH$_{2}$, (C$_{2}$H$_{5}$)$_{2}$NH, C$_{6}$H$_{5}$CH$_{2}$NH$_{2}$, NH$_{3}$, C$_{6}$H$_{5}$NH$_{2}$. The correct increasing order on the basis of their basic strength is:",
+      "options": [
+        "C$_{6}$H$_{5}$NH$_{2}$ < NH$_{3}$ < C$_{6}$H$_{5}$CH$_{2}$NH$_{2}$ < C$_{2}$H$_{5}$NH$_{2}$ < (C$_{2}$H$_{5}$)$_{2}$NH",
+        "NH$_{3}$ < C$_{6}$H$_{5}$NH$_{2}$ < C$_{6}$H$_{5}$CH$_{2}$NH$_{2}$ < C$_{2}$H$_{5}$NH$_{2}$ < (C$_{2}$H$_{5}$)$_{2}$NH",
+        "C$_{6}$H$_{5}$CH$_{2}$NH$_{2}$ < (C$_{2}$H$_{5}$)$_{2}$NH < NH$_{3}$ < C$_{6}$H$_{5}$NH$_{2}$ < C$_{2}$H$_{5}$NH$_{2}$",
+        "C$_{2}$H$_{5}$NH$_{2}$ < C$_{6}$H$_{5}$NH$_{2}$ < NH$_{3}$ < C$_{6}$H$_{5}$CH$_{2}$NH$_{2}$ < (C$_{2}$H$_{5}$)$_{2}$NH"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/5/1)",
+      "keyNote": "Aniline < NH$_{3}$ < benzylamine < ethylamine < diethylamine"
+    },
+    {
+      "id": "ch09-q55",
+      "qNo": 55,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "mcq",
+      "question": "Arrange the following in the increasing order of their boiling points:\nA: Butanamine, B: N,N-Dimethylethanamine, C: N-Ethylethanamine",
+      "options": [
+        "C < B < A",
+        "A < B < C",
+        "A < C < B",
+        "B < C < A"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2022-23",
+      "keyNote": "Boiling point of isomeric amines: 3° (B) < 2° (C) < 1° (A)"
+    },
+    {
+      "id": "ch09-q56",
+      "qNo": 56,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "mcq",
+      "question": "The boiling points and $\\mathrm{p}K_b$ values of three isomeric amines are: P (329.3 K, $\\mathrm{p}K_b$ 3.00), Q (310.5 K, $\\mathrm{p}K_b$ 9.83), R (350.8 K, $\\mathrm{p}K_b$ 3.22). Which one of the following statements is correct?",
+      "options": [
+        "Amine P is more volatile than amine R, but less basic",
+        "Amine R will give white precipitate with Hinsberg reagent, which is soluble in NaOH",
+        "Amine Q is more soluble in water as compared to R",
+        "Amine P and Q can be prepared by Gabriel phthalimide process"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2026-27",
+      "keyNote": "Highest bp (350.8 K) identifies R as 1° amine -> alkali-soluble Hinsberg sulphonamide"
+    },
+    {
+      "id": "ch09-q57",
+      "qNo": 57,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "assertion-reason",
+      "assertion": "Aniline is a stronger base than ammonia.",
+      "reason": "The unshared electron pair on nitrogen atom in aniline becomes less available for protonation due to resonance.",
+      "question": "Assertion (A): Aniline is a stronger base than ammonia.\nReason (R): The unshared electron pair on nitrogen atom in aniline becomes less available for protonation due to resonance.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/1/1)",
+      "keyNote": "A is false (aniline is weaker than NH$_{3}$); R is true"
+    },
+    {
+      "id": "ch09-q58",
+      "qNo": 58,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "assertion-reason",
+      "assertion": "p-Nitroaniline is a weaker base than p-toluidine.",
+      "reason": "The electron withdrawing effect of –NO$_{2}$ group in p-nitroaniline makes it a weaker base.",
+      "question": "Assertion (A): p-Nitroaniline is a weaker base than p-toluidine.\nReason (R): The electron withdrawing effect of –NO$_{2}$ group in p-nitroaniline makes it a weaker base.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/2/1)",
+      "keyNote": "Both true and R explains why p-nitroaniline is less basic"
+    },
+    {
+      "id": "ch09-q59",
+      "qNo": 59,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "assertion-reason",
+      "assertion": "Acetanilide is less basic than aniline.",
+      "reason": "Acetylation of aniline results in decrease of electron density on nitrogen.",
+      "question": "Assertion (A): Acetanilide is less basic than aniline.\nReason (R): Acetylation of aniline results in decrease of electron density on nitrogen.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/4/1); 2024 Comp (56/S/1,2)",
+      "keyNote": "Lone pair on N delocalises into carbonyl oxygen in acetanilide"
+    },
+    {
+      "id": "ch09-q60",
+      "qNo": 60,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "assertion-reason",
+      "assertion": "Acetanilide is more basic than aniline.",
+      "reason": "Acetylation of aniline results in decrease of electron density on nitrogen.",
+      "question": "Assertion (A): Acetanilide is more basic than aniline.\nReason (R): Acetylation of aniline results in decrease of electron density on nitrogen.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 Comp (56/S/3)",
+      "keyNote": "A is false (acetanilide is less basic); R is true"
+    },
+    {
+      "id": "ch09-q61",
+      "qNo": 61,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Basic Character of Amines",
+      "type": "assertion-reason",
+      "assertion": "Boiling point of propylamine is higher than that of trimethylamine.",
+      "reason": "In propylamine, intermolecular hydrogen bonding occurs, whereas trimethylamine does not undergo intermolecular hydrogen bonding.",
+      "question": "Assertion (A): Boiling point of propylamine is higher than that of trimethylamine.\nReason (R): In propylamine, intermolecular hydrogen bonding occurs, whereas trimethylamine does not undergo intermolecular hydrogen bonding.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56(B))",
+      "keyNote": "Both true and R directly explains the higher boiling point of 1° amine"
+    },
+    {
+      "id": "ch09-q77",
+      "qNo": 77,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "mcq",
+      "question": "The action of nitrous acid on ethylamine gives mainly:",
+      "options": [
+        "ethyl nitrite",
+        "ethane",
+        "nitroethane",
+        "ethyl alcohol"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56(B))",
+      "keyNote": "Primary aliphatic amines react with HNO$_{2}$ via unstable diazonium salt -> alcohol + N$_{2}$"
+    },
+    {
+      "id": "ch09-q78",
+      "qNo": 78,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "mcq",
+      "question": "Methylamine reacts with HNO$_{2}$ to form:",
+      "options": [
+        "CH$_{3}$–O–N=O",
+        "CH$_{3}$–O–CH$_{3}$",
+        "CH$_{3}$–OH",
+        "CH$_{3}$–CHO"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56(B)); 2025 Comp (56(B)/S)",
+      "keyNote": "Aliphatic 1° amine + HNO$_{2}$ -> corresponding alcohol (CH$_{3}$OH) + N$_{2}$"
+    },
+    {
+      "id": "ch09-q79",
+      "qNo": 79,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "mcq",
+      "question": "The chemical test which can be used to distinguish between ethanamine and aniline is:",
+      "options": [
+        "Haloform test",
+        "Tollens' test",
+        "Azo dye test",
+        "Hinsberg test"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 Comp (56/S/1,2,3)",
+      "keyNote": "Aniline forms an orange/red azo dye with NaNO$_{2}$/HCl + β-naphthol; ethanamine does not"
+    },
+    {
+      "id": "ch09-q80",
+      "qNo": 80,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "mcq",
+      "question": "In the Hinsberg's method for separation of primary, secondary and tertiary amines, the formula of Hinsberg's reagent is:",
+      "options": [
+        "C$_{6}$H$_{5}$COCl",
+        "C$_{6}$H$_{5}$SO$_{2}$Cl",
+        "C$_{6}$H$_{5}$CONHCH$_{3}$",
+        "C$_{6}$H$_{5}$CH$_{2}$NH$_{2}$"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/6/1); 2026 (56/5/1)",
+      "keyNote": "Benzenesulphonyl chloride (C$_{6}$H$_{5}$SO$_{2}$Cl) is Hinsberg's reagent"
+    },
+    {
+      "id": "ch09-q81",
+      "qNo": 81,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "mcq",
+      "question": "Which one of the following amines gives an alcohol on reaction with HNO$_{2}$?",
+      "options": [
+        "C$_{6}$H$_{5}$NH$_{2}$",
+        "C$_{2}$H$_{5}$NH$_{2}$",
+        "(C$_{2}$H$_{5}$)$_{2}$NH",
+        "(C$_{2}$H$_{5}$)$_{3}$N"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/6/1)",
+      "keyNote": "Only primary aliphatic amine (C$_{2}$H$_{5}$NH$_{2}$) forms ethanol quantitatively"
+    },
+    {
+      "id": "ch09-q82",
+      "qNo": 82,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "mcq",
+      "question": "An amine 'X' reacts with Hinsberg reagent and the product obtained is soluble in alkali. The amine 'X' is:",
+      "options": [
+        "CH$_{3}$–NH$_{2}$",
+        "(CH$_{3}$)$_{2}$NH",
+        "(CH$_{3}$)$_{3}$N",
+        "C$_{6}$H$_{5}$–NH–CH$_{3}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/7/1)",
+      "keyNote": "1° amine forms N-alkylbenzenesulphonamide with an acidic N–H soluble in NaOH"
+    },
+    {
+      "id": "ch09-q83",
+      "qNo": 83,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "mcq",
+      "question": "Aniline on direct nitration yields:",
+      "options": [
+        "51% ortho, 47% para, 2% meta derivatives",
+        "51% meta, 47% ortho, 2% para derivatives",
+        "51% para, 47% meta, 2% ortho derivatives",
+        "51% ortho, 47% meta, 2% para derivatives"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/1/1)",
+      "keyNote": "Protonation to meta-directing anilinium ion gives 51% para, 47% meta, 2% ortho"
+    },
+    {
+      "id": "ch09-q84",
+      "qNo": 84,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "mcq",
+      "question": "The major product of carbylamine reaction is:",
+      "options": [
+        "Carboxylic acid",
+        "Aldehyde",
+        "Cyanide",
+        "Isocyanide"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/5/1)",
+      "keyNote": "R–NH$_{2}$ + CHCl$_{3}$ + 3KOH -> R–NC (foul-smelling isocyanide)"
+    },
+    {
+      "id": "ch09-q85",
+      "qNo": 85,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "mcq",
+      "question": "Which of the following statements is not correct for amines?",
+      "options": [
+        "Most alkyl amines are more basic than ammonia solution.",
+        "$\\mathrm{p}K_b$ value of ethylamine is lower than benzylamine.",
+        "CH$_{3}$NH$_{2}$ on reaction with nitrous acid releases NO$_{2}$ gas.",
+        "Hinsberg's reagent reacts with secondary amines to form sulphonamides."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2022-23",
+      "keyNote": "CH$_{3}$NH$_{2}$ + HNO$_{2}$ evolves N$_{2}$ gas, not NO$_{2}$ gas"
+    },
+    {
+      "id": "ch09-q86",
+      "qNo": 86,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "mcq",
+      "question": "Ammonolysis of ethyl chloride followed by reaction of the amine so formed with 1 mole of methyl chloride gives an amine that:",
+      "options": [
+        "reacts with Hinsberg reagent to form a product soluble in an alkali.",
+        "on reaction with nitrous acid, produces nitrogen gas.",
+        "reacts with benzenesulphonyl chloride to form a product that is insoluble in alkali.",
+        "does not react with Hinsberg reagent."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2024-25",
+      "keyNote": "Product is N-methylethanamine (2° amine), giving alkali-insoluble sulphonamide"
+    },
+    {
+      "id": "ch09-q87",
+      "qNo": 87,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "mcq",
+      "question": "An organic compound 'X' on reaction with chloroform and alcoholic KOH gives a foul-smelling product. In which of the following cases would compound 'X' be produced?",
+      "options": [
+        "Chloromethane is treated with AgCN.",
+        "Nitrobenzene is reduced.",
+        "Benzene diazonium chloride is treated with Cu / KCN.",
+        "Aniline reacts with acetyl chloride."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2026-27",
+      "keyNote": "Reduction of nitrobenzene produces aniline (1° amine), which gives carbylamine test"
+    },
+    {
+      "id": "ch09-q88",
+      "qNo": 88,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "assertion-reason",
+      "assertion": "–NH$_{2}$ group is o- and p-directing in electrophilic substitution reactions.",
+      "reason": "Aniline cannot undergo Friedel–Crafts reaction.",
+      "question": "Assertion (A): –NH$_{2}$ group is o- and p-directing in electrophilic substitution reactions.\nReason (R): Aniline cannot undergo Friedel–Crafts reaction.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/1/1)",
+      "keyNote": "Both statements are true, but R does not explain A"
+    },
+    {
+      "id": "ch09-q89",
+      "qNo": 89,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "assertion-reason",
+      "assertion": "Acetylation of aniline gives a monosubstituted product.",
+      "reason": "Activating effect of –NHCOCH$_{3}$ group is more than that of amino group.",
+      "question": "Assertion (A): Acetylation of aniline gives a monosubstituted product.\nReason (R): Activating effect of –NHCOCH$_{3}$ group is more than that of amino group.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/1/1)",
+      "keyNote": "A is true; R is false (–NHCOCH$_{3}$ is less activating than –NH$_{2}$)"
+    },
+    {
+      "id": "ch09-q90",
+      "qNo": 90,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "assertion-reason",
+      "assertion": "Monobromination of aniline can be conveniently done by protecting the amino group by acetylation.",
+      "reason": "Acetylation decreases the activating effect of the amino group.",
+      "question": "Assertion (A): Monobromination of aniline can be conveniently done by protecting the amino group by acetylation.\nReason (R): Acetylation decreases the activating effect of the amino group.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/4/1)",
+      "keyNote": "Both true and R explains why acetylation prevents 2,4,6-tribromination"
+    },
+    {
+      "id": "ch09-q91",
+      "qNo": 91,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "assertion-reason",
+      "assertion": "Aniline does not undergo Friedel–Crafts reaction.",
+      "reason": "Friedel–Crafts reaction is an electrophilic substitution reaction.",
+      "question": "Assertion (A): Aniline does not undergo Friedel–Crafts reaction.\nReason (R): Friedel–Crafts reaction is an electrophilic substitution reaction.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (56/3/1)",
+      "keyNote": "Both true; failure is due to salt formation with Lewis acid AlCl$_{3}$"
+    },
+    {
+      "id": "ch09-q92",
+      "qNo": 92,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "assertion-reason",
+      "assertion": "Secondary aliphatic amines react with nitrous acid to form aliphatic diazonium salts which being unstable, liberate nitrogen gas quantitatively.",
+      "reason": "Nitrogen gas evolved on reaction with nitrous acid can be used for the estimation of proteins and amino acids.",
+      "question": "Assertion (A): Secondary aliphatic amines react with nitrous acid to form aliphatic diazonium salts which being unstable, liberate nitrogen gas quantitatively.\nReason (R): Nitrogen gas evolved on reaction with nitrous acid can be used for the estimation of proteins and amino acids.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2025-26",
+      "keyNote": "A is false (only primary aliphatic amines do this); R is true"
+    },
+    {
+      "id": "ch09-q93",
+      "qNo": 93,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions & Distinguishing Tests of Amines",
+      "type": "assertion-reason",
+      "assertion": "Nitration of aniline gives significant amount of meta derivative.",
+      "reason": "–NH$_{2}$ is ortho- and para-directing and highly activating group.",
+      "question": "Assertion (A): Nitration of aniline gives significant amount of meta derivative.\nReason (R): –NH$_{2}$ is ortho- and para-directing and highly activating group.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2026-27",
+      "keyNote": "Both true, but meta product arises from anilinium ion (C$_{6}$H$_{5}$NH$_{3}$$^{+}$) formation"
+    },
+    {
+      "id": "ch09-q111",
+      "qNo": 111,
+      "topicNumber": 4,
+      "topicTitle": "Diazonium Salts — Preparation, Reactions & Synthesis",
+      "type": "mcq",
+      "question": "The correct name of the given reaction is:\nAr–N$_{2}$$^{+}$X$^{-}$ —(CuCN / KCN)→ Ar–CN + N$_{2}$",
+      "options": [
+        "Sandmeyer's reaction",
+        "Gabriel phthalimide synthesis",
+        "Carbylamine reaction",
+        "Hoffmann bromamide degradation reaction"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/5/1)",
+      "keyNote": "Replacement of diazonium group by –Cl, –Br, or –CN using Cu(I) salts is Sandmeyer's reaction"
+    },
+    {
+      "id": "ch09-q112",
+      "qNo": 112,
+      "topicNumber": 4,
+      "topicTitle": "Diazonium Salts — Preparation, Reactions & Synthesis",
+      "type": "mcq",
+      "question": "Benzene diazonium chloride on hydrolysis gives:",
+      "options": [
+        "Chlorobenzene",
+        "Phenol",
+        "Anisole",
+        "Aniline"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56(B))",
+      "keyNote": "Warming C$_{6}$H$_{5}$N$_{2}$$^{+}$Cl$^{-}$ with H$_{2}$O yields C$_{6}$H$_{5}$OH + N$_{2}$ + HCl"
+    },
+    {
+      "id": "ch09-q113",
+      "qNo": 113,
+      "topicNumber": 4,
+      "topicTitle": "Diazonium Salts — Preparation, Reactions & Synthesis",
+      "type": "assertion-reason",
+      "assertion": "Benzene diazonium salt is stable and can be easily stored.",
+      "reason": "Benzene diazonium chloride decomposes easily.",
+      "question": "Assertion (A): Benzene diazonium salt is stable and can be easily stored.\nReason (R): Benzene diazonium chloride decomposes easily.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 Comp (56/C/1,2,3)",
+      "keyNote": "A is false (used immediately in cold solution, not stored); R is true"
+    },
+    {
+      "id": "ch09-q114",
+      "qNo": 114,
+      "topicNumber": 4,
+      "topicTitle": "Diazonium Salts — Preparation, Reactions & Synthesis",
+      "type": "assertion-reason",
+      "assertion": "Diazonium salts of aromatic amines are more stable than those of aliphatic amines.",
+      "reason": "Diazonium salts of aliphatic amines show resonance.",
+      "question": "Assertion (A): Diazonium salts of aromatic amines are more stable than those of aliphatic amines.\nReason (R): Diazonium salts of aliphatic amines show resonance.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/2/1); 2026 (56/4/1)",
+      "keyNote": "A is true; R is false (arenediazonium ions, not alkyldiazonium ions, show resonance)"
+    },
+    {
+      "id": "ch09-q115",
+      "qNo": 115,
+      "topicNumber": 4,
+      "topicTitle": "Diazonium Salts — Preparation, Reactions & Synthesis",
+      "type": "assertion-reason",
+      "assertion": "At low temperatures (273–278 K), arenediazonium salts are more stable in solution than alkyldiazonium salts.",
+      "reason": "The arenediazonium ion shows resonance.",
+      "question": "Assertion (A): At low temperatures (273–278 K), arenediazonium salts are more stable in solution than alkyldiazonium salts.\nReason (R): The arenediazonium ion shows resonance.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 Comp (56(B)/7)",
+      "keyNote": "Resonance dispersal of positive charge over the benzene ring stabilises ArN$_{2}$$^{+}$"
+    }
+  ]
+}

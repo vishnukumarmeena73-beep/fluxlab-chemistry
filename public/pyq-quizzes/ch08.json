@@ -1,0 +1,589 @@
+{
+  "chapterNumber": 8,
+  "slug": "aldehydes-ketones-and-carboxylic-acids",
+  "title": "Aldehydes, Ketones and Carboxylic Acids",
+  "yearRange": "2022–26 & SQPs 2023–27",
+  "totalQuestions": 33,
+  "mcqCount": 26,
+  "arCount": 7,
+  "questions": [
+    {
+      "id": "ch08-q01",
+      "qNo": 1,
+      "topicNumber": 1,
+      "topicTitle": "Nomenclature, Structure & Preparation of Aldehydes and Ketones",
+      "type": "mcq",
+      "question": "Acetyl chloride is treated with H$_{2}$ in the presence of Pd–BaSO$_{4}$. The product formed is:",
+      "options": [
+        "CH$_{3}$CH$_{2}$OH",
+        "CH$_{3}$CHO",
+        "CH$_{3}$COOH",
+        "CH$_{3}$COCH$_{3}$"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56(B))",
+      "keyNote": "Rosenmund reduction converts CH$_{3}$COCl to CH$_{3}$CHO"
+    },
+    {
+      "id": "ch08-q02",
+      "qNo": 2,
+      "topicNumber": 1,
+      "topicTitle": "Nomenclature, Structure & Preparation of Aldehydes and Ketones",
+      "type": "mcq",
+      "question": "Rosenmund reduction is used for the preparation of aldehydes. The catalyst used in this reaction is:",
+      "options": [
+        "Pd–BaSO$_{4}$",
+        "Anhydrous AlCl$_{3}$",
+        "Iron (III) oxide",
+        "HgSO$_{4}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/4/1)",
+      "keyNote": "Palladium over barium sulphate (Lindlar-type poisoned catalyst)"
+    },
+    {
+      "id": "ch08-q03",
+      "qNo": 3,
+      "topicNumber": 1,
+      "topicTitle": "Nomenclature, Structure & Preparation of Aldehydes and Ketones",
+      "type": "mcq",
+      "question": "The oxidation of toluene to benzaldehyde by chromyl chloride is called:",
+      "options": [
+        "Etard reaction",
+        "Reimer–Tiemann reaction",
+        "Stephen's reaction",
+        "Cannizzaro's reaction"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2022-23",
+      "keyNote": "Toluene + CrO$_{2}$Cl$_{2}$ (CS$_{2}$) followed by hydrolysis -> benzaldehyde"
+    },
+    {
+      "id": "ch08-q04",
+      "qNo": 4,
+      "topicNumber": 1,
+      "topicTitle": "Nomenclature, Structure & Preparation of Aldehydes and Ketones",
+      "type": "mcq",
+      "question": "Which of the following reactions will lead to the formation of ethyl methyl ketone?",
+      "options": [
+        "Heating CH$_{3}$CH(CH$_{3}$)CH$_{2}$OH with acidified Na$_{2}$Cr$_{2}$O$_{7}$",
+        "Passing CH$_{3}$CH(OH)CH$_{3}$ over heated copper",
+        "Ozonolysis of CH$_{3}$CH$_{2}$C(CH$_{3}$)=CHCH$_{3}$",
+        "Acetylene on reaction with HgSO$_{4}$ / H$_{2}$SO$_{4}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2025-26",
+      "keyNote": "Ozonolysis of 3-methylpent-2-ene yields butan-2-one + ethanal"
+    },
+    {
+      "id": "ch08-q05",
+      "qNo": 5,
+      "topicNumber": 1,
+      "topicTitle": "Nomenclature, Structure & Preparation of Aldehydes and Ketones",
+      "type": "assertion-reason",
+      "assertion": "Strong oxidising agents oxidise toluene and its derivatives to benzoic acids.",
+      "reason": "It is possible to stop the oxidation of toluene at the aldehyde stage with suitable reagents.",
+      "question": "Assertion (A): Strong oxidising agents oxidise toluene and its derivatives to benzoic acids.\nReason (R): It is possible to stop the oxidation of toluene at the aldehyde stage with suitable reagents.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2023-24",
+      "keyNote": "Both statements are true, but R does not explain A"
+    },
+    {
+      "id": "ch08-q19",
+      "qNo": 19,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Nucleophilic Addition Reactions",
+      "type": "mcq",
+      "question": "Which of the following is most reactive in nucleophilic addition reactions?",
+      "options": [
+        "HCHO",
+        "CH$_{3}$CHO",
+        "CH$_{3}$COCH$_{3}$",
+        "CH$_{3}$COC$_{2}$H$_{5}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/2/1)",
+      "keyNote": "HCHO has least steric hindrance and no +I alkyl groups"
+    },
+    {
+      "id": "ch08-q20",
+      "qNo": 20,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Nucleophilic Addition Reactions",
+      "type": "mcq",
+      "question": "The reactivities of the carbonyl compounds HCHO (I), CH$_{3}$CHO (II) and CH$_{3}$COCH$_{3}$ (III) towards nucleophilic addition reaction decrease in the order:",
+      "options": [
+        "III > II > I",
+        "I > II > III",
+        "II > III > I",
+        "I > III > II"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/3/1)",
+      "keyNote": "Reactivity decreases with +I effect and steric bulk: HCHO > CH$_{3}$CHO > CH$_{3}$COCH$_{3}$"
+    },
+    {
+      "id": "ch08-q21",
+      "qNo": 21,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Nucleophilic Addition Reactions",
+      "type": "mcq",
+      "question": "The formation of cyanohydrin from an aldehyde is an example of:",
+      "options": [
+        "nucleophilic addition",
+        "electrophilic addition",
+        "nucleophilic substitution",
+        "electrophilic substitution"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/1/1)",
+      "keyNote": "CN$^{-}$ attacks electrophilic carbonyl carbon followed by protonation"
+    },
+    {
+      "id": "ch08-q22",
+      "qNo": 22,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Nucleophilic Addition Reactions",
+      "type": "mcq",
+      "question": "Which of the following compounds is most reactive towards nucleophilic addition reactions?",
+      "options": [
+        "Option (A) — see diagram above",
+        "Option (B) — see diagram above",
+        "Option (C) — see diagram above",
+        "Option (D) — see diagram above"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56(B))",
+      "keyNote": "CH$_{3}$CHO is more reactive than ketones and resonance-stabilised benzaldehyde",
+      "diagram": "pyq-quiz-diagrams/ch08/fig_2024_56B_q12_opts.webp"
+    },
+    {
+      "id": "ch08-q23",
+      "qNo": 23,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Nucleophilic Addition Reactions",
+      "type": "mcq",
+      "question": "Which of the reactions is used in the conversion of a ketone into hydrocarbon?",
+      "options": [
+        "Reimer–Tiemann reaction",
+        "Wolff–Kishner reduction",
+        "Aldol condensation",
+        "Stephen reaction"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (56/5/1)",
+      "keyNote": "NH$_{2}$NH$_{2}$ followed by KOH/ethylene glycol reduces >C=O to >CH$_{2}$"
+    },
+    {
+      "id": "ch08-q24",
+      "qNo": 24,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Nucleophilic Addition Reactions",
+      "type": "mcq",
+      "question": "Clemmensen reduction of aldehydes and ketonic carbonyl groups into methylene group is effected by the reagent:",
+      "options": [
+        "H$_{2}$, Pd",
+        "LiAlH$_{4}$",
+        "Zn–Hg, conc. HCl",
+        "NH$_{2}$–NH$_{2}$, KOH"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 Comp (56/C/B)",
+      "keyNote": "Zinc amalgam and conc. HCl reduce carbonyl group to -CH$_{2}$-"
+    },
+    {
+      "id": "ch08-q25",
+      "qNo": 25,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Nucleophilic Addition Reactions",
+      "type": "mcq",
+      "question": "Which of the following tests/reactions is given by aldehydes as well as ketones?",
+      "options": [
+        "Fehling's test",
+        "Tollens' test",
+        "2,4-DNP test",
+        "Cannizzaro reaction"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2022-23",
+      "keyNote": "Both aldehydes and ketones form orange-red 2,4-DNP hydrazones"
+    },
+    {
+      "id": "ch08-q26",
+      "qNo": 26,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Nucleophilic Addition Reactions",
+      "type": "mcq",
+      "question": "Which of the following compounds gives an oxime with hydroxylamine?",
+      "options": [
+        "CH$_{3}$COCH$_{3}$",
+        "CH$_{3}$COOH",
+        "(CH$_{3}$CO)$_{2}$O",
+        "CH$_{3}$COCl"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2024-25",
+      "keyNote": "Ketones react with NH$_{2}$OH to form oximes; carboxylic acids/derivatives do not"
+    },
+    {
+      "id": "ch08-q27",
+      "qNo": 27,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Nucleophilic Addition Reactions",
+      "type": "assertion-reason",
+      "assertion": "The solubility of aldehydes and ketones in water decreases with increase in size of the alkyl group.",
+      "reason": "Aldehydes and ketones have dipole–dipole interaction.",
+      "question": "Assertion (A): The solubility of aldehydes and ketones in water decreases with increase in size of the alkyl group.\nReason (R): Aldehydes and ketones have dipole–dipole interaction.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/5/1)",
+      "keyNote": "Both true; solubility drops due to increasing hydrophobic alkyl chain, not dipole–dipole forces"
+    },
+    {
+      "id": "ch08-q50",
+      "qNo": 50,
+      "topicNumber": 3,
+      "topicTitle": "Oxidation, Distinguishing Tests, Aldol & Cannizzaro Reactions",
+      "type": "mcq",
+      "question": "Which of the following does not give aldol condensation reaction?",
+      "options": [
+        "Option (A) — see diagram above",
+        "Option (B) — see diagram above",
+        "Option (C) — see diagram above",
+        "Option (D) — see diagram above"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/2/1)",
+      "keyNote": "Benzaldehyde (C) lacks an α-hydrogen atom",
+      "diagram": "pyq-quiz-diagrams/ch08/fig_2023_56_2_1_q11_opts.webp"
+    },
+    {
+      "id": "ch08-q51",
+      "qNo": 51,
+      "topicNumber": 3,
+      "topicTitle": "Oxidation, Distinguishing Tests, Aldol & Cannizzaro Reactions",
+      "type": "mcq",
+      "question": "C$_{6}$H$_{5}$CHO + CH$_{3}$COCH$_{3}$ —(OH$^{-}$)→ C$_{6}$H$_{5}$CH=CH–COCH$_{3}$. This reaction is known as:",
+      "options": [
+        "Aldol condensation",
+        "Cross-Aldol condensation",
+        "Cannizzaro's reaction",
+        "Friedel–Crafts reaction"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/4/1)",
+      "keyNote": "Condensation between two different carbonyl compounds (benzaldehyde + acetone)"
+    },
+    {
+      "id": "ch08-q52",
+      "qNo": 52,
+      "topicNumber": 3,
+      "topicTitle": "Oxidation, Distinguishing Tests, Aldol & Cannizzaro Reactions",
+      "type": "mcq",
+      "question": "Consider the following reaction: 2 HCHO + Conc. KOH → A + B. Identify A and B from the given options:",
+      "options": [
+        "A — Methanol, B — Potassium formate",
+        "A — Ethanol, B — Potassium formate",
+        "A — Methanal, B — Ethanol",
+        "A — Methanol, B — Potassium acetate"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/4/1)",
+      "keyNote": "Cannizzaro disproportionation of methanal yields CH$_{3}$OH + HCOOK"
+    },
+    {
+      "id": "ch08-q53",
+      "qNo": 53,
+      "topicNumber": 3,
+      "topicTitle": "Oxidation, Distinguishing Tests, Aldol & Cannizzaro Reactions",
+      "type": "mcq",
+      "question": "Which of the following aldehydes will undergo Cannizzaro reaction?",
+      "options": [
+        "(CH$_{3}$)$_{2}$CH–CHO",
+        "(CH$_{3}$)$_{3}$C–CHO",
+        "CH$_{3}$–CH$_{2}$–CHO",
+        "CH$_{3}$–CH(CH$_{3}$)–CH(CH$_{3}$)–CHO"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/5/1)",
+      "keyNote": "2,2-Dimethylpropanal has no α-hydrogen, so it undergoes Cannizzaro reaction"
+    },
+    {
+      "id": "ch08-q54",
+      "qNo": 54,
+      "topicNumber": 3,
+      "topicTitle": "Oxidation, Distinguishing Tests, Aldol & Cannizzaro Reactions",
+      "type": "mcq",
+      "question": "CH$_{3}$CH$_{2}$CHO and CH$_{3}$CH$_{2}$COOH can be distinguished by:",
+      "options": [
+        "Sodium bicarbonate test",
+        "Hinsberg test",
+        "Iodoform test",
+        "Lucas test"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/5/1)",
+      "keyNote": "CH$_{3}$CH$_{2}$COOH gives brisk effervescence of CO$_{2}$ with NaHCO$_{3}$; propanal does not"
+    },
+    {
+      "id": "ch08-q55",
+      "qNo": 55,
+      "topicNumber": 3,
+      "topicTitle": "Oxidation, Distinguishing Tests, Aldol & Cannizzaro Reactions",
+      "type": "mcq",
+      "question": "Pentan-2-one and Pentan-3-one can be distinguished by:",
+      "options": [
+        "Tollens' test",
+        "Sodium bicarbonate test",
+        "Fehling's test",
+        "Iodoform test"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 Comp (56/C/1,2,3)",
+      "keyNote": "Pentan-2-one has a CH$_{3}$CO– group and gives yellow CHI$_{3}$ ppt"
+    },
+    {
+      "id": "ch08-q56",
+      "qNo": 56,
+      "topicNumber": 3,
+      "topicTitle": "Oxidation, Distinguishing Tests, Aldol & Cannizzaro Reactions",
+      "type": "mcq",
+      "question": "Iodoform test is given by:",
+      "options": [
+        "Propanol",
+        "Ethyl chloride",
+        "Pentanal",
+        "Pentan-2-one"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 Comp (56(B)/S)",
+      "keyNote": "Pentan-2-one is a methyl ketone (CH$_{3}$COCH$_{2}$CH$_{2}$CH$_{3}$)"
+    },
+    {
+      "id": "ch08-q57",
+      "qNo": 57,
+      "topicNumber": 3,
+      "topicTitle": "Oxidation, Distinguishing Tests, Aldol & Cannizzaro Reactions",
+      "type": "mcq",
+      "question": "Which of the following does not undergo Aldol condensation?",
+      "options": [
+        "CH$_{3}$CHO",
+        "CH$_{3}$COCH$_{3}$",
+        "CH$_{3}$CH$_{2}$CHO",
+        "C$_{6}$H$_{5}$CHO"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 Comp (56/S/1,2)",
+      "keyNote": "Benzaldehyde has no α-hydrogen"
+    },
+    {
+      "id": "ch08-q58",
+      "qNo": 58,
+      "topicNumber": 3,
+      "topicTitle": "Oxidation, Distinguishing Tests, Aldol & Cannizzaro Reactions",
+      "type": "mcq",
+      "question": "Which of the following does not undergo Aldol condensation?",
+      "options": [
+        "HCHO",
+        "CH$_{3}$CH$_{2}$CHO",
+        "CH$_{3}$COCH$_{3}$",
+        "CH$_{3}$CHO"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 Comp (56/S/3)",
+      "keyNote": "Methanal (HCHO) has no α-hydrogen"
+    },
+    {
+      "id": "ch08-q59",
+      "qNo": 59,
+      "topicNumber": 3,
+      "topicTitle": "Oxidation, Distinguishing Tests, Aldol & Cannizzaro Reactions",
+      "type": "mcq",
+      "question": "Identify A and B in the following reaction:",
+      "options": [
+        "A = 1-Phenylethanal, B = Acetophenone",
+        "A = Benzophenone, B = Formaldehyde",
+        "A = Benzaldehyde, B = Acetophenone",
+        "A = Benzophenone, B = Acetophenone"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2023-24",
+      "keyNote": "Cross-aldol condensation of benzaldehyde and acetophenone gives chalcone",
+      "diagram": "pyq-quiz-diagrams/ch08/fig_sqp24_q2_rxn.webp"
+    },
+    {
+      "id": "ch08-q60",
+      "qNo": 60,
+      "topicNumber": 3,
+      "topicTitle": "Oxidation, Distinguishing Tests, Aldol & Cannizzaro Reactions",
+      "type": "mcq",
+      "question": "What is the IUPAC name of the ketone A, which undergoes iodoform reaction to give CH$_{3}$CH=C(CH$_{3}$)COONa and yellow precipitate of CHI$_{3}$?",
+      "options": [
+        "3-Methylpent-3-en-2-one",
+        "3-Methylbut-2-en-one",
+        "2,3-Dimethylethanone",
+        "3-Methylpent-4-one"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2023-24",
+      "keyNote": "CH$_{3}$CH=C(CH$_{3}$)COCH$_{3}$ is 3-methylpent-3-en-2-one"
+    },
+    {
+      "id": "ch08-q61",
+      "qNo": 61,
+      "topicNumber": 3,
+      "topicTitle": "Oxidation, Distinguishing Tests, Aldol & Cannizzaro Reactions",
+      "type": "assertion-reason",
+      "assertion": "All aliphatic aldehydes give a positive Fehling's test.",
+      "reason": "Aliphatic aldehydes are reduced by Fehling's reagent.",
+      "question": "Assertion (A): All aliphatic aldehydes give a positive Fehling's test.\nReason (R): Aliphatic aldehydes are reduced by Fehling's reagent.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/5/1)",
+      "keyNote": "A is true; R is false because aliphatic aldehydes are oxidised (not reduced) to carboxylates"
+    },
+    {
+      "id": "ch08-q97",
+      "qNo": 97,
+      "topicNumber": 4,
+      "topicTitle": "Carboxylic Acids — Preparation, Properties, Acidity & Reactions",
+      "type": "mcq",
+      "question": "Which one of the following has lowest $\\mathrm{p}K_a$ value?",
+      "options": [
+        "CH$_{3}$–COOH",
+        "O$_{2}$N–CH$_{2}$–COOH",
+        "Cl–CH$_{2}$–COOH",
+        "HCOOH"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/5/1)",
+      "keyNote": "Strongest -I group (-NO$_{2}$) gives strongest acid and lowest $\\mathrm{p}K_a$"
+    },
+    {
+      "id": "ch08-q98",
+      "qNo": 98,
+      "topicNumber": 4,
+      "topicTitle": "Carboxylic Acids — Preparation, Properties, Acidity & Reactions",
+      "type": "mcq",
+      "question": "Acetic acid reacts with PCl$_{5}$ to give:",
+      "options": [
+        "Cl–CH$_{2}$–COCl",
+        "Cl–CH$_{2}$–COOH",
+        "CH$_{3}$–COCl",
+        "CCl$_{3}$–COOH"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/1/1)",
+      "keyNote": "PCl$_{5}$ replaces the –OH of –COOH with –Cl to form acetyl chloride"
+    },
+    {
+      "id": "ch08-q99",
+      "qNo": 99,
+      "topicNumber": 4,
+      "topicTitle": "Carboxylic Acids — Preparation, Properties, Acidity & Reactions",
+      "type": "mcq",
+      "question": "When C$_{6}$H$_{5}$COOCOCH$_{3}$ is treated with H$_{2}$O, the product obtained is:",
+      "options": [
+        "Benzoic acid and ethanol",
+        "Benzoic acid and ethanoic acid",
+        "Acetic acid and phenol",
+        "Benzoic anhydride and methanol"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2024-25",
+      "keyNote": "Hydrolysis of mixed anhydride yields both constituent carboxylic acids"
+    },
+    {
+      "id": "ch08-q100",
+      "qNo": 100,
+      "topicNumber": 4,
+      "topicTitle": "Carboxylic Acids — Preparation, Properties, Acidity & Reactions",
+      "type": "assertion-reason",
+      "assertion": "Acetic acid but not formic acid can be halogenated in presence of red P and Cl$_{2}$.",
+      "reason": "Acetic acid is a weaker acid than formic acid.",
+      "question": "Assertion (A): Acetic acid but not formic acid can be halogenated in presence of red P and Cl$_{2}$.\nReason (R): Acetic acid is a weaker acid than formic acid.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/5/1)",
+      "keyNote": "Both true; HVZ requires α-hydrogen (absent in HCOOH), unrelated to acid strength"
+    },
+    {
+      "id": "ch08-q101",
+      "qNo": 101,
+      "topicNumber": 4,
+      "topicTitle": "Carboxylic Acids — Preparation, Properties, Acidity & Reactions",
+      "type": "assertion-reason",
+      "assertion": "The $\\mathrm{p}K_a$ of ethanoic acid is lower than that of Cl–CH$_{2}$–COOH.",
+      "reason": "Chlorine shows electron-withdrawing (–I) effect which increases the acidic character of Cl–CH$_{2}$–COOH.",
+      "question": "Assertion (A): The $\\mathrm{p}K_a$ of ethanoic acid is lower than that of Cl–CH$_{2}$–COOH.\nReason (R): Chlorine shows electron-withdrawing (–I) effect which increases the acidic character of Cl–CH$_{2}$–COOH.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/1/1)",
+      "keyNote": "A is false (stronger acid ClCH$_{2}$COOH has lower $\\mathrm{p}K_a$); R is true"
+    },
+    {
+      "id": "ch08-q102",
+      "qNo": 102,
+      "topicNumber": 4,
+      "topicTitle": "Carboxylic Acids — Preparation, Properties, Acidity & Reactions",
+      "type": "assertion-reason",
+      "assertion": "Benzoic acid (aromatic carboxylic acids) does not undergo Friedel–Crafts reaction.",
+      "reason": "Carboxyl group is deactivating and the catalyst aluminium chloride gets bonded to the carboxyl group.",
+      "question": "Assertion (A): Benzoic acid (aromatic carboxylic acids) does not undergo Friedel–Crafts reaction.\nReason (R): Carboxyl group is deactivating and the catalyst aluminium chloride gets bonded to the carboxyl group.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/4/1); 2026 Comp (56/7/1,2,3)",
+      "keyNote": "Both true and R directly explains why Friedel–Crafts fails"
+    },
+    {
+      "id": "ch08-q103",
+      "qNo": 103,
+      "topicNumber": 4,
+      "topicTitle": "Carboxylic Acids — Preparation, Properties, Acidity & Reactions",
+      "type": "assertion-reason",
+      "assertion": "Bromination of benzoic acid gives m-bromobenzoic acid.",
+      "reason": "Carboxyl group acts as a deactivating and meta-directing group.",
+      "question": "Assertion (A): Bromination of benzoic acid gives m-bromobenzoic acid.\nReason (R): Carboxyl group acts as a deactivating and meta-directing group.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56(B))",
+      "keyNote": "–COOH withdraws electron density from ortho/para positions"
+    }
+  ]
+}

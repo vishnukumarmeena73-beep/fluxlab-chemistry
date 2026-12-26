@@ -1,0 +1,964 @@
+{
+  "chapterNumber": 4,
+  "slug": "d-and-f-block-elements",
+  "title": "The d- and f-Block Elements",
+  "yearRange": "2022–26 & SQPs 2023–27",
+  "totalQuestions": 54,
+  "mcqCount": 37,
+  "arCount": 17,
+  "questions": [
+    {
+      "id": "ch04-q01",
+      "qNo": 1,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electronic Configurations & Physical Properties of d-Block",
+      "type": "mcq",
+      "question": "The general electronic configuration of d-block elements is :",
+      "options": [
+        "(n - 1) d$^{1–10}$ ns$^{1–2}$",
+        "(n - 1) d$^{10}$ ns$^{1–2}$",
+        "(n - 1) d$^{10}$ ns$^{2–3}$",
+        "(n - 1) d$^{0}$ ns$^{1–2}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/4/1)",
+      "keyNote": "General outer configuration of d-block elements is (n - 1)d$^{1–10}$ ns$^{1–2}$"
+    },
+    {
+      "id": "ch04-q02",
+      "qNo": 2,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electronic Configurations & Physical Properties of d-Block",
+      "type": "mcq",
+      "question": "Electronic configuration of chromium is :",
+      "options": [
+        "[Ar] 3d$^{4}$ 4s$^{1}$",
+        "[Ar] 3d$^{4}$ 4s$^{2}$",
+        "[Ar] 3d$^{5}$ 4s$^{1}$",
+        "[Ar] 3d$^{5}$ 4s$^{2}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/2/1)",
+      "keyNote": "Cr (Z = 24) has half-filled stability: [Ar] 3d$^{5}$ 4s$^{1}$"
+    },
+    {
+      "id": "ch04-q03",
+      "qNo": 3,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electronic Configurations & Physical Properties of d-Block",
+      "type": "mcq",
+      "question": "Which of the following ions has the electronic configuration 3d$^{3}$? [Atomic number : Cr = 24, Mn = 25, Fe = 26, Co = 27]",
+      "options": [
+        "Cr$^{3+}$",
+        "Mn$^{3+}$",
+        "Fe$^{3+}$",
+        "Co$^{3+}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56(B))",
+      "keyNote": "Cr ([Ar] 3d$^{5}$ 4s$^{1}$) loses 3e$^{-}$ -> Cr$^{3+}$ ([Ar] 3d$^{3}$)"
+    },
+    {
+      "id": "ch04-q04",
+      "qNo": 4,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electronic Configurations & Physical Properties of d-Block",
+      "type": "mcq",
+      "question": "The ions of metals of Group 12 (Zn, Cd and Hg) have completely filled d orbitals and so they :",
+      "options": [
+        "behave like semiconductors",
+        "are very high melting solids",
+        "do not behave like transition metals",
+        "behave like superconductors"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/4/1)",
+      "keyNote": "Group 12 elements have d$^{10}$ configuration in ground and common oxidation states"
+    },
+    {
+      "id": "ch04-q05",
+      "qNo": 5,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electronic Configurations & Physical Properties of d-Block",
+      "type": "mcq",
+      "question": "Which of the following is not a transition metal?",
+      "options": [
+        "Hg",
+        "Cu",
+        "Ag",
+        "Pt"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/1/1, 56(B))",
+      "keyNote": "Hg (Group 12) has completely filled 5d$^{10}$ orbitals in ground state and Hg$^{2+}$"
+    },
+    {
+      "id": "ch04-q06",
+      "qNo": 6,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electronic Configurations & Physical Properties of d-Block",
+      "type": "mcq",
+      "question": "Which of the following is not considered a transition element?",
+      "options": [
+        "Scandium",
+        "Silver",
+        "Vanadium",
+        "Zinc"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2023-24 (VC)",
+      "keyNote": "Zn has 3d$^{10}$ configuration in both ground state and Zn$^{2+}$"
+    },
+    {
+      "id": "ch04-q07",
+      "qNo": 7,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electronic Configurations & Physical Properties of d-Block",
+      "type": "mcq",
+      "question": "Which one of the following first row transition elements is expected to have the highest third ionization enthalpy?",
+      "options": [
+        "Iron (Z = 26)",
+        "Manganese (Z = 25)",
+        "Chromium (Z = 24)",
+        "Vanadium (Z = 23)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (56/1/1)",
+      "keyNote": "Mn$^{2+}$ has stable half-filled 3d$^{5}$ configuration; removing a 3rd electron requires very high energy"
+    },
+    {
+      "id": "ch04-q08",
+      "qNo": 8,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electronic Configurations & Physical Properties of d-Block",
+      "type": "mcq",
+      "question": "The trend of which property is represented by the following graph?",
+      "options": [
+        "ionization enthalpy",
+        "atomic radii",
+        "enthalpy of atomization",
+        "melting point"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2023-24",
+      "keyNote": "Atomic radii decrease from Sc to Cr, remain nearly constant, and rise slightly at Cu–Zn",
+      "diagram": "pyq-quiz-diagrams/ch04/fig_sqp2024_q12.webp"
+    },
+    {
+      "id": "ch04-q09",
+      "qNo": 9,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electronic Configurations & Physical Properties of d-Block",
+      "type": "mcq",
+      "question": "Match the properties with the elements of 3d series: (i) lowest enthalpy of atomisation — (p) Sc; (ii) shows maximum number of oxidation states — (q) Mn; (iii) transition metal that does not form coloured compounds — (r) Zn, (s) Ti.",
+      "options": [
+        "(i)-(r), (ii)-(q), (iii)-(p)",
+        "(i)-(r), (ii)-(s), (iii)-(p)",
+        "(i)-(p), (ii)-(q), (iii)-(r)",
+        "(i)-(s), (ii)-(r), (iii)-(p)"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2023-24",
+      "keyNote": "Lowest Δ$_{a}$H° = Zn (r); max oxidation states = Mn (q); colourless compounds = Sc (p)"
+    },
+    {
+      "id": "ch04-q10",
+      "qNo": 10,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electronic Configurations & Physical Properties of d-Block",
+      "type": "assertion-reason",
+      "assertion": "Copper is a non-transition element.",
+      "reason": "Copper has completely filled d-orbitals in its ground state.",
+      "question": "Assertion (A): Copper is a non-transition element.\nReason (R): Copper has completely filled d-orbitals in its ground state.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56/2/1)",
+      "keyNote": "(A) is false (Cu is a transition element because Cu$^{2+}$ has 3d$^{9}$); (R) is true"
+    },
+    {
+      "id": "ch04-q11",
+      "qNo": 11,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electronic Configurations & Physical Properties of d-Block",
+      "type": "assertion-reason",
+      "assertion": "Zinc is not regarded as a transition element.",
+      "reason": "In zinc, 3d orbitals are completely filled in its ground state as well as in its oxidised state.",
+      "question": "Assertion (A): Zinc is not regarded as a transition element.\nReason (R): In zinc, 3d orbitals are completely filled in its ground state as well as in its oxidised state.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/3/1); 2025 (56(B))",
+      "keyNote": "Both true and (R) correctly explains (A)"
+    },
+    {
+      "id": "ch04-q12",
+      "qNo": 12,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electronic Configurations & Physical Properties of d-Block",
+      "type": "assertion-reason",
+      "assertion": "Zinc, cadmium and mercury are not regarded as transition elements.",
+      "reason": "Zn, Cd and Hg have completely filled d-orbitals (d$^{10}$) in their ground state as well as in their common oxidation states.",
+      "question": "Assertion (A): Zinc, cadmium and mercury are not regarded as transition elements.\nReason (R): Zn, Cd and Hg have completely filled d-orbitals (d$^{10}$) in their ground state as well as in their common oxidation states.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 Comp (56/C/1,2,3, 56/C/B); 2026 (56/2/1)",
+      "keyNote": "Both true and (R) is the correct explanation of (A)"
+    },
+    {
+      "id": "ch04-q13",
+      "qNo": 13,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electronic Configurations & Physical Properties of d-Block",
+      "type": "assertion-reason",
+      "assertion": "Transition metals have high melting points.",
+      "reason": "Transition metals have incompletely filled d-orbitals.",
+      "question": "Assertion (A): Transition metals have high melting points.\nReason (R): Transition metals have incompletely filled d-orbitals.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56(B))",
+      "keyNote": "Unpaired electrons in incompletely filled d-orbitals form strong metallic bonds"
+    },
+    {
+      "id": "ch04-q26",
+      "qNo": 26,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "Which of the following transition metals does not show variable oxidation states?",
+      "options": [
+        "Cu",
+        "Ti",
+        "Mn",
+        "Sc"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56(B)); 2024 (56/3/1); 2025 (56(B)); 2026 Comp (56(B)/7)",
+      "keyNote": "Scandium (Z = 21) exhibits only +3 oxidation state"
+    },
+    {
+      "id": "ch04-q27",
+      "qNo": 27,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "From the elements of 3d series given below, which element shows the maximum number of oxidation states?",
+      "options": [
+        "Scandium",
+        "Manganese",
+        "Chromium",
+        "Titanium"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (56/4/1); 2024 Comp (56(B)/S); 2025 Comp (56(B)/S); 2026 Comp (56/7/1,2,3)",
+      "keyNote": "Mn (3d$^{5}$ 4s$^{2}$) exhibits oxidation states from +2 to +7"
+    },
+    {
+      "id": "ch04-q28",
+      "qNo": 28,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "Among the following outermost configurations of transition metals which one shows the highest oxidation state?",
+      "options": [
+        "3d$^{3}$ 4s$^{2}$",
+        "3d$^{5}$ 4s$^{1}$",
+        "3d$^{5}$ 4s$^{2}$",
+        "3d$^{6}$ 4s$^{2}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/3/1)",
+      "keyNote": "3d$^{5}$ 4s$^{2}$ (Mn) can lose all 7 valence electrons to show +7 oxidation state"
+    },
+    {
+      "id": "ch04-q29",
+      "qNo": 29,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "The transition element which shows both +1 and +2 oxidation states is :",
+      "options": [
+        "Sc",
+        "Mn",
+        "Cu",
+        "Zn"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 Comp (56/S/1,2,3)",
+      "keyNote": "Cu (3d$^{10}$ 4s$^{1}$) commonly exhibits +1 and +2 oxidation states"
+    },
+    {
+      "id": "ch04-q30",
+      "qNo": 30,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "Which of the following transition metal ions is a strong oxidising agent in aqueous solution?",
+      "options": [
+        "Zn$^{2+}$",
+        "Mn$^{2+}$",
+        "Mn$^{3+}$",
+        "Cr$^{2+}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 Comp (56/C/B)",
+      "keyNote": "Mn$^{3+}$ (d$^{4}$) readily gains 1e$^{-}$ to attain stable half-filled d$^{5}$ (Mn$^{2+}$)"
+    },
+    {
+      "id": "ch04-q31",
+      "qNo": 31,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "Which one of the following element will be strong oxidising agent in their +3 oxidation state? (Atomic no. Cr = 24, Mn = 25, Ti = 22, Fe = 26)",
+      "options": [
+        "Cr",
+        "Mn",
+        "Ti",
+        "Fe"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2026-27",
+      "keyNote": "Mn$^{3+}$ -> Mn$^{2+}$ has the highest positive $E^\\circ$ (+1.57 V) due to stable 3d$^{5}$ configuration"
+    },
+    {
+      "id": "ch04-q32",
+      "qNo": 32,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "The magnetic moment is associated with its spin angular momentum and orbital angular momentum. Spin only magnetic moment value of Cr$^{3+}$ ion (Atomic no. : Cr = 24) is :",
+      "options": [
+        "2.87 B.M.",
+        "3.87 B.M.",
+        "3.47 B.M.",
+        "3.57 B.M."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/1/1)",
+      "keyNote": "Cr$^{3+}$ (3d$^{3}$) has n = 3 unpaired e$^{-}$; μ = √(3(3+2)) = √15 = 3.87 B.M."
+    },
+    {
+      "id": "ch04-q33",
+      "qNo": 33,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "Out of Fe$^{2+}$, Co$^{2+}$, Cr$^{3+}$, Ni$^{2+}$, the one which shows highest magnetic moment is [Atomic number : Cr = 24, Fe = 26, Co = 27, Ni = 28] :",
+      "options": [
+        "Fe$^{2+}$",
+        "Co$^{2+}$",
+        "Cr$^{3+}$",
+        "Ni$^{2+}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 Comp (56/S/1,2,3)",
+      "keyNote": "Unpaired electrons: Fe$^{2+}$ (d$^{6}$) = 4, Co$^{2+}$ (d$^{7}$) = 3, Cr$^{3+}$ (d$^{3}$) = 3, Ni$^{2+}$ (d$^{8}$) = 2"
+    },
+    {
+      "id": "ch04-q34",
+      "qNo": 34,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "Which one of the following sets correctly represents the increase in the paramagnetic property of the ions?",
+      "options": [
+        "Ti$^{3+}$ < Fe$^{2+}$ < Cr$^{3+}$ < Mn$^{2+}$",
+        "Ti$^{3+}$ < Mn$^{2+}$ < Fe$^{2+}$ < Cr$^{3+}$",
+        "Mn$^{2+}$ < Fe$^{2+}$ < Cr$^{3+}$ < Ti$^{3+}$",
+        "Ti$^{3+}$ < Cr$^{3+}$ < Fe$^{2+}$ < Mn$^{2+}$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2024-25",
+      "keyNote": "Unpaired electrons: Ti$^{3+}$ (1) < Cr$^{3+}$ (3) < Fe$^{2+}$ (4) < Mn$^{2+}$ (5)"
+    },
+    {
+      "id": "ch04-q35",
+      "qNo": 35,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "Out of Fe$^{3+}$, Sc$^{3+}$, Cr$^{3+}$ and Co$^{3+}$ ions, the one which is colourless in aqueous solution is [Atomic number : Fe = 26, Sc = 21, Cr = 24, Co = 27] :",
+      "options": [
+        "Sc$^{3+}$",
+        "Fe$^{3+}$",
+        "Cr$^{3+}$",
+        "Co$^{3+}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/4/1)",
+      "keyNote": "Sc$^{3+}$ has 3d$^{0}$ configuration (no unpaired electrons for d–d transition)"
+    },
+    {
+      "id": "ch04-q36",
+      "qNo": 36,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "In which of the following groups are both ions coloured in aqueous solution? I. Cu$^{+}$ II. Ti$^{4+}$ III. Co$^{2+}$ IV. Fe$^{2+}$ [Atomic number : Cu = 29, Ti = 22, Co = 27, Fe = 26]",
+      "options": [
+        "I and II",
+        "II and III",
+        "III and IV",
+        "I and IV"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/5/1)",
+      "keyNote": "Co$^{2+}$ (3d$^{7}$) and Fe$^{2+}$ (3d$^{6}$) have unpaired d-electrons; Cu$^{+}$ (3d$^{10}$) and Ti$^{4+}$ (3d$^{0}$) are colourless"
+    },
+    {
+      "id": "ch04-q37",
+      "qNo": 37,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "Which of the following transition metal ion is not coloured?",
+      "options": [
+        "Cu$^{+}$",
+        "Ni$^{2+}$",
+        "Co$^{2+}$",
+        "V$^{3+}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/7/1)",
+      "keyNote": "Cu$^{+}$ has completely filled 3d$^{10}$ configuration -> colourless"
+    },
+    {
+      "id": "ch04-q38",
+      "qNo": 38,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "Which of the following characteristics of transition metals is associated with their catalytic activity?",
+      "options": [
+        "Paramagnetic nature",
+        "Colour of hydrated ions",
+        "High enthalpy of atomisation",
+        "Variable oxidation states"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56/2/1)",
+      "keyNote": "Ability to adopt multiple oxidation states and form intermediates drives catalysis"
+    },
+    {
+      "id": "ch04-q39",
+      "qNo": 39,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "Which property of transition metals enables them to behave as catalysts?",
+      "options": [
+        "High melting point",
+        "High ionisation enthalpy",
+        "Alloy formation",
+        "Variable oxidation states"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56/5/1); 2024 Comp (56(B)/S)",
+      "keyNote": "Variable oxidation states allow transition metals to provide alternate low-E$_{a}$ pathways"
+    },
+    {
+      "id": "ch04-q40",
+      "qNo": 40,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "mcq",
+      "question": "Transition metals are known to make interstitial compounds. Formation of interstitial compounds makes the transition metal :",
+      "options": [
+        "more hard",
+        "more soft",
+        "more ductile",
+        "more metallic"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/5/1)",
+      "keyNote": "Trapping small atoms (H, B, C, N) in lattice voids makes interstitial compounds much harder"
+    },
+    {
+      "id": "ch04-q41",
+      "qNo": 41,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "assertion-reason",
+      "assertion": "Fe$^{2+}$ acts as a reducing agent.",
+      "reason": "Fe$^{3+}$ state is stable due to 3d$^{5}$ configuration.",
+      "question": "Assertion (A): Fe$^{2+}$ acts as a reducing agent.\nReason (R): Fe$^{3+}$ state is stable due to 3d$^{5}$ configuration.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56(B))",
+      "keyNote": "Both true and (R) correctly explains why Fe$^{2+}$ (3d$^{6}$) readily oxidises to Fe$^{3+}$ (3d$^{5}$)"
+    },
+    {
+      "id": "ch04-q42",
+      "qNo": 42,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "assertion-reason",
+      "assertion": "Cu$^{2+}$ iodide is not known.",
+      "reason": "Cu$^{2+}$ has strong tendency to oxidise I$^{-}$ to iodine.",
+      "question": "Assertion (A): Cu$^{2+}$ iodide is not known.\nReason (R): Cu$^{2+}$ has strong tendency to oxidise I$^{-}$ to iodine.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 Comp (56/S/1,2,3)",
+      "keyNote": "2Cu$^{2+}$ + 4I$^{-}$ -> Cu$_{2}$I$_{2}$ + I$_{2}$; both true and (R) explains (A)"
+    },
+    {
+      "id": "ch04-q43",
+      "qNo": 43,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "assertion-reason",
+      "assertion": "$E^\\circ$(Sc$^{3+}$/Sc$^{2+}$) has low value.",
+      "reason": "Because of the stability of Sc$^{3+}$ ion which has a noble gas configuration.",
+      "question": "Assertion (A): $E^\\circ$(Sc$^{3+}$/Sc$^{2+}$) has low value.\nReason (R): Because of the stability of Sc$^{3+}$ ion which has a noble gas configuration.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/4/1)",
+      "keyNote": "Sc$^{3+}$ ([Ar]) is exceptionally stable, making $E^\\circ$(Sc$^{3+}$/Sc$^{2+}$) very low"
+    },
+    {
+      "id": "ch04-q44",
+      "qNo": 44,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Oxidation States, E° Trends, Magnetism, Colour & Catalysts",
+      "type": "assertion-reason",
+      "assertion": "Highest oxidation state of Mn is +7 in first series of transition elements.",
+      "reason": "Transition metals exhibit variable oxidation states.",
+      "question": "Assertion (A): Highest oxidation state of Mn is +7 in first series of transition elements.\nReason (R): Transition metals exhibit variable oxidation states.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (56/5/1)",
+      "keyNote": "Both true, but (R) does not specifically explain why Mn reaches +7 (3d$^{5}$ 4s$^{2}$ valence electrons)"
+    },
+    {
+      "id": "ch04-q71",
+      "qNo": 71,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Important Compounds of Transition Elements (K_{2}Cr_{2}O_{7} & KMnO_{4})",
+      "type": "mcq",
+      "question": "In the two tetrahedral structures of dichromate ion :",
+      "options": [
+        "4 Cr–O bonds are equivalent in length.",
+        "6 Cr–O bonds are equivalent in length.",
+        "All Cr–O bonds are equivalent in length.",
+        "All Cr–O bonds are non-equivalent."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/5/1)",
+      "keyNote": "Six terminal Cr–O bonds (163 pm) are equivalent; two bridging Cr–O bonds (179 pm) are longer"
+    },
+    {
+      "id": "ch04-q72",
+      "qNo": 72,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Important Compounds of Transition Elements (K_{2}Cr_{2}O_{7} & KMnO_{4})",
+      "type": "mcq",
+      "question": "When MnO$_{2}$ is fused with KOH in air, it gives :",
+      "options": [
+        "KMnO$_{4}$",
+        "K$_{2}$MnO$_{4}$",
+        "Mn$_{2}$O$_{7}$",
+        "Mn$_{2}$O$_{3}$"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (56/2/1)",
+      "keyNote": "2MnO$_{2}$ + 4KOH + O$_{2}$ -> 2K$_{2}$MnO$_{4}$ (dark green potassium manganate) + 2H$_{2}$O"
+    },
+    {
+      "id": "ch04-q73",
+      "qNo": 73,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Important Compounds of Transition Elements (K_{2}Cr_{2}O_{7} & KMnO_{4})",
+      "type": "mcq",
+      "question": "Acidified KMnO$_{4}$ oxidises sulphite to :",
+      "options": [
+        "S$_{2}$O$_{3}$$^{2-}$",
+        "S$_{2}$O$_{8}$$^{2-}$",
+        "SO$_{2}$(g)",
+        "SO$_{4}$$^{2-}$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56/1/1)",
+      "keyNote": "5SO$_{3}$$^{2-}$ + 2MnO$_{4}$$^{-}$ + 6H$^{+}$ -> 5SO$_{4}$$^{2-}$ + 2Mn$^{2+}$ + 3H$_{2}$O"
+    },
+    {
+      "id": "ch04-q74",
+      "qNo": 74,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Important Compounds of Transition Elements (K_{2}Cr_{2}O_{7} & KMnO_{4})",
+      "type": "mcq",
+      "question": "While doing qualitative analysis in chemistry lab, Abhishek added yellow coloured potassium chromate solution into a test tube and saw the colour change immediately to orange. Which of the following substances was most likely present in the test tube?",
+      "options": [
+        "Sodium hydrogen carbonate solution",
+        "Methyl orange solution",
+        "Sodium hydroxide solution",
+        "HCl solution"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56/5/1)",
+      "keyNote": "In acidic medium (HCl), yellow CrO$_{4}$$^{2-}$ converts to orange Cr$_{2}$O$_{7}$$^{2-}$"
+    },
+    {
+      "id": "ch04-q75",
+      "qNo": 75,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Important Compounds of Transition Elements (K_{2}Cr_{2}O_{7} & KMnO_{4})",
+      "type": "mcq",
+      "question": "In aqueous solution, Cr$_{2}$O$_{7}$$^{2-}$ ion converts to which of the following in alkaline medium?",
+      "options": [
+        "Cr$^{3+}$",
+        "CrO$_{4}$$^{2-}$",
+        "CrO",
+        "CrO$_{3}$"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (56/3/1)",
+      "keyNote": "Cr$_{2}$O$_{7}$$^{2-}$ + 2OH$^{-}$ -> 2CrO$_{4}$$^{2-}$ + H$_{2}$O"
+    },
+    {
+      "id": "ch04-q76",
+      "qNo": 76,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Important Compounds of Transition Elements (K_{2}Cr_{2}O_{7} & KMnO_{4})",
+      "type": "mcq",
+      "question": "Manganate ion is paramagnetic due to the presence of :",
+      "options": [
+        "one unpaired electron",
+        "two unpaired electrons",
+        "three unpaired electrons",
+        "fully paired electrons"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/4/1)",
+      "keyNote": "In MnO$_{4}$$^{2-}$, Mn is in +6 state (3d$^{1}$) -> 1 unpaired electron"
+    },
+    {
+      "id": "ch04-q77",
+      "qNo": 77,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Important Compounds of Transition Elements (K_{2}Cr_{2}O_{7} & KMnO_{4})",
+      "type": "mcq",
+      "question": "KMnO$_{4}$ is coloured due to :",
+      "options": [
+        "d–d transitions",
+        "charge transfer from ligand to metal",
+        "unpaired electrons in d orbital of Mn",
+        "charge transfer from metal to ligand"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2022-23",
+      "keyNote": "Mn(+7) is 3d$^{0}$; intense purple colour arises from O$^{2-}$ -> Mn(VII) ligand-to-metal charge transfer"
+    },
+    {
+      "id": "ch04-q78",
+      "qNo": 78,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Important Compounds of Transition Elements (K_{2}Cr_{2}O_{7} & KMnO_{4})",
+      "type": "assertion-reason",
+      "assertion": "Permanganate and manganate ions have tetrahedral structure.",
+      "reason": "In permanganate and manganate ions, pi bonding takes place which is due to overlap of p orbitals of oxygen with p orbitals of manganese.",
+      "question": "Assertion (A): Permanganate and manganate ions have tetrahedral structure.\nReason (R): In permanganate and manganate ions, pi bonding takes place which is due to overlap of p orbitals of oxygen with p orbitals of manganese.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2026-27",
+      "keyNote": "(A) is true; (R) is false (pi bonding is pπ–dπ between O 2p and Mn 3d orbitals, not Mn p orbitals)"
+    },
+    {
+      "id": "ch04-q96",
+      "qNo": 96,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: The Inner Transition Elements — Lanthanoids & Actinoids",
+      "type": "mcq",
+      "question": "The name inner transition metals is often used to refer to the :",
+      "options": [
+        "lanthanoids",
+        "actinoids",
+        "both lanthanoids and actinoids",
+        "d-block elements"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2025-26",
+      "keyNote": "Both 4f (lanthanoids) and 5f (actinoids) series constitute the inner transition metals"
+    },
+    {
+      "id": "ch04-q97",
+      "qNo": 97,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: The Inner Transition Elements — Lanthanoids & Actinoids",
+      "type": "mcq",
+      "question": "The most common and stable oxidation state of lanthanoids is :",
+      "options": [
+        "+2",
+        "+3",
+        "+4",
+        "+6"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/1/1); 2023 Comp (56/C/1,2,3); 2024 (56(B)); 2025 Comp (56(B)/S)",
+      "keyNote": "+3 is the characteristic and most stable oxidation state for all lanthanoids"
+    },
+    {
+      "id": "ch04-q98",
+      "qNo": 98,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: The Inner Transition Elements — Lanthanoids & Actinoids",
+      "type": "mcq",
+      "question": "The most common oxidation states of cerium are :",
+      "options": [
+        "+2 and +4",
+        "+3 and +4",
+        "+3 and +5",
+        "+2 and +3"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 Comp (56(B)/7)",
+      "keyNote": "Ce exhibits +3 and +4 (Ce$^{4+}$ attains noble gas [Xe] 4f$^{0}$ configuration)"
+    },
+    {
+      "id": "ch04-q99",
+      "qNo": 99,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: The Inner Transition Elements — Lanthanoids & Actinoids",
+      "type": "mcq",
+      "question": "Out of the following statements, the incorrect statement is :",
+      "options": [
+        "La is actually an element of transition series.",
+        "Zr and Hf have almost identical atomic radii because of lanthanoid contraction.",
+        "Ionic radius decreases from La$^{3+}$ to Lu$^{3+}$ ion.",
+        "Lanthanoids are radioactive in nature."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56/4/1)",
+      "keyNote": "Lanthanoids are non-radioactive except promethium (Pm); actinoids are radioactive"
+    },
+    {
+      "id": "ch04-q100",
+      "qNo": 100,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: The Inner Transition Elements — Lanthanoids & Actinoids",
+      "type": "mcq",
+      "question": "Actinoids show larger number of oxidation states :",
+      "options": [
+        "because they are radioactive in nature",
+        "because they have large atomic numbers",
+        "because they have large atomic masses",
+        "due to comparable energies of 5f, 6d and 7s orbitals"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/5/1)",
+      "keyNote": "Comparable energies of 5f, 6d and 7s subshells allow all three to participate in bonding"
+    },
+    {
+      "id": "ch04-q101",
+      "qNo": 101,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: The Inner Transition Elements — Lanthanoids & Actinoids",
+      "type": "mcq",
+      "question": "Match the properties given in Column I with the metals in Column II: (i) Actinoid having configuration [Rn] 5f$^{7}$ 6d$^{1}$ 7s$^{2}$ — (A) Ce; (ii) Lanthanoid which has 4f$^{14}$ electronic configuration in +3 oxidation state — (B) Lu; (iii) Lanthanoid which shows +4 oxidation state — (C) Cm.",
+      "options": [
+        "(i)-(C), (ii)-(B), (iii)-(A)",
+        "(i)-(C), (ii)-(A), (iii)-(B)",
+        "(i)-(A), (ii)-(B), (iii)-(C)",
+        "(i)-(B), (ii)-(A), (iii)-(C)"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2024-25",
+      "keyNote": "Cm (Z = 96): 5f$^{7}$ 6d$^{1}$ 7s$^{2}$; Lu$^{3+}$: 4f$^{14}$; Ce shows +4 oxidation state"
+    },
+    {
+      "id": "ch04-q102",
+      "qNo": 102,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: The Inner Transition Elements — Lanthanoids & Actinoids",
+      "type": "assertion-reason",
+      "assertion": "Zr and Hf have almost identical radii.",
+      "reason": "Both Zr and Hf exhibit similar properties.",
+      "question": "Assertion (A): Zr and Hf have almost identical radii.\nReason (R): Both Zr and Hf exhibit similar properties.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/4/1)",
+      "keyNote": "Both are true, but similar radii cause similar properties (due to lanthanoid contraction), not vice versa"
+    },
+    {
+      "id": "ch04-q103",
+      "qNo": 103,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: The Inner Transition Elements — Lanthanoids & Actinoids",
+      "type": "assertion-reason",
+      "assertion": "Separation of Zr and Hf is difficult.",
+      "reason": "Zr and Hf have similar radii due to lanthanoid contraction.",
+      "question": "Assertion (A): Separation of Zr and Hf is difficult.\nReason (R): Zr and Hf have similar radii due to lanthanoid contraction.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/1/1)",
+      "keyNote": "Both true and (R) correctly explains why Zr and Hf are difficult to separate"
+    },
+    {
+      "id": "ch04-q104",
+      "qNo": 104,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: The Inner Transition Elements — Lanthanoids & Actinoids",
+      "type": "assertion-reason",
+      "assertion": "Zr and Hf are of almost similar atomic radii.",
+      "reason": "This is due to Lanthanoid contraction.",
+      "question": "Assertion (A): Zr and Hf are of almost similar atomic radii.\nReason (R): This is due to Lanthanoid contraction.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/5/1)",
+      "keyNote": "Both true and (R) is the correct explanation of (A)"
+    },
+    {
+      "id": "ch04-q105",
+      "qNo": 105,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: The Inner Transition Elements — Lanthanoids & Actinoids",
+      "type": "assertion-reason",
+      "assertion": "Separation of Zr and Hf is difficult.",
+      "reason": "Because Zr and Hf lie in the same group of the periodic table.",
+      "question": "Assertion (A): Separation of Zr and Hf is difficult.\nReason (R): Because Zr and Hf lie in the same group of the periodic table.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (56/3/1)",
+      "keyNote": "Both are true, but the difficulty in separation is due to lanthanoid contraction (nearly identical radii)"
+    },
+    {
+      "id": "ch04-q106",
+      "qNo": 106,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: The Inner Transition Elements — Lanthanoids & Actinoids",
+      "type": "assertion-reason",
+      "assertion": "Actinoids show wide range of oxidation states.",
+      "reason": "Actinoids are radioactive in nature.",
+      "question": "Assertion (A): Actinoids show wide range of oxidation states.\nReason (R): Actinoids are radioactive in nature.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/6/1); 2025 Comp (56/S/1,3); 2026 (56/1/1)",
+      "keyNote": "Both true, but wide oxidation states arise from comparable 5f, 6d and 7s energies, not radioactivity"
+    },
+    {
+      "id": "ch04-q107",
+      "qNo": 107,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: The Inner Transition Elements — Lanthanoids & Actinoids",
+      "type": "assertion-reason",
+      "assertion": "Actinoids show wide range of oxidation states.",
+      "reason": "Due to comparable energies of 5f, 6d and 7s orbitals.",
+      "question": "Assertion (A): Actinoids show wide range of oxidation states.\nReason (R): Due to comparable energies of 5f, 6d and 7s orbitals.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 Comp (56/S/2)",
+      "keyNote": "Both true and (R) correctly explains (A)"
+    },
+    {
+      "id": "ch04-q108",
+      "qNo": 108,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: The Inner Transition Elements — Lanthanoids & Actinoids",
+      "type": "assertion-reason",
+      "assertion": "Actinoids show irregularities in their electronic configurations.",
+      "reason": "Actinoids are radioactive in nature.",
+      "question": "Assertion (A): Actinoids show irregularities in their electronic configurations.\nReason (R): Actinoids are radioactive in nature.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/7/1)",
+      "keyNote": "Both true, but configuration irregularities are due to very small 5f–6d energy gap"
+    },
+    {
+      "id": "ch04-q109",
+      "qNo": 109,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: The Inner Transition Elements — Lanthanoids & Actinoids",
+      "type": "assertion-reason",
+      "assertion": "Magnetic moment values of actinides are lesser than the theoretically predicted values.",
+      "reason": "Actinide elements are strongly paramagnetic.",
+      "question": "Assertion (A): Magnetic moment values of actinides are lesser than the theoretically predicted values.\nReason (R): Actinide elements are strongly paramagnetic.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2022-23",
+      "keyNote": "Both true; lower experimental values are due to 5f orbital participation in bonding / lesser shielding"
+    }
+  ]
+}

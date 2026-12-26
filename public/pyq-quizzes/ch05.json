@@ -1,0 +1,1037 @@
+{
+  "chapterNumber": 5,
+  "slug": "coordination-compounds",
+  "title": "Coordination Compounds",
+  "yearRange": "2022–26 & SQPs 2023–27",
+  "totalQuestions": 58,
+  "mcqCount": 50,
+  "arCount": 8,
+  "questions": [
+    {
+      "id": "ch05-q01",
+      "qNo": 1,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "The coordination number of Ag in [Ag(NH$_{3}$)$_{2}$]Cl is:",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/B) Q7",
+      "keyNote": "Official CBSE marking scheme key: (C) 2."
+    },
+    {
+      "id": "ch05-q02",
+      "qNo": 2,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "The formula of the complex dichloridobis(ethane-1,2-diamine)platinum(IV) nitrate is:",
+      "options": [
+        "[PtCl$_{2}$(en)$_{2}$(NO$_{3}$)$_{2}$]",
+        "[PtCl$_{2}$(en)$_{2}$](NO$_{3}$)$_{2}$",
+        "[PtCl$_{2}$(en)$_{2}$(NO$_{3}$)]NO$_{3}$",
+        "[Pt(en)$_{2}$(NO$_{3}$)$_{2}$]Cl$_{2}$"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/2/1) Q14",
+      "keyNote": "Official CBSE marking scheme key: (B) [PtCl$_{2}$(en)$_{2}$](NO$_{3}$)$_{2}$."
+    },
+    {
+      "id": "ch05-q03",
+      "qNo": 3,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "How many ions are produced in the solution from the complex [Ni(NH$_{3}$)$_{6}$]Cl$_{2}$?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/3/1) Q12",
+      "keyNote": "Official CBSE marking scheme key: (B) 3."
+    },
+    {
+      "id": "ch05-q04",
+      "qNo": 4,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "Which of the following species is not expected to be a ligand?",
+      "options": [
+        "CO",
+        "NH$_{4}$$^{+}$",
+        "NH$_{3}$",
+        "H$_{2}$O"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/3/1) Q13",
+      "keyNote": "Official CBSE marking scheme key: (B) NH$_{4}$$^{+}$."
+    },
+    {
+      "id": "ch05-q05",
+      "qNo": 5,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "In which of the following does the central atom exhibit an oxidation state of +3?",
+      "options": [
+        "K$_{2}$[Ni(CN)$_{4}$]",
+        "K$_{4}$[Fe(CN)$_{6}$]",
+        "[Fe(C$_{2}$O$_{4}$)$_{3}$]$^{3-}$",
+        "[Cu(NH$_{3}$)$_{4}$]$^{2+}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/4/1) Q14",
+      "keyNote": "Official CBSE marking scheme key: (C) [Fe(C$_{2}$O$_{4}$)$_{3}$]$^{3-}$."
+    },
+    {
+      "id": "ch05-q06",
+      "qNo": 6,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "Oxidation state of central metal atom in the given complex [Co(NH$_{3}$)$_{4}$(H$_{2}$O)$_{2}$]Cl$_{3}$ is:",
+      "options": [
+        "+2",
+        "+3",
+        "+1",
+        "+4"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 Comp (56/C/1 Q13; 56/C/2 Q2; 56/C/3 Q10)",
+      "keyNote": "Official CBSE marking scheme key: (B) +3."
+    },
+    {
+      "id": "ch05-q07",
+      "qNo": 7,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "Which of the following ligands is an ambidentate ligand?",
+      "options": [
+        "OH$^{-}$",
+        "NH$_{3}$",
+        "CO",
+        "NO$_{2}$$^{-}$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 Comp (56/C/B) Q6",
+      "keyNote": "Official CBSE marking scheme key: (D) NO$_{2}$$^{-}$."
+    },
+    {
+      "id": "ch05-q08",
+      "qNo": 8,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "Ligand EDTA$^{4-}$ is an example of a:",
+      "options": [
+        "Monodentate ligand",
+        "Didentate ligand",
+        "Tridentate ligand",
+        "Polydentate ligand"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/2/1) Q2",
+      "keyNote": "Official CBSE marking scheme key: (D) Polydentate ligand."
+    },
+    {
+      "id": "ch05-q09",
+      "qNo": 9,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "Which of the following ligands forms a chelate complex?",
+      "options": [
+        "C$_{2}$O$_{4}$$^{2-}$",
+        "Cl$^{-}$",
+        "NO$_{2}$$^{-}$",
+        "NH$_{3}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/2/1) Q3",
+      "keyNote": "Official CBSE marking scheme key: (A) C$_{2}$O$_{4}$$^{2-}$."
+    },
+    {
+      "id": "ch05-q10",
+      "qNo": 10,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "When 1 mole of CoCl$_{3}$·5NH$_{3}$ is treated with excess of AgNO$_{3}$, 2 moles of AgCl are obtained. The secondary valency of Co will be:",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "5"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/B) Q5",
+      "keyNote": "Official CBSE marking scheme key: (A) 6."
+    },
+    {
+      "id": "ch05-q11",
+      "qNo": 11,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "The IUPAC name of the complex [Co(NH$_{3}$)$_{5}$(NO$_{2}$)]Cl$_{2}$ is:",
+      "options": [
+        "Pentaamminenitrito-O-cobalt(III) chloride",
+        "Pentaamminenitrito-N-cobalt(III) chloride",
+        "Pentaamminenitro-cobalt(III) chloride",
+        "Pentaaminenitrito-cobalt(II) chloride"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 Comp (56/S/1 Q10; 56/S/2 Q9)",
+      "keyNote": "Official CBSE marking scheme key: (B) Pentaamminenitrito-N-cobalt(III) chloride."
+    },
+    {
+      "id": "ch05-q12",
+      "qNo": 12,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "The IUPAC name of the complex [Co(NH$_{3}$)$_{5}$(ONO)]Cl$_{2}$ is:",
+      "options": [
+        "Pentaamminenitrito-O-cobalt(III) chloride",
+        "Pentaamminenitrito-N-cobalt(III) chloride",
+        "Pentaamminenitro-cobalt(III) chloride",
+        "Pentaamminenitrito-cobalt(II) chloride"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 Comp (56/S/3) Q5",
+      "keyNote": "Official CBSE marking scheme key: (A) Pentaamminenitrito-O-cobalt(III) chloride."
+    },
+    {
+      "id": "ch05-q13",
+      "qNo": 13,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "Observe the following table showing the formulation of Cobalt(III) chloride–ammonia complexes:\n'X' and 'Y' in the table are:",
+      "options": [
+        "X = [Co(NH$_{3}$)$_{6}$]$^{2+}$ 3Cl$^{-}$, Y = 1:3",
+        "X = [Co(NH$_{3}$)$_{4}$Cl$_{2}$]$^{+}$ Cl$^{-}$, Y = 1:3",
+        "X = [Co(NH$_{3}$)$_{4}$Cl$_{2}$]$^{+}$ Cl$^{-}$, Y = 1:1",
+        "X = [Co(NH$_{3}$)$_{4}$Cl$_{2}$]$^{3+}$ 3Cl$^{-}$, Y = 1:1"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2024-25 Q7",
+      "keyNote": "Official CBSE marking scheme key: (B) X = [Co(NH$_{3}$)$_{4}$Cl$_{2}$]$^{+}$ Cl$^{-}$, Y = 1:3.",
+      "table": {
+        "headers": [
+          "Colour",
+          "Formula",
+          "Solution conductivity corresponds to"
+        ],
+        "rows": [
+          [
+            "Yellow",
+            "[Co(NH$_{3}$)$_{6}$]$^{3+}$ 3Cl$^{-}$",
+            "Y"
+          ],
+          [
+            "Purple",
+            "[CoCl(NH$_{3}$)$_{5}$]$^{2+}$ 2Cl$^{-}$",
+            "1:2 electrolyte"
+          ],
+          [
+            "Green",
+            "X",
+            "1:1 electrolyte"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ch05-q14",
+      "qNo": 14,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "The correct IUPAC name of [Pt(NH$_{3}$)$_{2}$Cl$_{2}$]$^{2+}$ is:",
+      "options": [
+        "Diamminedichloridoplatinum(II)",
+        "Diamminedichloridoplatinum(IV)",
+        "Diamminedichloridoplatinum(0)",
+        "Diamminedichloridoplatinate(IV)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/1/1) Q5",
+      "keyNote": "Official CBSE marking scheme key: (B) Diamminedichloridoplatinum(IV)."
+    },
+    {
+      "id": "ch05-q15",
+      "qNo": 15,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "According to Werner's theory of coordination compounds:",
+      "options": [
+        "Primary valences are ionisable.",
+        "Secondary valences are ionisable.",
+        "Both primary and secondary valences are non-ionisable.",
+        "Both primary and secondary valences are ionisable."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/6/1) Q3",
+      "keyNote": "Official CBSE marking scheme key: (A) Primary valences are ionisable.."
+    },
+    {
+      "id": "ch05-q16",
+      "qNo": 16,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "The number of moles of AgCl precipitated when excess AgNO$_{3}$ solution is mixed with one mole of [Co(NH$_{3}$)$_{3}$Cl$_{3}$] is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/7/1) Q6",
+      "keyNote": "Official CBSE marking scheme key: (A) 0."
+    },
+    {
+      "id": "ch05-q17",
+      "qNo": 17,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "The secondary valence of Co in [Co(NH$_{3}$)$_{6}$]Cl$_{3}$ is:",
+      "options": [
+        "3",
+        "6",
+        "5",
+        "9"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 Comp (56(B)/S) Q4",
+      "keyNote": "Official CBSE marking scheme key: (B) 6."
+    },
+    {
+      "id": "ch05-q18",
+      "qNo": 18,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "The counter ion in the coordination compound [Co(NH$_{3}$)$_{5}$(NO$_{2}$)]Cl$_{2}$ is:",
+      "options": [
+        "Ammine",
+        "Cobalt",
+        "Chloride",
+        "Nitro"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2025-26 Q3",
+      "keyNote": "Official CBSE marking scheme key: (C) Chloride."
+    },
+    {
+      "id": "ch05-q19",
+      "qNo": 19,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "The secondary valency of Co in [Co(en)$_{3}$]$_{2}$(SO$_{4}$)$_{3}$ is:",
+      "options": [
+        "12",
+        "2",
+        "3",
+        "6"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/B) Q6",
+      "keyNote": "Official CBSE marking scheme key: (D) 6."
+    },
+    {
+      "id": "ch05-q20",
+      "qNo": 20,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "The secondary valency of Co in the complex [Co(NH$_{3}$)$_{5}$(NO$_{2}$)]$^{2+}$ is:",
+      "options": [
+        "5",
+        "1",
+        "4",
+        "6"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/1/1) Q7",
+      "keyNote": "Official CBSE marking scheme key: (D) 6."
+    },
+    {
+      "id": "ch05-q21",
+      "qNo": 21,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "The correct IUPAC name of the complex [Pt(NH$_{3}$)$_{2}$Cl$_{2}$] is:",
+      "options": [
+        "diamminedichloridoplatinum(IV)",
+        "diamminedichloridoplatinum(II)",
+        "dichloridodiammineplatinum(IV)",
+        "dichloridodiammineplatinum(II)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (56/2/1) Q5",
+      "keyNote": "Official CBSE marking scheme key: (B) diamminedichloridoplatinum(II)."
+    },
+    {
+      "id": "ch05-q22",
+      "qNo": 22,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "Which of the following is a heteroleptic complex?",
+      "options": [
+        "[Co(NH$_{3}$)$_{6}$]$^{3+}$",
+        "[Cr(NH$_{3}$)$_{6}$]$^{3+}$",
+        "[Ni(H$_{2}$O)$_{6}$]$^{2+}$",
+        "[Co(NH$_{3}$)$_{4}$Cl$_{2}$]$^{+}$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/2/1) Q6",
+      "keyNote": "Official CBSE marking scheme key: (D) [Co(NH$_{3}$)$_{4}$Cl$_{2}$]$^{+}$."
+    },
+    {
+      "id": "ch05-q23",
+      "qNo": 23,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "The oxidation number of Co in [Co(en)$_{3}$]$_{2}$(SO$_{4}$)$_{3}$ is:",
+      "options": [
+        "+3",
+        "+2",
+        "+4",
+        "+6"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/3/1) Q3",
+      "keyNote": "Official CBSE marking scheme key: (A) +3."
+    },
+    {
+      "id": "ch05-q24",
+      "qNo": 24,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "According to Werner's theory, the primary valencies of the central metal atom:",
+      "options": [
+        "are satisfied by neutral molecules or negative ions.",
+        "are equal to its coordination number.",
+        "are satisfied by negative ions.",
+        "are non-ionisable."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/3/1) Q4",
+      "keyNote": "Official CBSE marking scheme key: (C) are satisfied by negative ions.."
+    },
+    {
+      "id": "ch05-q25",
+      "qNo": 25,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "Which of the following ligands forms a chelate complex?",
+      "options": [
+        "Ammonia",
+        "Water",
+        "NO$_{2}$$^{-}$",
+        "Oxalate ion"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/5/1) Q8",
+      "keyNote": "Official CBSE marking scheme key: (D) Oxalate ion."
+    },
+    {
+      "id": "ch05-q26",
+      "qNo": 26,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "mcq",
+      "question": "According to Alfred Werner, the secondary valence(s) of the central metal atom/ion in a complex: Identify the incorrect statement from the following:",
+      "options": [
+        "are non-ionisable",
+        "are ionisable",
+        "are satisfied by neutral molecules or negative ions",
+        "is equal to the coordination number and is normally fixed for a metal"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 Comp (56/7/1 Q3; 56/7/2 Q11; 56/7/3 Q4)",
+      "keyNote": "Official CBSE marking scheme key: (B) are ionisable."
+    },
+    {
+      "id": "ch05-q27",
+      "qNo": 27,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "assertion-reason",
+      "assertion": "[Co(NH$_{3}$)$_{5}$SO$_{4}$]Cl gives a white precipitate with silver nitrate solution.",
+      "reason": "The complex dissociates to give Cl$^{-}$ and SO$_{4}$$^{2-}$ ions.",
+      "question": "Assertion (A): [Co(NH$_{3}$)$_{5}$SO$_{4}$]Cl gives a white precipitate with silver nitrate solution.\nReason (R): The complex dissociates to give Cl$^{-}$ and SO$_{4}$$^{2-}$ ions.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 Comp (56(B)/S) Q15",
+      "keyNote": "Official CBSE marking scheme key: (C) — Assertion (A) is true, but Reason (R) is false."
+    },
+    {
+      "id": "ch05-q28",
+      "qNo": 28,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Werner's Theory, Definitions & IUPAC Nomenclature",
+      "type": "assertion-reason",
+      "assertion": "[Cr(H$_{2}$O)$_{6}$]Cl$_{2}$ and [Fe(H$_{2}$O)$_{6}$]Cl$_{2}$ are examples of homoleptic complexes.",
+      "reason": "All the ligands attached to the metal are the same.",
+      "question": "Assertion (A): [Cr(H$_{2}$O)$_{6}$]Cl$_{2}$ and [Fe(H$_{2}$O)$_{6}$]Cl$_{2}$ are examples of homoleptic complexes.\nReason (R): All the ligands attached to the metal are the same.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/1/1) Q13",
+      "keyNote": "Official CBSE marking scheme key: (A) — Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A)."
+    },
+    {
+      "id": "ch05-q58",
+      "qNo": 58,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Isomerism in Coordination Compounds",
+      "type": "mcq",
+      "question": "The compounds [Co(SO$_{4}$)(NH$_{3}$)$_{5}$]Br and [Co(Br)(NH$_{3}$)$_{5}$]SO$_{4}$ represent:",
+      "options": [
+        "optical isomerism",
+        "linkage isomerism",
+        "ionisation isomerism",
+        "coordination isomerism"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/1/1) Q8",
+      "keyNote": "Official CBSE marking scheme key: (C) ionisation isomerism."
+    },
+    {
+      "id": "ch05-q59",
+      "qNo": 59,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Isomerism in Coordination Compounds",
+      "type": "mcq",
+      "question": "The pair [Co(NH$_{3}$)$_{5}$(NO$_{3}$)]SO$_{4}$ and [Co(NH$_{3}$)$_{5}$(SO$_{4}$)]NO$_{3}$ exhibit:",
+      "options": [
+        "linkage isomerism",
+        "ionization isomerism",
+        "optical isomerism",
+        "coordination isomerism"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/4/1) Q5; 2026 Comp (56(B)/7) Q9",
+      "keyNote": "Official CBSE marking scheme key: (B) ionization isomerism."
+    },
+    {
+      "id": "ch05-q60",
+      "qNo": 60,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Isomerism in Coordination Compounds",
+      "type": "mcq",
+      "question": "Which type of isomerism is shown by the complexes [Co(NH$_{3}$)$_{5}$Br]SO$_{4}$ and [Co(NH$_{3}$)$_{5}$SO$_{4}$]Br?",
+      "options": [
+        "Linkage",
+        "Ionisation",
+        "Optical",
+        "Solvate"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 Comp (56/C/1) Q8",
+      "keyNote": "Official CBSE marking scheme key: (B) Ionisation."
+    },
+    {
+      "id": "ch05-q61",
+      "qNo": 61,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Isomerism in Coordination Compounds",
+      "type": "mcq",
+      "question": "Which type of isomerism is exhibited by the given complex [Pt(NH$_{3}$)$_{2}$Cl$_{2}$]?",
+      "options": [
+        "Optical isomerism",
+        "Geometrical isomerism",
+        "Ionisation isomerism",
+        "Coordination isomerism"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 Comp (56/C/2) Q8",
+      "keyNote": "Official CBSE marking scheme key: (B) Geometrical isomerism."
+    },
+    {
+      "id": "ch05-q62",
+      "qNo": 62,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Isomerism in Coordination Compounds",
+      "type": "mcq",
+      "question": "Which type of isomerism is shown by the given complex [Co(en)$_{3}$]$^{3+}$?",
+      "options": [
+        "Coordination isomerism",
+        "Optical isomerism",
+        "Linkage isomerism",
+        "Ionisation isomerism"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 Comp (56/C/3) Q8",
+      "keyNote": "Official CBSE marking scheme key: (B) Optical isomerism."
+    },
+    {
+      "id": "ch05-q63",
+      "qNo": 63,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Isomerism in Coordination Compounds",
+      "type": "mcq",
+      "question": "How many hydrate isomers are possible for the complex with the formula CrCl$_{3}$·6H$_{2}$O?",
+      "options": [
+        "Six",
+        "Four",
+        "Three",
+        "Two"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 Comp (56/C/B) Q7",
+      "keyNote": "Official CBSE marking scheme key: (C) Three."
+    },
+    {
+      "id": "ch05-q64",
+      "qNo": 64,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Isomerism in Coordination Compounds",
+      "type": "mcq",
+      "question": "The type of isomerism shown by the complex [CoCl$_{2}$(en)$_{2}$]$^{+}$ is:",
+      "options": [
+        "Ionisation isomerism",
+        "Geometrical isomerism",
+        "Linkage isomerism",
+        "Coordination isomerism"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (56/3/1) Q2",
+      "keyNote": "Official CBSE marking scheme key: (B) Geometrical isomerism."
+    },
+    {
+      "id": "ch05-q65",
+      "qNo": 65,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Isomerism in Coordination Compounds",
+      "type": "mcq",
+      "question": "The complex ions [Co(NH$_{3}$)$_{5}$(NO$_{2}$)]$^{2+}$ and [Co(NH$_{3}$)$_{5}$(ONO)]$^{2+}$ are called:",
+      "options": [
+        "Ionization isomers",
+        "Linkage isomers",
+        "Co-ordination isomers",
+        "Geometrical isomers"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/2/1) Q5",
+      "keyNote": "Official CBSE marking scheme key: (B) Linkage isomers."
+    },
+    {
+      "id": "ch05-q66",
+      "qNo": 66,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Isomerism in Coordination Compounds",
+      "type": "mcq",
+      "question": "Which of the following complex ions is not optically active?",
+      "options": [
+        "[Co(ox)$_{3}$]$^{3-}$",
+        "cis-[Co(en)$_{2}$Cl$_{2}$]$^{+}$",
+        "trans-[Co(en)$_{2}$Cl$_{2}$]$^{+}$",
+        "[Co(en)$_{3}$]$^{3+}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/6/1) Q4",
+      "keyNote": "Official CBSE marking scheme key: (C) trans-[Co(en)$_{2}$Cl$_{2}$]$^{+}$."
+    },
+    {
+      "id": "ch05-q67",
+      "qNo": 67,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Isomerism in Coordination Compounds",
+      "type": "assertion-reason",
+      "assertion": "trans-[CrCl$_{2}$(ox)$_{2}$]$^{3-}$ shows optical isomerism.",
+      "reason": "Optical isomerism is common in octahedral complexes involving didentate ligands.",
+      "question": "Assertion (A): trans-[CrCl$_{2}$(ox)$_{2}$]$^{3-}$ shows optical isomerism.\nReason (R): Optical isomerism is common in octahedral complexes involving didentate ligands.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56/5/1) Q18",
+      "keyNote": "Official CBSE marking scheme key: (D) — Assertion (A) is false, but Reason (R) is true."
+    },
+    {
+      "id": "ch05-q68",
+      "qNo": 68,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Isomerism in Coordination Compounds",
+      "type": "assertion-reason",
+      "assertion": "Linkage isomerism arises in coordination compounds containing an ambidentate ligand.",
+      "reason": "An ambidentate ligand has two same donor atoms.",
+      "question": "Assertion (A): Linkage isomerism arises in coordination compounds containing an ambidentate ligand.\nReason (R): An ambidentate ligand has two same donor atoms.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/B) Q16",
+      "keyNote": "Official CBSE marking scheme key: (C) — Assertion (A) is true, but Reason (R) is false."
+    },
+    {
+      "id": "ch05-q74",
+      "qNo": 74,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Bonding in Coordination Compounds (VBT & CFT)",
+      "type": "mcq",
+      "question": "The CFSE (Δ$_{0}$) of [CoCl$_{6}$]$^{3-}$ is 18000 cm$^{-1}$. The CFSE ($\\Delta_t$) for [CoCl$_{4}$]$^{-}$ will be:",
+      "options": [
+        "18000 cm$^{-1}$",
+        "8000 cm$^{-1}$",
+        "2000 cm$^{-1}$",
+        "16000 cm$^{-1}$"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2022-23 Q8",
+      "keyNote": "Official CBSE marking scheme key: (B) 8000 cm$^{-1}$."
+    },
+    {
+      "id": "ch05-q75",
+      "qNo": 75,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Bonding in Coordination Compounds (VBT & CFT)",
+      "type": "mcq",
+      "question": "The magnetic moment of [NiCl$_{4}$]$^{2-}$ is: [Atomic number: Ni = 28]",
+      "options": [
+        "1.82 BM",
+        "2.82 BM",
+        "4.42 BM",
+        "5.46 BM"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/5/1) Q14",
+      "keyNote": "Official CBSE marking scheme key: (B) 2.82 BM."
+    },
+    {
+      "id": "ch05-q76",
+      "qNo": 76,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Bonding in Coordination Compounds (VBT & CFT)",
+      "type": "mcq",
+      "question": "Which of the following is diamagnetic in nature? [Atomic number: Co = 27]",
+      "options": [
+        "Co$^{3+}$, octahedral complex with strong field ligand",
+        "Co$^{3+}$, octahedral complex with weak field ligand",
+        "Co$^{3+}$, in a square planar complex",
+        "Co$^{3+}$, in a tetrahedral complex"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/3/1) Q3",
+      "keyNote": "Official CBSE marking scheme key: (A) Co$^{3+}$, octahedral complex with strong field ligand."
+    },
+    {
+      "id": "ch05-q77",
+      "qNo": 77,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Bonding in Coordination Compounds (VBT & CFT)",
+      "type": "mcq",
+      "question": "The geometry of diamagnetic nickel complex [Ni(CN)$_{4}$]$^{2-}$ is:",
+      "options": [
+        "Tetrahedral",
+        "Octahedral",
+        "Square planar",
+        "Distorted octahedral"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 Comp (56/S/1 Q3; 56/S/2 Q6; 56/S/3 Q3)",
+      "keyNote": "Official CBSE marking scheme key: (C) Square planar."
+    },
+    {
+      "id": "ch05-q78",
+      "qNo": 78,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Bonding in Coordination Compounds (VBT & CFT)",
+      "type": "mcq",
+      "question": "Considering the strength of the ligand, the lowest excitation energy will be observed in:",
+      "options": [
+        "[Co(H$_{2}$O)$_{6}$]$^{3+}$",
+        "[Co(NH$_{3}$)$_{6}$]$^{3+}$",
+        "[Co(CN)$_{6}$]$^{3-}$",
+        "[CoCl$_{6}$]$^{3-}$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 Comp (56/S/1 Q8; 56/S/2 Q3; 56/S/3 Q10)",
+      "keyNote": "Official CBSE marking scheme key: (D) [CoCl$_{6}$]$^{3-}$."
+    },
+    {
+      "id": "ch05-q79",
+      "qNo": 79,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Bonding in Coordination Compounds (VBT & CFT)",
+      "type": "mcq",
+      "question": "The diamagnetic species is: [At. No.: Co = 27, Fe = 26, Ni = 28]",
+      "options": [
+        "[Ni(CN)$_{4}$]$^{2-}$",
+        "[NiCl$_{4}$]$^{2-}$",
+        "[Fe(CN)$_{6}$]$^{3-}$",
+        "[CoF$_{6}$]$^{3-}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/2/1) Q6",
+      "keyNote": "Official CBSE marking scheme key: (A) [Ni(CN)$_{4}$]$^{2-}$."
+    },
+    {
+      "id": "ch05-q80",
+      "qNo": 80,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Bonding in Coordination Compounds (VBT & CFT)",
+      "type": "mcq",
+      "question": "Which of the following d-orbitals experience more repulsion in the crystal field splitting of an octahedral complex?",
+      "options": [
+        "d$_{xy}$, d$_{yz}$, d$_{xz}$",
+        "$d_{x^2-y^2}$, $d_{z^2}$",
+        "d$_{xy}$, $d_{x^2-y^2}$",
+        "d$_{xz}$, $d_{z^2}$"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (56/4/1) Q3",
+      "keyNote": "Official CBSE marking scheme key: (B) $d_{x^2-y^2}$, $d_{z^2}$."
+    },
+    {
+      "id": "ch05-q81",
+      "qNo": 81,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Bonding in Coordination Compounds (VBT & CFT)",
+      "type": "mcq",
+      "question": "Which of the following complexes is tetrahedral in shape?",
+      "options": [
+        "[Ni(CN)$_{4}$]$^{2-}$",
+        "[Cu(NH$_{3}$)$_{4}$]$^{2+}$",
+        "[NiCl$_{4}$]$^{2-}$",
+        "[Co(en)$_{3}$]$^{3+}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2026-27 Q2",
+      "keyNote": "Official CBSE marking scheme key: (C) [NiCl$_{4}$]$^{2-}$."
+    },
+    {
+      "id": "ch05-q82",
+      "qNo": 82,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Bonding in Coordination Compounds (VBT & CFT)",
+      "type": "assertion-reason",
+      "assertion": "Low spin tetrahedral complexes are rarely observed.",
+      "reason": "Crystal field splitting energy is less than pairing energy for tetrahedral complexes.",
+      "question": "Assertion (A): Low spin tetrahedral complexes are rarely observed.\nReason (R): Crystal field splitting energy is less than pairing energy for tetrahedral complexes.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/1/1) Q18",
+      "keyNote": "Official CBSE marking scheme key: (A) — Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A)."
+    },
+    {
+      "id": "ch05-q83",
+      "qNo": 83,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Bonding in Coordination Compounds (VBT & CFT)",
+      "type": "assertion-reason",
+      "assertion": "[Mn(CN)$_{6}$]$^{3-}$ has a magnetic moment of two unpaired electrons while [MnCl$_{6}$]$^{3-}$ has a paramagnetic moment of four unpaired electrons.",
+      "reason": "[Mn(CN)$_{6}$]$^{3-}$ is an inner orbital complex involving d$^{2}$sp$^{3}$ hybridisation, on the other hand, [MnCl$_{6}$]$^{3-}$ is an outer orbital complex involving sp$^{3}$d$^{2}$ hybridisation.",
+      "question": "Assertion (A): [Mn(CN)$_{6}$]$^{3-}$ has a magnetic moment of two unpaired electrons while [MnCl$_{6}$]$^{3-}$ has a paramagnetic moment of four unpaired electrons.\nReason (R): [Mn(CN)$_{6}$]$^{3-}$ is an inner orbital complex involving d$^{2}$sp$^{3}$ hybridisation, on the other hand, [MnCl$_{6}$]$^{3-}$ is an outer orbital complex involving sp$^{3}$d$^{2}$ hybridisation.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2024-25 Q13",
+      "keyNote": "Official CBSE marking scheme key: (A) — Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A)."
+    },
+    {
+      "id": "ch05-q84",
+      "qNo": 84,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Bonding in Coordination Compounds (VBT & CFT)",
+      "type": "assertion-reason",
+      "assertion": "[Co(NH$_{3}$)$_{6}$]$^{3+}$ is diamagnetic.",
+      "reason": "NH$_{3}$ is a strong field ligand and causes pairing of electrons.",
+      "question": "Assertion (A): [Co(NH$_{3}$)$_{6}$]$^{3+}$ is diamagnetic.\nReason (R): NH$_{3}$ is a strong field ligand and causes pairing of electrons.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2026-27 Q16",
+      "keyNote": "Official CBSE marking scheme key: (A) — Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A)."
+    },
+    {
+      "id": "ch05-q130",
+      "qNo": 130,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Metal Carbonyls, Stability & Applications",
+      "type": "mcq",
+      "question": "Amongst the following, the most stable complex is:",
+      "options": [
+        "[FeCl$_{6}$]$^{3-}$",
+        "[Fe(NH$_{3}$)$_{6}$]$^{3+}$",
+        "[Fe(H$_{2}$O)$_{6}$]$^{3+}$",
+        "[Fe(C$_{2}$O$_{4}$)$_{3}$]$^{3-}$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56/B) Q8; 2026 Comp (56(B)/7) Q8",
+      "keyNote": "Official CBSE marking scheme key: (D) [Fe(C$_{2}$O$_{4}$)$_{3}$]$^{3-}$."
+    },
+    {
+      "id": "ch05-q131",
+      "qNo": 131,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Metal Carbonyls, Stability & Applications",
+      "type": "mcq",
+      "question": "The oxidation state of Fe in [Fe(CO)$_{5}$] is:",
+      "options": [
+        "+2",
+        "0",
+        "+3",
+        "+5"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/2/1) Q2",
+      "keyNote": "Official CBSE marking scheme key: (B) 0."
+    },
+    {
+      "id": "ch05-q132",
+      "qNo": 132,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Metal Carbonyls, Stability & Applications",
+      "type": "mcq",
+      "question": "Which of the following is the most stable complex species?",
+      "options": [
+        "[Fe(C$_{2}$O$_{4}$)$_{3}$]$^{3-}$",
+        "[Fe(CN)$_{6}$]$^{3-}$",
+        "[Fe(CO)$_{5}$]",
+        "[Fe(H$_{2}$O)$_{6}$]$^{3+}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/3/1) Q14; 2024 Comp (56(B)/S) Q10",
+      "keyNote": "Official CBSE marking scheme key: (A) [Fe(C$_{2}$O$_{4}$)$_{3}$]$^{3-}$."
+    },
+    {
+      "id": "ch05-q133",
+      "qNo": 133,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Metal Carbonyls, Stability & Applications",
+      "type": "mcq",
+      "question": "The most stable complex among the following is:",
+      "options": [
+        "[Pt(NH$_{3}$)$_{2}$Cl$_{2}$]",
+        "[Ag(NH$_{3}$)$_{2}$]Cl",
+        "[Pt(en)$_{2}$Cl$_{2}$]$^{2+}$",
+        "K$_{4}$[Fe(CN)$_{6}$]"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 Comp (56/S/1 Q2; 56/S/3 Q6)",
+      "keyNote": "Official CBSE marking scheme key: (C) [Pt(en)$_{2}$Cl$_{2}$]$^{2+}$."
+    },
+    {
+      "id": "ch05-q134",
+      "qNo": 134,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Metal Carbonyls, Stability & Applications",
+      "type": "mcq",
+      "question": "The most stable complex among the following is:",
+      "options": [
+        "Na$_{2}$[Fe(CN)$_{5}$(NO)]",
+        "K$_{3}$[Fe(CN)$_{6}$]",
+        "[Cr(NH$_{3}$)$_{6}$]$^{3+}$",
+        "Na$_{2}$[Ni(EDTA)]"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 Comp (56/S/2) Q1",
+      "keyNote": "Official CBSE marking scheme key: (D) Na$_{2}$[Ni(EDTA)]."
+    },
+    {
+      "id": "ch05-q135",
+      "qNo": 135,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Metal Carbonyls, Stability & Applications",
+      "type": "mcq",
+      "question": "Vitamin B$_{12}$ is a complex compound of:",
+      "options": [
+        "Fe$^{2+}$",
+        "Mg$^{2+}$",
+        "Co$^{3+}$",
+        "Cu$^{2+}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/B) Q7",
+      "keyNote": "Official CBSE marking scheme key: (C) Co$^{3+}$."
+    },
+    {
+      "id": "ch05-q136",
+      "qNo": 136,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Metal Carbonyls, Stability & Applications",
+      "type": "mcq",
+      "question": "The chelating ligand used for the treatment of lead poisoning is:",
+      "options": [
+        "Ethane-1,2-diamine",
+        "Oxalate ion",
+        "Dimethylglyoxime",
+        "EDTA"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/4/1) Q4",
+      "keyNote": "Official CBSE marking scheme key: (D) EDTA."
+    },
+    {
+      "id": "ch05-q137",
+      "qNo": 137,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Metal Carbonyls, Stability & Applications",
+      "type": "assertion-reason",
+      "assertion": "Out of [Co(en)$_{3}$]$^{3+}$ and [Co(CN)$_{6}$]$^{3-}$, coordination compound [Co(en)$_{3}$]$^{3+}$ is a more stable complex.",
+      "reason": "Ethane-1,2-diamine is a chelating ligand.",
+      "question": "Assertion (A): Out of [Co(en)$_{3}$]$^{3+}$ and [Co(CN)$_{6}$]$^{3-}$, coordination compound [Co(en)$_{3}$]$^{3+}$ is a more stable complex.\nReason (R): Ethane-1,2-diamine is a chelating ligand.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 Comp (56/7/1 Q14; 56/7/2 Q15; 56/7/3 Q13)",
+      "keyNote": "Official CBSE marking scheme key: (A) — Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A)."
+    }
+  ]
+}

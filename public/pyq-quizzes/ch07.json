@@ -1,0 +1,1194 @@
+{
+  "chapterNumber": 7,
+  "slug": "alcohols-phenols-and-ethers",
+  "title": "Alcohols, Phenols and Ethers",
+  "yearRange": "2023–26 & SQPs 2023–27",
+  "totalQuestions": 67,
+  "mcqCount": 47,
+  "arCount": 20,
+  "questions": [
+    {
+      "id": "ch07-q01",
+      "qNo": 1,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Structures & Preparation of Alcohols and Phenols",
+      "type": "mcq",
+      "question": "What would be the major product of the given reaction?\nH$_{2}$C=O + CH$_{3}$MgI —(H$_{2}$O)→",
+      "options": [
+        "Ethanal",
+        "Propanol",
+        "Ethanol",
+        "Propanal"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 Comp (56/C/1, 2, 3)",
+      "keyNote": "Methanal + CH$_{3}$MgI followed by hydrolysis yields primary alcohol ethanol (CH$_{3}$CH$_{2}$OH)."
+    },
+    {
+      "id": "ch07-q02",
+      "qNo": 2,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Structures & Preparation of Alcohols and Phenols",
+      "type": "mcq",
+      "question": "Which of the following, on reaction with CH$_{3}$MgI and subsequent hydrolysis, will form a primary alcohol?",
+      "options": [
+        "HCHO",
+        "CH$_{3}$CHO",
+        "CH$_{3}$COCH$_{3}$",
+        "Benzaldehyde"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 Comp (56/C/B)",
+      "keyNote": "Only methanal (HCHO) yields a 1° alcohol with a Grignard reagent."
+    },
+    {
+      "id": "ch07-q03",
+      "qNo": 3,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Structures & Preparation of Alcohols and Phenols",
+      "type": "mcq",
+      "question": "Nucleophilic addition of Grignard reagent to ketones followed by hydrolysis with dilute acids forms:",
+      "options": [
+        "Alkene",
+        "Primary alcohol",
+        "Tertiary alcohol",
+        "Secondary alcohol"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/4/1)",
+      "keyNote": "Ketones react with Grignard reagents followed by hydrolysis to give 3° alcohols."
+    },
+    {
+      "id": "ch07-q04",
+      "qNo": 4,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Structures & Preparation of Alcohols and Phenols",
+      "type": "mcq",
+      "question": "Out of the following alkenes, the one which will produce tertiary butyl alcohol on acid-catalysed hydration is:",
+      "options": [
+        "CH$_{3}$CH$_{2}$CH=CH$_{2}$",
+        "CH$_{3}$CH=CH$_{2}$",
+        "CH$_{3}$–CH=CH–CH$_{3}$",
+        "(CH$_{3}$)$_{2}$C=CH$_{2}$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/5/1)",
+      "keyNote": "Markovnikov hydration of 2-methylpropene ((CH$_{3}$)$_{2}$C=CH$_{2}$) yields (CH$_{3}$)$_{3}$C–OH."
+    },
+    {
+      "id": "ch07-q05",
+      "qNo": 5,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Structures & Preparation of Alcohols and Phenols",
+      "type": "mcq",
+      "question": "Benzene diazonium chloride on hydrolysis gives:",
+      "options": [
+        "Chlorobenzene",
+        "Phenol",
+        "Anisole",
+        "Aniline"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56(B))",
+      "keyNote": "Warming aqueous C$_{6}$H$_{5}$N$_{2}$$^{+}$Cl$^{-}$ yields phenol (C$_{6}$H$_{5}$OH) + N$_{2}$ + HCl."
+    },
+    {
+      "id": "ch07-q06",
+      "qNo": 6,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Structures & Preparation of Alcohols and Phenols",
+      "type": "mcq",
+      "question": "Consider the reaction and identify B and C:",
+      "options": [
+        "B = C = Butanol",
+        "B = Butanol, C = Butene",
+        "B = Butan-2-ol, C = Butanol",
+        "B = Butene, C = Butan-2-ol"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2025-26",
+      "keyNote": "A = but-1-ene; acid hydration (Markovnikov) gives butan-2-ol (B), hydroboration-oxidation gives butan-1-ol (C).",
+      "diagram": "pyq-quiz-diagrams/ch07/fig_sqp26_q2_rxn.webp"
+    },
+    {
+      "id": "ch07-q07",
+      "qNo": 7,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Structures & Preparation of Alcohols and Phenols",
+      "type": "mcq",
+      "question": "Identify the Grignard reagent and carbonyl compound which on reaction followed by hydrolysis will give 3-methylpentan-3-ol:",
+      "options": [
+        "(i) and (iii)",
+        "(ii) and (iv)",
+        "(iii) and (iv)",
+        "(i) and (ii)"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2026-27",
+      "keyNote": "Both (i) pentan-3-one + CH$_{3}$MgCl and (ii) butan-2-one + C$_{2}$H$_{5}$MgCl yield 3-methylpentan-3-ol.",
+      "diagram": "pyq-quiz-diagrams/ch07/fig_sqp27_q8_opts.webp"
+    },
+    {
+      "id": "ch07-q23",
+      "qNo": 23,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "mcq",
+      "question": "Choose the compound which is more acidic than phenol:",
+      "options": [
+        "o-nitrophenol",
+        "ethanol",
+        "o-methylphenol",
+        "o-methoxyphenol"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 Comp (56/C/1, 2, 3)",
+      "keyNote": "Electron-withdrawing –NO$_{2}$ stabilises the phenoxide ion, increasing acidity over phenol."
+    },
+    {
+      "id": "ch07-q24",
+      "qNo": 24,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "mcq",
+      "question": "Which of the following is most acidic?",
+      "options": [
+        "Option (A) — see diagram above",
+        "Option (B) — see diagram above",
+        "Option (C) — see diagram above",
+        "Option (D) — see diagram above"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/2/1)",
+      "keyNote": "m-Chlorophenol has electron-withdrawing –Cl (–I effect) stabilising the phenoxide ion.",
+      "diagram": "pyq-quiz-diagrams/ch07/fig_2024_56_2_1_q5_opts.webp"
+    },
+    {
+      "id": "ch07-q25",
+      "qNo": 25,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "mcq",
+      "question": "Which one of the following compounds has the lowest $\\mathrm{p}K_a$ value?",
+      "options": [
+        "p-Cresol",
+        "p-Nitrophenol",
+        "m-Nitrophenol",
+        "2,4,6-Trinitrophenol"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/3/1)",
+      "keyNote": "Three –NO$_{2}$ groups strongly stabilise phenoxide ion; strongest acid has lowest $\\mathrm{p}K_a$."
+    },
+    {
+      "id": "ch07-q26",
+      "qNo": 26,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "mcq",
+      "question": "Phenol is less acidic than:",
+      "options": [
+        "Ethanol",
+        "o-cresol",
+        "p-cresol",
+        "o-nitrophenol"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56(B))",
+      "keyNote": "o-Nitrophenol is more acidic than phenol due to –I and –R effects of –NO$_{2}$."
+    },
+    {
+      "id": "ch07-q27",
+      "qNo": 27,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "mcq",
+      "question": "The reaction R–OH + Na → R–O$^{-}$Na$^{+}$ + 1/2 H$_{2}$(g) suggests that alcohols are:",
+      "options": [
+        "Acidic",
+        "Basic",
+        "Neutral",
+        "Amphoteric"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/7/1)",
+      "keyNote": "Reaction with active metal Na liberating H$_{2}$ demonstrates the acidic nature of alcohols."
+    },
+    {
+      "id": "ch07-q28",
+      "qNo": 28,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "assertion-reason",
+      "assertion": "The boiling point of ethanol is lower than that of diethyl ether.",
+      "reason": "In ethanol, the molecules are associated due to intermolecular hydrogen bonding, whereas in diethyl ether it is not possible.",
+      "question": "Assertion (A): The boiling point of ethanol is lower than that of diethyl ether.\nReason (R): In ethanol, the molecules are associated due to intermolecular hydrogen bonding, whereas in diethyl ether it is not possible.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56(B))",
+      "keyNote": "A is false (ethanol b.p. 351 K > diethyl ether b.p. 308 K); R is true."
+    },
+    {
+      "id": "ch07-q29",
+      "qNo": 29,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "assertion-reason",
+      "assertion": "The boiling point of ethanol is higher than that of dimethyl ether.",
+      "reason": "Ethanol molecules are associated through hydrogen bonding whereas in dimethyl ether, it is not possible.",
+      "question": "Assertion (A): The boiling point of ethanol is higher than that of dimethyl ether.\nReason (R): Ethanol molecules are associated through hydrogen bonding whereas in dimethyl ether, it is not possible.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/3/1)",
+      "keyNote": "Both true; intermolecular H-bonding explains ethanol's much higher boiling point."
+    },
+    {
+      "id": "ch07-q30",
+      "qNo": 30,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "assertion-reason",
+      "assertion": "p-Nitrophenol is less acidic than phenol.",
+      "reason": "Nitro group is electron withdrawing and helps in the stabilisation of p-nitrophenoxide ion.",
+      "question": "Assertion (A): p-Nitrophenol is less acidic than phenol.\nReason (R): Nitro group is electron withdrawing and helps in the stabilisation of p-nitrophenoxide ion.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/4/1)",
+      "keyNote": "A is false (p-nitrophenol is more acidic than phenol); R is true."
+    },
+    {
+      "id": "ch07-q31",
+      "qNo": 31,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "assertion-reason",
+      "assertion": "p-Methoxyphenol is a stronger acid than p-nitrophenol.",
+      "reason": "Methoxy group shows +I effect whereas nitro group shows –I effect.",
+      "question": "Assertion (A): p-Methoxyphenol is a stronger acid than p-nitrophenol.\nReason (R): Methoxy group shows +I effect whereas nitro group shows –I effect.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/5/1), 2025 Comp (56/S/2)",
+      "keyNote": "A is false (p-nitrophenol is much stronger); CBSE key is (D) treating R as electron-donating vs withdrawing."
+    },
+    {
+      "id": "ch07-q32",
+      "qNo": 32,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "assertion-reason",
+      "assertion": "o-Nitrophenol is a weaker acid than p-nitrophenol.",
+      "reason": "Intramolecular hydrogen bonding makes para-isomer stronger acid than ortho-isomer.",
+      "question": "Assertion (A): o-Nitrophenol is a weaker acid than p-nitrophenol.\nReason (R): Intramolecular hydrogen bonding makes para-isomer stronger acid than ortho-isomer.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 Comp (56(B)/S)",
+      "keyNote": "Both true; intramolecular H-bonding in o-nitrophenol hinders H$^{+}$ release relative to p-nitrophenol."
+    },
+    {
+      "id": "ch07-q33",
+      "qNo": 33,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "assertion-reason",
+      "assertion": "The boiling point of ethanol is higher than that of methoxymethane.",
+      "reason": "There is intramolecular hydrogen bonding in ethanol.",
+      "question": "Assertion (A): The boiling point of ethanol is higher than that of methoxymethane.\nReason (R): There is intramolecular hydrogen bonding in ethanol.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/1/1)",
+      "keyNote": "A is true; R is false (ethanol exhibits intermolecular, not intramolecular, H-bonding)."
+    },
+    {
+      "id": "ch07-q34",
+      "qNo": 34,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "assertion-reason",
+      "assertion": "Phenol is strongly acidic as compared to ethanol.",
+      "reason": "Phenoxide ion is more stable than ethoxide ion.",
+      "question": "Assertion (A): Phenol is strongly acidic as compared to ethanol.\nReason (R): Phenoxide ion is more stable than ethoxide ion.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/6/1)",
+      "keyNote": "Both true; resonance delocalisation stabilises phenoxide ion far more than ethoxide ion."
+    },
+    {
+      "id": "ch07-q35",
+      "qNo": 35,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "assertion-reason",
+      "assertion": "A mixture of o-nitrophenol and p-nitrophenol can be separated by steam distillation.",
+      "reason": "o-Nitrophenol is steam volatile due to intermolecular hydrogen bonding.",
+      "question": "Assertion (A): A mixture of o-nitrophenol and p-nitrophenol can be separated by steam distillation.\nReason (R): o-Nitrophenol is steam volatile due to intermolecular hydrogen bonding.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/7/1)",
+      "keyNote": "A is true; R is false (o-nitrophenol is steam volatile due to intramolecular H-bonding)."
+    },
+    {
+      "id": "ch07-q36",
+      "qNo": 36,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "assertion-reason",
+      "assertion": "p-Methoxyphenol is a stronger acid than p-nitrophenol.",
+      "reason": "Methoxy group is electron-donating group whereas nitro group is electron-withdrawing.",
+      "question": "Assertion (A): p-Methoxyphenol is a stronger acid than p-nitrophenol.\nReason (R): Methoxy group is electron-donating group whereas nitro group is electron-withdrawing.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 Comp (56/S/1, 3)",
+      "keyNote": "A is false (p-nitrophenol is stronger); R is true."
+    },
+    {
+      "id": "ch07-q37",
+      "qNo": 37,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "assertion-reason",
+      "assertion": "p-Nitrophenol is less acidic than phenol.",
+      "reason": "Nitro group is an electron-withdrawing group, which stabilises the phenoxide ion.",
+      "question": "Assertion (A): p-Nitrophenol is less acidic than phenol.\nReason (R): Nitro group is an electron-withdrawing group, which stabilises the phenoxide ion.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56(B))",
+      "keyNote": "A is false (p-nitrophenol is more acidic than phenol); R is true."
+    },
+    {
+      "id": "ch07-q38",
+      "qNo": 38,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "assertion-reason",
+      "assertion": "Phenol is less acidic than 4-methylphenol.",
+      "reason": "The presence of an electron releasing group in phenol makes it less acidic.",
+      "question": "Assertion (A): Phenol is less acidic than 4-methylphenol.\nReason (R): The presence of an electron releasing group in phenol makes it less acidic.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/3/1)",
+      "keyNote": "A is false (phenol is more acidic than 4-methylphenol); R is true."
+    },
+    {
+      "id": "ch07-q39",
+      "qNo": 39,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "assertion-reason",
+      "assertion": "Alcohols act as Bronsted bases as well as Bronsted acids.",
+      "reason": "It is due to the presence of unshared electron pairs on oxygen atom and presence of polar O–H bond.",
+      "question": "Assertion (A): Alcohols act as Bronsted bases as well as Bronsted acids.\nReason (R): It is due to the presence of unshared electron pairs on oxygen atom and presence of polar O–H bond.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/4/1)",
+      "keyNote": "Both true; lone pairs on O accept H$^{+}$ (base) and polar O–H donates H$^{+}$ (acid)."
+    },
+    {
+      "id": "ch07-q40",
+      "qNo": 40,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "assertion-reason",
+      "assertion": "p-Nitrophenol is more acidic than phenol.",
+      "reason": "Nitro group is an electron-withdrawing group, it stabilises phenoxide ion by dispersal of negative charge.",
+      "question": "Assertion (A): p-Nitrophenol is more acidic than phenol.\nReason (R): Nitro group is an electron-withdrawing group, it stabilises phenoxide ion by dispersal of negative charge.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/5/1)",
+      "keyNote": "Both true; –NO$_{2}$ stabilises phenoxide ion via –I and –R charge dispersal."
+    },
+    {
+      "id": "ch07-q41",
+      "qNo": 41,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties & Acidity of Alcohols and Phenols",
+      "type": "assertion-reason",
+      "assertion": "Alcohols react both as nucleophiles and electrophiles.",
+      "reason": "The bond between C–O is broken when alcohols react as nucleophiles.",
+      "question": "Assertion (A): Alcohols react both as nucleophiles and electrophiles.\nReason (R): The bond between C–O is broken when alcohols react as nucleophiles.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2023-24",
+      "keyNote": "A is true; R is false (O–H bond breaks as nucleophile; C–O bond breaks as electrophile)."
+    },
+    {
+      "id": "ch07-q52",
+      "qNo": 52,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "In the reaction R–OH + HCl —(ZnCl$_{2}$)→ RCl + H$_{2}$O, what is the correct order of reactivity of alcohol?",
+      "options": [
+        "1° < 2° < 3°",
+        "1° > 3° > 2°",
+        "1° > 2° > 3°",
+        "3° > 1° > 2°"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/1/1)",
+      "keyNote": "Lucas reactivity increases with carbocation stability: 1° < 2° < 3°."
+    },
+    {
+      "id": "ch07-q53",
+      "qNo": 53,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "Aspirin is obtained by the acetylation of which of the following compounds?",
+      "options": [
+        "Salicylaldehyde",
+        "Salicylic acid",
+        "Acetyl salicylic acid",
+        "Phenol"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/3/1)",
+      "keyNote": "Acetylation of salicylic acid with (CH$_{3}$CO)$_{2}$O / H$^{+}$ gives aspirin."
+    },
+    {
+      "id": "ch07-q54",
+      "qNo": 54,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "Which of the following alcohols will not undergo oxidation?",
+      "options": [
+        "Butanol",
+        "Butan-2-ol",
+        "2-Methylbutan-2-ol",
+        "3-Methylbutan-2-ol"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/5/1)",
+      "keyNote": "2-Methylbutan-2-ol is a 3° alcohol lacking an alpha-hydrogen atom."
+    },
+    {
+      "id": "ch07-q55",
+      "qNo": 55,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "Which of the following compound is called Picric acid?",
+      "options": [
+        "p-Nitrophenol",
+        "2,4-Dinitrophenol",
+        "2,4,6-Trinitrophenol",
+        "2,6-Dinitrophenol"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 Comp (56/C/B)",
+      "keyNote": "Picric acid is 2,4,6-trinitrophenol."
+    },
+    {
+      "id": "ch07-q56",
+      "qNo": 56,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "Which of the following compounds will give a ketone on oxidation with chromic anhydride (CrO$_{3}$)?",
+      "options": [
+        "(CH$_{3}$)$_{2}$CH–CH$_{2}$OH",
+        "CH$_{3}$CH$_{2}$CH$_{2}$OH",
+        "(CH$_{3}$)$_{3}$C–OH",
+        "CH$_{3}$–CH$_{2}$–CH(OH)–CH$_{3}$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/1/1)",
+      "keyNote": "Butan-2-ol is a secondary alcohol, which oxidises with CrO$_{3}$ to butanone."
+    },
+    {
+      "id": "ch07-q57",
+      "qNo": 57,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "The correct order of the ease of dehydration of the following alcohols by the action of conc. H$_{2}$SO$_{4}$ is:",
+      "options": [
+        "(CH$_{3}$)$_{3}$C–OH > (CH$_{3}$)$_{2}$CH–OH > CH$_{3}$CH$_{2}$–OH",
+        "(CH$_{3}$)$_{2}$CH–OH > CH$_{3}$CH$_{2}$–OH > (CH$_{3}$)$_{3}$C–OH",
+        "CH$_{3}$CH$_{2}$–OH > (CH$_{3}$)$_{2}$CH–OH > (CH$_{3}$)$_{3}$C–OH",
+        "(CH$_{3}$)$_{2}$CH–OH > (CH$_{3}$)$_{3}$C–OH > CH$_{3}$CH$_{2}$–OH"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/1/1)",
+      "keyNote": "Ease of acid-catalysed dehydration follows carbocation stability: 3° > 2° > 1°."
+    },
+    {
+      "id": "ch07-q58",
+      "qNo": 58,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "Match the reagents required for the given reactions:\nI. Oxidation of primary alcohols to aldehydes — (p) NaBH$_{4}$\nII. Butan-2-one to Butan-2-ol — (q) 85% phosphoric acid at 440 K\nIII. Bromination of Phenol to 2,4,6-Tribromophenol — (r) PCC\nIV. Dehydration of propan-2-ol to propene — (s) Bromine water",
+      "options": [
+        "I–(r), II–(p), III–(s), IV–(q)",
+        "I–(q), II–(r), III–(p), IV–(s)",
+        "I–(s), II–(q), III–(p), IV–(r)",
+        "I–(p), II–(s), III–(r), IV–(q)"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/4/1)",
+      "keyNote": "I–PCC (r), II–NaBH$_{4}$ (p), III–Br$_{2}$ water (s), IV–85% H$_{3}$PO$_{4}$ at 440 K (q)."
+    },
+    {
+      "id": "ch07-q59",
+      "qNo": 59,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "The compound which undergoes dehydration most easily is:",
+      "options": [
+        "2-Methylpropan-2-ol",
+        "Ethanol",
+        "2-Methylbutan-2-ol",
+        "Propan-1-ol"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56(B))",
+      "keyNote": "2-Methylbutan-2-ol is a 3° alcohol forming a more substituted trisubstituted alkene (2-methylbut-2-ene)."
+    },
+    {
+      "id": "ch07-q60",
+      "qNo": 60,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "What will be formed after oxidation reaction of secondary alcohol with chromic anhydride (CrO$_{3}$)?",
+      "options": [
+        "Aldehyde",
+        "Ketone",
+        "Carboxylic acid",
+        "Ester"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/2/1)",
+      "keyNote": "Secondary alcohols oxidise with CrO$_{3}$ to form ketones."
+    },
+    {
+      "id": "ch07-q61",
+      "qNo": 61,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "The conversion of phenol to salicylic acid can be accomplished by:",
+      "options": [
+        "Reimer–Tiemann reaction",
+        "Friedel–Crafts reaction",
+        "Kolbe reaction",
+        "Coupling reaction"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/2/1)",
+      "keyNote": "Kolbe's reaction (NaOH, CO$_{2}$, H$^{+}$) converts phenol into 2-hydroxybenzoic acid (salicylic acid)."
+    },
+    {
+      "id": "ch07-q62",
+      "qNo": 62,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "Alkenes are formed by heating alcohols with conc. H$_{2}$SO$_{4}$. The first step in the reaction is:",
+      "options": [
+        "formation of carbocation",
+        "formation of ester",
+        "protonation of alcohol molecule",
+        "elimination of water"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/4/1)",
+      "keyNote": "Step 1 of acid-catalysed dehydration is fast protonation of the alcohol to form oxonium ion."
+    },
+    {
+      "id": "ch07-q63",
+      "qNo": 63,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "CH$_{3}$CH$_{2}$OH can be converted to CH$_{3}$CHO by:",
+      "options": [
+        "catalytic hydrogenation",
+        "treatment with LiAlH$_{4}$",
+        "treatment with PCC",
+        "treatment with KMnO$_{4}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/5/1)",
+      "keyNote": "PCC selectively oxidises 1° alcohols to aldehydes without over-oxidation."
+    },
+    {
+      "id": "ch07-q64",
+      "qNo": 64,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "At low temperature, phenol reacts with Br$_{2}$ in CS$_{2}$ to form:",
+      "options": [
+        "2,4,6-tribromophenol",
+        "p-bromophenol",
+        "o- and p-bromophenol",
+        "2,4-dibromophenol"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/7/1)",
+      "keyNote": "In low-polarity CS$_{2}$ at 273 K, phenol undergoes monobromination to o- and p-bromophenol (p major)."
+    },
+    {
+      "id": "ch07-q65",
+      "qNo": 65,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "Out of the following organic compounds, the one which will react with Lucas reagent at room temperature is:",
+      "options": [
+        "CH$_{2}$=CH–CH$_{2}$OH",
+        "CH$_{3}$CH$_{2}$CH$_{2}$OH",
+        "C$_{6}$H$_{5}$CH$_{2}$OH",
+        "(CH$_{3}$)$_{3}$COH"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 Comp (56/S/1, 2, 3)",
+      "keyNote": "(CH$_{3}$)$_{3}$COH is a 3° alcohol that produces immediate turbidity with Lucas reagent at room temperature."
+    },
+    {
+      "id": "ch07-q66",
+      "qNo": 66,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "Propan-2-ol on oxidation with CrO$_{3}$ gives:",
+      "options": [
+        "Propanal",
+        "Propanoic acid",
+        "Propene",
+        "Propanone"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56(B))",
+      "keyNote": "Secondary alcohol propan-2-ol oxidises with CrO$_{3}$ to propanone."
+    },
+    {
+      "id": "ch07-q67",
+      "qNo": 67,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "Aspirin is obtained by acetylation of:",
+      "options": [
+        "Phenol",
+        "Salicylaldehyde",
+        "2-Hydroxybenzoic acid",
+        "Benzoic acid"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/1/1)",
+      "keyNote": "2-Hydroxybenzoic acid is the IUPAC name of salicylic acid."
+    },
+    {
+      "id": "ch07-q68",
+      "qNo": 68,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "At low temperature, phenol reacts with dil. HNO$_{3}$ to yield:",
+      "options": [
+        "2,4,6-Trinitrophenol",
+        "o-Nitrophenol only",
+        "p-Nitrophenol only",
+        "ortho- and para-nitrophenol"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/1/1)",
+      "keyNote": "Dilute HNO$_{3}$ at 298 K yields a mixture of o-nitrophenol and p-nitrophenol."
+    },
+    {
+      "id": "ch07-q69",
+      "qNo": 69,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "The intermediate formed during the slowest step involved in the dehydration of alcohol is:",
+      "options": [
+        "protonated alcohol",
+        "carbanion",
+        "free radical",
+        "carbocation"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/3/1)",
+      "keyNote": "Loss of H$_{2}$O from protonated alcohol (slow, rate-determining step) forms a carbocation."
+    },
+    {
+      "id": "ch07-q70",
+      "qNo": 70,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "Lucas reagent produces cloudiness immediately with:",
+      "options": [
+        "2-methyl-1-propanol",
+        "Butan-2-ol",
+        "2-methyl-2-propanol",
+        "Butan-1-ol"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/4/1)",
+      "keyNote": "2-Methyl-2-propanol is a 3° alcohol giving immediate turbidity with Lucas reagent."
+    },
+    {
+      "id": "ch07-q71",
+      "qNo": 71,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "Primary, secondary and tertiary alcohols can be distinguished by:",
+      "options": [
+        "Lucas test",
+        "Fehling's test",
+        "Tollens' test",
+        "Hinsberg's test"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/5/1)",
+      "keyNote": "Lucas reagent (conc. HCl + anhyd. ZnCl$_{2}$) distinguishes 1°, 2°, and 3° alcohols."
+    },
+    {
+      "id": "ch07-q72",
+      "qNo": 72,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "Phenol, on heating with conc. HNO$_{3}$, gives:",
+      "options": [
+        "o-Nitrophenol",
+        "p-Nitrophenol",
+        "Picric acid",
+        "Sodium phenoxide"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 Comp (56/7/1, 2, 3)",
+      "keyNote": "Conc. HNO$_{3}$ converts phenol into 2,4,6-trinitrophenol (picric acid)."
+    },
+    {
+      "id": "ch07-q73",
+      "qNo": 73,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "The correct order of reactivity of alcohols with Lucas reagent is:",
+      "options": [
+        "3° > 1° > 2°",
+        "2° > 1° > 3°",
+        "1° > 2° > 3°",
+        "3° > 2° > 1°"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 Comp (56/7/1, 2, 3)",
+      "keyNote": "Lucas test reactivity follows carbocation stability: 3° > 2° > 1°."
+    },
+    {
+      "id": "ch07-q74",
+      "qNo": 74,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "The major product of acid-catalysed dehydration of 1-methylcyclohexanol is:",
+      "options": [
+        "1-methylcyclohexane",
+        "1-methylcyclohexene",
+        "1-cyclohexylmethanol",
+        "1-methylenecyclohexane"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2022-23",
+      "keyNote": "Saytzeff rule favours the more substituted endocyclic alkene, 1-methylcyclohexene."
+    },
+    {
+      "id": "ch07-q75",
+      "qNo": 75,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "mcq",
+      "question": "Which of the following observation is shown by 2-phenylethanol with Lucas reagent?",
+      "options": [
+        "Turbidity will be observed within five minutes",
+        "No turbidity will be observed",
+        "Turbidity will be observed immediately",
+        "Turbidity will be observed at room temperature but will disappear after five minutes"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2023-24",
+      "keyNote": "2-Phenylethanol (C$_{6}$H$_{5}$CH$_{2}$CH$_{2}$OH) is a 1° alcohol; no turbidity appears at room temperature."
+    },
+    {
+      "id": "ch07-q76",
+      "qNo": 76,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "assertion-reason",
+      "assertion": "Phenol gives 2,4,6-trinitrophenol on treatment with concentrated HNO$_{3}$ and concentrated H$_{2}$SO$_{4}$.",
+      "reason": "–OH group in phenol is m-directing.",
+      "question": "Assertion (A): Phenol gives 2,4,6-trinitrophenol on treatment with concentrated HNO$_{3}$ and concentrated H$_{2}$SO$_{4}$.\nReason (R): –OH group in phenol is m-directing.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 Comp (56/C/1, 2, 3)",
+      "keyNote": "A is true; R is false (–OH group is strongly activating and o,p-directing)."
+    },
+    {
+      "id": "ch07-q77",
+      "qNo": 77,
+      "topicNumber": 3,
+      "topicTitle": "Chemical Reactions of Alcohols & Phenols",
+      "type": "assertion-reason",
+      "assertion": "The presence of –OH group in phenols directs the incoming group to meta position in the ring.",
+      "reason": "–OH group in phenols activates the aromatic ring towards electrophilic substitution reaction.",
+      "question": "Assertion (A): The presence of –OH group in phenols directs the incoming group to meta position in the ring.\nReason (R): –OH group in phenols activates the aromatic ring towards electrophilic substitution reaction.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/1/1)",
+      "keyNote": "A is false (–OH is o,p-directing); R is true."
+    },
+    {
+      "id": "ch07-q97",
+      "qNo": 97,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "mcq",
+      "question": "When diethyl ether is heated with excess of HI, it produces:",
+      "options": [
+        "ethanol",
+        "iodoform",
+        "methyl iodide",
+        "ethyl iodide"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56/4/1)",
+      "keyNote": "C$_{2}$H$_{5}$–O–C$_{2}$H$_{5}$ + 2 HI (excess, Δ) → 2 C$_{2}$H$_{5}$I + H$_{2}$O."
+    },
+    {
+      "id": "ch07-q98",
+      "qNo": 98,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "mcq",
+      "question": "The reaction of an alkyl halide with sodium alkoxide forming ether is known as:",
+      "options": [
+        "Wurtz reaction",
+        "Reimer–Tiemann reaction",
+        "Williamson synthesis",
+        "Kolbe reaction"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/1/1)",
+      "keyNote": "R–X + R'O$^{-}$Na$^{+}$ → R–O–R' + NaX is Williamson ether synthesis."
+    },
+    {
+      "id": "ch07-q99",
+      "qNo": 99,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "mcq",
+      "question": "Anisole reacts with HI to give:",
+      "options": [
+        "Option (A) — see diagram above",
+        "Option (B) — see diagram above",
+        "Option (C) — see diagram above",
+        "Option (D) — see diagram above"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/2/1)",
+      "keyNote": "Cleavage occurs at the weaker O–CH$_{3}$ bond giving phenol + CH$_{3}$I.",
+      "diagram": "pyq-quiz-diagrams/ch07/fig_2024_56_2_1_q6_opts.webp"
+    },
+    {
+      "id": "ch07-q100",
+      "qNo": 100,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "mcq",
+      "question": "Ethanol on heating with conc. H$_{2}$SO$_{4}$ at 413 K gives:",
+      "options": [
+        "C$_{2}$H$_{5}$OSO$_{3}$H",
+        "C$_{2}$H$_{5}$–O–CH$_{3}$",
+        "C$_{2}$H$_{5}$–O–C$_{2}$H$_{5}$",
+        "CH$_{2}$=CH$_{2}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/2/1)",
+      "keyNote": "At 413 K, intermolecular dehydration of ethanol yields ethoxyethane (C$_{2}$H$_{5}$–O–C$_{2}$H$_{5}$)."
+    },
+    {
+      "id": "ch07-q101",
+      "qNo": 101,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "mcq",
+      "question": "(CH$_{3}$)$_{2}$CH–O–CH$_{3}$ when treated with HI gives:",
+      "options": [
+        "(CH$_{3}$)$_{2}$CH–I + CH$_{3}$OH",
+        "(CH$_{3}$)$_{2}$CH–OH + CH$_{3}$–I",
+        "(CH$_{3}$)$_{2}$CH–I + CH$_{3}$–I",
+        "(CH$_{3}$)$_{2}$CH–OH + CH$_{3}$OH"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (56/3/1)",
+      "keyNote": "$\\mathrm{S_N2}$ attack of I$^{-}$ occurs at the less hindered methyl carbon giving CH$_{3}$I + (CH$_{3}$)$_{2}$CHOH."
+    },
+    {
+      "id": "ch07-q102",
+      "qNo": 102,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "mcq",
+      "question": "Williamson's synthesis of preparing dimethyl ether is a/an:",
+      "options": [
+        "electrophilic substitution",
+        "$\\mathrm{S_N1}$ reaction",
+        "electrophilic addition",
+        "$\\mathrm{S_N2}$ reaction"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 Comp (56/S/1, 2, 3)",
+      "keyNote": "Williamson synthesis proceeds via $\\mathrm{S_N2}$ attack of alkoxide ion on a primary alkyl halide."
+    },
+    {
+      "id": "ch07-q103",
+      "qNo": 103,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "mcq",
+      "question": "Williamson synthesis of preparing unsymmetrical ether is:",
+      "options": [
+        "$\\mathrm{S_N1}$ reaction",
+        "$\\mathrm{S_N2}$ reaction",
+        "Electrophilic addition reaction",
+        "Elimination reaction"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/6/1)",
+      "keyNote": "Williamson synthesis is a bimolecular nucleophilic substitution ($\\mathrm{S_N2}$) reaction."
+    },
+    {
+      "id": "ch07-q104",
+      "qNo": 104,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "mcq",
+      "question": "When phenyl methyl ether is heated with HI, it produces:",
+      "options": [
+        "Methyl chloride and iodobenzene",
+        "Benzene and methanol",
+        "Iodobenzene and methanol",
+        "Phenol and methyl iodide"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 Comp (56/S/1, 2)",
+      "keyNote": "Aryl $\\mathrm{C}_{sp^2}$–O bond has partial double-bond character; O–CH$_{3}$ cleaves to phenol + CH$_{3}$I."
+    },
+    {
+      "id": "ch07-q105",
+      "qNo": 105,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "mcq",
+      "question": "When phenyl ethyl ether is heated with HI, it produces:",
+      "options": [
+        "Phenol and ethyl iodide",
+        "Iodobenzene and ethanol",
+        "Benzene and ethanol",
+        "Ethyl chloride and iodobenzene"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 Comp (56/S/3)",
+      "keyNote": "Cleavage occurs at the weaker O–C$_{2}$H$_{5}$ bond yielding phenol and ethyl iodide."
+    },
+    {
+      "id": "ch07-q106",
+      "qNo": 106,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "mcq",
+      "question": "What would be the major product of the following reaction?\nC$_{6}$H$_{5}$–CH$_{2}$–O–C$_{6}$H$_{5}$ + HBr → A + B",
+      "options": [
+        "A = C$_{6}$H$_{5}$CH$_{2}$OH, B = C$_{6}$H$_{6}$",
+        "A = C$_{6}$H$_{5}$CH$_{2}$OH, B = C$_{6}$H$_{5}$Br",
+        "A = C$_{6}$H$_{5}$CH$_{3}$, B = C$_{6}$H$_{5}$Br",
+        "A = C$_{6}$H$_{5}$CH$_{2}$Br, B = C$_{6}$H$_{5}$OH"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2022-23",
+      "keyNote": "Benzylic C–O bond cleaves (stable benzyl carbocation / aryl–O partial double bond) giving C$_{6}$H$_{5}$CH$_{2}$Br + C$_{6}$H$_{5}$OH."
+    },
+    {
+      "id": "ch07-q107",
+      "qNo": 107,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "mcq",
+      "question": "Anisole undergoes bromination with bromine in ethanoic acid even in the absence of iron(III) bromide catalyst:",
+      "options": [
+        "Due to the activation of benzene ring by the methoxy group.",
+        "Due to the de-activation of benzene ring by the methoxy group.",
+        "Due to the increase in electron density at ortho and para positions.",
+        "Due to the formation of stable carbocation."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2023-24",
+      "keyNote": "Strong +R activation of the benzene ring by –OCH$_{3}$ enables bromination without FeBr$_{3}$."
+    },
+    {
+      "id": "ch07-q108",
+      "qNo": 108,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "assertion-reason",
+      "assertion": "(CH$_{3}$)$_{3}$C–O–CH$_{3}$ gives (CH$_{3}$)$_{3}$C–I and CH$_{3}$OH on treatment with HI.",
+      "reason": "The reaction occurs by $\\mathrm{S_N1}$ mechanism.",
+      "question": "Assertion (A): (CH$_{3}$)$_{3}$C–O–CH$_{3}$ gives (CH$_{3}$)$_{3}$C–I and CH$_{3}$OH on treatment with HI.\nReason (R): The reaction occurs by $\\mathrm{S_N1}$ mechanism.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56(B))",
+      "keyNote": "Both true; cleavage proceeds via $\\mathrm{S_N1}$ forming the stable 3° carbocation (CH$_{3}$)$_{3}$C$^{+}$."
+    },
+    {
+      "id": "ch07-q109",
+      "qNo": 109,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "assertion-reason",
+      "assertion": "Methoxyethane reacts with HI to give ethanol and iodomethane.",
+      "reason": "Reaction of methoxyethane with HI follows $\\mathrm{S_N1}$ mechanism.",
+      "question": "Assertion (A): Methoxyethane reacts with HI to give ethanol and iodomethane.\nReason (R): Reaction of methoxyethane with HI follows $\\mathrm{S_N1}$ mechanism.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 Comp (56(B)/S)",
+      "keyNote": "A is true; R is false (cleavage of primary/methyl ether with HI follows $\\mathrm{S_N2}$ mechanism)."
+    },
+    {
+      "id": "ch07-q110",
+      "qNo": 110,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "assertion-reason",
+      "assertion": "An ether is more volatile than an alcohol of comparable molecular mass.",
+      "reason": "Ethers are polar in nature.",
+      "question": "Assertion (A): An ether is more volatile than an alcohol of comparable molecular mass.\nReason (R): Ethers are polar in nature.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2022-23",
+      "keyNote": "Both true, but higher volatility of ethers is due to absence of intermolecular H-bonding, not polarity."
+    },
+    {
+      "id": "ch07-q111",
+      "qNo": 111,
+      "topicNumber": 4,
+      "topicTitle": "Ethers — Preparation, Properties & Reactions",
+      "type": "assertion-reason",
+      "assertion": "Miscibility of ethers with water resembles those of alcohols of the same molecular mass.",
+      "reason": "The oxygen of ether can also form hydrogen bonds with water.",
+      "question": "Assertion (A): Miscibility of ethers with water resembles those of alcohols of the same molecular mass.\nReason (R): The oxygen of ether can also form hydrogen bonds with water.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2026-27",
+      "keyNote": "Both true; ether oxygen forms H-bonds with water molecules, explaining comparable miscibility."
+    }
+  ]
+}

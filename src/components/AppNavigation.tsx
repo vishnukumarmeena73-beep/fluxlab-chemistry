@@ -74,10 +74,10 @@ export const AppNavigation: React.FC<AppNavigationProps> = ({
             </Link>
           </div>
 
-          {/* Zone 2: 5 clean single-line navigation links */}
+          {/* Zone 2: clean single-line navigation links */}
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-1 lg:gap-1.5 text-sm font-medium"
+            className="hidden md:flex items-center gap-1 lg:gap-1.5 text-xs lg:text-sm font-medium"
           >
             {NAV_TABS.map((tab) => {
               const active = isTabActive(tab.id);
@@ -85,7 +85,7 @@ export const AppNavigation: React.FC<AppNavigationProps> = ({
                 <Link
                   key={tab.id}
                   to={tab.to}
-                  className={`px-3 lg:px-3.5 py-2 rounded-full transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-2.5 lg:px-3.5 py-2 rounded-full transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-[#1A1918] text-[#FAF8F6] dark:bg-[#F5F3EF] dark:text-[#121316]'
                       : 'text-stone-600 dark:text-stone-300 hover:text-[#1A1918] dark:hover:text-white hover:bg-[#F2EFEA] dark:hover:bg-[#1E2027]'
@@ -95,6 +95,16 @@ export const AppNavigation: React.FC<AppNavigationProps> = ({
                 </Link>
               );
             })}
+            <Link
+              to="/pyq-bank"
+              className={`px-2.5 lg:px-3.5 py-2 rounded-full transition-colors whitespace-nowrap shrink-0 ${
+                location.pathname.startsWith('/pyq-bank')
+                  ? 'bg-[#1A1918] text-[#FAF8F6] dark:bg-[#F5F3EF] dark:text-[#121316]'
+                  : 'text-stone-600 dark:text-stone-300 hover:text-[#1A1918] dark:hover:text-white hover:bg-[#F2EFEA] dark:hover:bg-[#1E2027]'
+              }`}
+            >
+              PYQ Bank
+            </Link>
           </nav>
 
           {/* Zone 3: Quick Class Wing & Theme Switch */}

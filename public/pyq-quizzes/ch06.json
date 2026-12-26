@@ -1,0 +1,874 @@
+{
+  "chapterNumber": 6,
+  "slug": "haloalkanes-and-haloarenes",
+  "title": "Haloalkanes and Haloarenes",
+  "yearRange": "2023–26 & SQPs 2023–27",
+  "totalQuestions": 49,
+  "mcqCount": 37,
+  "arCount": 12,
+  "questions": [
+    {
+      "id": "ch06-q01",
+      "qNo": 1,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Nomenclature, Nature of C–X Bond & Preparation",
+      "type": "mcq",
+      "question": "The synthesis of alkyl fluoride is best obtained from :",
+      "options": [
+        "Free radicals",
+        "Swarts reaction",
+        "Sandmeyer reaction",
+        "Finkelstein reaction"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/1/1)",
+      "keyNote": "Swarts reaction (R–X + AgF/Hg$_{2}$F$_{2}$/CoF$_{2}$/SbF$_{3}$ → R–F)."
+    },
+    {
+      "id": "ch06-q02",
+      "qNo": 2,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Nomenclature, Nature of C–X Bond & Preparation",
+      "type": "mcq",
+      "question": "The synthesis of alkyl fluoride is best accomplished by :",
+      "options": [
+        "Sandmeyer reaction",
+        "Finkelstein reaction",
+        "Wurtz reaction",
+        "Swarts reaction"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56(B))",
+      "keyNote": "Swarts reaction is the standard method for alkyl fluorides."
+    },
+    {
+      "id": "ch06-q03",
+      "qNo": 3,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Nomenclature, Nature of C–X Bond & Preparation",
+      "type": "mcq",
+      "question": "The synthesis of alkyl iodide is best done by :",
+      "options": [
+        "Swarts reaction",
+        "Wurtz reaction",
+        "Sandmeyer reaction",
+        "Finkelstein reaction"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 Comp (56(B)/S)",
+      "keyNote": "Finkelstein reaction (R–X + NaI in dry acetone → R–I)."
+    },
+    {
+      "id": "ch06-q04",
+      "qNo": 4,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Nomenclature, Nature of C–X Bond & Preparation",
+      "type": "mcq",
+      "question": "The correct IUPAC name of (CH$_{3}$)$_{3}$C–CH$_{2}$Br is :",
+      "options": [
+        "2,2-Dimethyl-2-bromopropane",
+        "1-Bromo-2,2,2-trimethylethane",
+        "2-Bromo-1,1,1-trimethylethane",
+        "1-Bromo-2,2-dimethylpropane"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 Comp (56/S/1, 2, 3)",
+      "keyNote": "Longest chain is propane; Br at C-1, two CH$_{3}$ at C-2."
+    },
+    {
+      "id": "ch06-q05",
+      "qNo": 5,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Nomenclature, Nature of C–X Bond & Preparation",
+      "type": "mcq",
+      "question": "Which is the correct IUPAC name for the compound shown below ?",
+      "options": [
+        "Methylchlorobenzene",
+        "Toluene",
+        "1-Chloro-4-methylbenzene",
+        "1-Methyl-4-chlorobenzene"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/2/1)",
+      "keyNote": "Alphabetical priority: 1-Chloro-4-methylbenzene.",
+      "diagram": "pyq-quiz-diagrams/ch06/fig_2025_56_2_1_q7.webp"
+    },
+    {
+      "id": "ch06-q06",
+      "qNo": 6,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Nomenclature, Nature of C–X Bond & Preparation",
+      "type": "mcq",
+      "question": "Which one of the following halides contains $\\mathrm{C}_{sp^2}$–X bond ?",
+      "options": [
+        "Alkyl halide",
+        "Allyl halide",
+        "Benzyl halide",
+        "Vinyl halide"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 Comp (56/S/1, 2, 3)",
+      "keyNote": "Vinyl halide has halogen directly bonded to $sp^2$ double-bonded carbon."
+    },
+    {
+      "id": "ch06-q07",
+      "qNo": 7,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Nomenclature, Nature of C–X Bond & Preparation",
+      "type": "mcq",
+      "question": "In the preparation of an alkyl halide from alcohol, which of the following reagents is preferred ?",
+      "options": [
+        "PCl$_{5}$",
+        "SOCl$_{2}$",
+        "PCl$_{3}$",
+        "HCl/ZnCl$_{2}$"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 Comp (56(B)/7)",
+      "keyNote": "SOCl$_{2}$ yields gaseous by-products (SO$_{2}$, HCl) leaving pure R–Cl."
+    },
+    {
+      "id": "ch06-q08",
+      "qNo": 8,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Nomenclature, Nature of C–X Bond & Preparation",
+      "type": "mcq",
+      "question": "Identify the secondary benzylic halide and primary alkyl halide from the following :",
+      "options": [
+        "(i) and (iii)",
+        "(iv) and (ii)",
+        "(iii) and (iv)",
+        "(i) and (ii)"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2025-26",
+      "keyNote": "(iv) is secondary benzylic halide; (ii) is primary alkyl halide.",
+      "diagram": "pyq-quiz-diagrams/ch06/fig_sqp2025_26_q12.webp"
+    },
+    {
+      "id": "ch06-q09",
+      "qNo": 9,
+      "topicNumber": 1,
+      "topicTitle": "Classification, Nomenclature, Nature of C–X Bond & Preparation",
+      "type": "assertion-reason",
+      "assertion": "Phosphorus halides are preferred over thionyl chloride for the preparation of alkyl halides from alcohols.",
+      "reason": "Reaction of alcohols with thionyl chloride forms pure alkyl halides.",
+      "question": "Assertion (A): Phosphorus halides are preferred over thionyl chloride for the preparation of alkyl halides from alcohols.\nReason (R): Reaction of alcohols with thionyl chloride forms pure alkyl halides.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 Comp (56/7/1, 2, 3)",
+      "keyNote": "A is false (SOCl$_{2}$ is preferred over PX$_{3}$/PX$_{5}$); R is true."
+    },
+    {
+      "id": "ch06-q20",
+      "qNo": 20,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "mcq",
+      "question": "Racemisation occurs in :",
+      "options": [
+        "$\\mathrm{S_N1}$ reaction",
+        "$\\mathrm{S_N2}$ reaction",
+        "Neither $\\mathrm{S_N1}$ nor $\\mathrm{S_N2}$ reaction",
+        "$\\mathrm{S_N2}$ reaction as well as $\\mathrm{S_N1}$ reaction"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/2/1)",
+      "keyNote": "Planar carbocation in $\\mathrm{S_N1}$ allows equal front/backside attack."
+    },
+    {
+      "id": "ch06-q21",
+      "qNo": 21,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "mcq",
+      "question": "Which of the following is not true about enantiomers ?",
+      "options": [
+        "They have the same density.",
+        "They have the same melting or boiling point.",
+        "They have the same specific rotation.",
+        "They have the same chemical reactivity."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/3/1)",
+      "keyNote": "Enantiomers have equal magnitude but opposite sign of specific rotation."
+    },
+    {
+      "id": "ch06-q22",
+      "qNo": 22,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "mcq",
+      "question": "Which of the following is 'not' true about enantiomers ?",
+      "options": [
+        "They have the same chemical reactivity.",
+        "They have the same specific rotation.",
+        "They have the same melting or boiling point.",
+        "They have the same refractive index."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (56/1/1)",
+      "keyNote": "Enantiomers rotate plane-polarised light in opposite directions."
+    },
+    {
+      "id": "ch06-q23",
+      "qNo": 23,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "mcq",
+      "question": "Which of the following molecules has a chiral centre correctly labelled with an asterisk (*) ?",
+      "options": [
+        "CH$_{3}$C*HBrCH$_{3}$",
+        "CH$_{3}$C*HClCH$_{2}$Br",
+        "HOCH$_{2}$C*H(OH)CH$_{2}$OH",
+        "CH$_{3}$C*Br$_{2}$CH$_{3}$"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/5/1)",
+      "keyNote": "CH$_{3}$C*HClCH$_{2}$Br has four different groups on C* (–H, –Cl, –CH$_{3}$, –CH$_{2}$Br)."
+    },
+    {
+      "id": "ch06-q24",
+      "qNo": 24,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "mcq",
+      "question": "In which of the following molecules, C atom marked with asterisk is chiral ?",
+      "options": [
+        "I, II, III",
+        "I, II, III, IV",
+        "II, III, IV",
+        "I, III, IV"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/5/1)",
+      "keyNote": "I, II, III each have 4 distinct groups on C*; IV has two –CH$_{3}$ groups.",
+      "diagram": "pyq-quiz-diagrams/ch06/fig_2024_56_5_1_q9.webp"
+    },
+    {
+      "id": "ch06-q25",
+      "qNo": 25,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "mcq",
+      "question": "Which of the following is the correct increasing order of boiling points of the given compounds ?\n(i) 1-Bromo-2-methylpropane (ii) 1-Bromobutane (iii) 2-Bromo-2-methylpropane",
+      "options": [
+        "(i) < (ii) < (iii)",
+        "(ii) < (i) < (iii)",
+        "(iii) < (ii) < (i)",
+        "(iii) < (i) < (ii)"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56/1/1)",
+      "keyNote": "Branching lowers surface area and boiling point: (iii) < (i) < (ii)."
+    },
+    {
+      "id": "ch06-q26",
+      "qNo": 26,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "mcq",
+      "question": "Out of 2-Bromobutane, 1-Bromobutane, 2-Bromopropane and 1-Bromopropane, the molecule which is chiral in nature is :",
+      "options": [
+        "2-Bromobutane",
+        "1-Bromobutane",
+        "2-Bromopropane",
+        "1-Bromopropane"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/4/1)",
+      "keyNote": "C-2 in 2-Bromobutane is bonded to –H, –Br, –CH$_{3}$, and –C$_{2}$H$_{5}$."
+    },
+    {
+      "id": "ch06-q27",
+      "qNo": 27,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "mcq",
+      "question": "Which of the following molecules is chiral in nature ?",
+      "options": [
+        "1-Chloropropane",
+        "2-Chloropropane",
+        "1-Chlorobutane",
+        "2-Chlorobutane"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56/5/1)",
+      "keyNote": "C-2 in 2-Chlorobutane is asymmetric (four different groups)."
+    },
+    {
+      "id": "ch06-q28",
+      "qNo": 28,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "mcq",
+      "question": "Which of the following molecules is chiral in nature ?",
+      "options": [
+        "Propan-2-ol",
+        "Butan-2-ol",
+        "1-Bromobutane",
+        "2-Bromopropane"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (56/2/1)",
+      "keyNote": "C-2 in Butan-2-ol is chiral (–H, –OH, –CH$_{3}$, –C$_{2}$H$_{5}$)."
+    },
+    {
+      "id": "ch06-q29",
+      "qNo": 29,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "mcq",
+      "question": "Study the graph showing the boiling points of bromoalkanes and identify the compounds :",
+      "options": [
+        "1 = Bromomethane, 2 = 2-Bromobutane, 3 = 1-Bromobutane, 4 = 2-Bromo-2-methylpropane",
+        "1 = 1-Bromobutane, 2 = 2-Bromo-2-methylpropane, 3 = 2-Bromobutane, 4 = Bromomethane",
+        "1 = Bromomethane, 2 = 1-Bromobutane, 3 = 2-Bromo-2-methylpropane, 4 = 2-Bromobutane",
+        "1 = Bromomethane, 2 = 2-Bromo-2-methylpropane, 3 = 2-Bromobutane, 4 = 1-Bromobutane"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2024-25",
+      "keyNote": "1=CH$_{3}$Br (277 K) < 2=t-BuBr (346 K) < 3=sec-BuBr (364 K) < 4=n-BuBr (375 K).",
+      "diagram": "pyq-quiz-diagrams/ch06/fig_sqp2024_25_q4.webp"
+    },
+    {
+      "id": "ch06-q30",
+      "qNo": 30,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "mcq",
+      "question": "When (–)-2-bromohexane reacts with sodium hydroxide, (+)-hexan-2-ol is formed. Which one of the following observations would be correct ?",
+      "options": [
+        "The reaction follows $\\mathrm{S_N2}$ mechanism and is accompanied by inversion of configuration.",
+        "The reaction follows $\\mathrm{S_N1}$ mechanism and is accompanied by inversion of configuration.",
+        "The reaction follows $\\mathrm{S_N2}$ mechanism and is accompanied by retention of configuration.",
+        "The reaction follows $\\mathrm{S_N1}$ mechanism and is accompanied by retention of configuration."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2026-27",
+      "keyNote": "Optical sign inversion (–) to (+) indicates $\\mathrm{S_N2}$ inversion of configuration."
+    },
+    {
+      "id": "ch06-q31",
+      "qNo": 31,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "assertion-reason",
+      "assertion": "Nucleophilic substitution reaction of an optically active halide gives a mixture of enantiomers.",
+      "reason": "$\\mathrm{S_N2}$ reactions of optically active halides are accompanied by inversion of configuration.",
+      "question": "Assertion (A): Nucleophilic substitution reaction of an optically active halide gives a mixture of enantiomers.\nReason (R): $\\mathrm{S_N2}$ reactions of optically active halides are accompanied by inversion of configuration.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56(B))",
+      "keyNote": "A is false (only $\\mathrm{S_N1}$ gives racemic mixture, not $\\mathrm{S_N2}$); R is true."
+    },
+    {
+      "id": "ch06-q32",
+      "qNo": 32,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "assertion-reason",
+      "assertion": "Inversion of configuration is observed in $\\mathrm{S_N2}$ reaction.",
+      "reason": "The reaction proceeds with the formation of carbocation.",
+      "question": "Assertion (A): Inversion of configuration is observed in $\\mathrm{S_N2}$ reaction.\nReason (R): The reaction proceeds with the formation of carbocation.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/5/1)",
+      "keyNote": "A is true ($\\mathrm{S_N2}$ shows inversion); R is false (no carbocation in $\\mathrm{S_N2}$)."
+    },
+    {
+      "id": "ch06-q33",
+      "qNo": 33,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "assertion-reason",
+      "assertion": "The boiling points of alkyl halides decrease in the order : RI > RBr > RCl > RF.",
+      "reason": "The boiling points of alkyl chlorides, bromides and iodides are considerably higher than that of the hydrocarbon of comparable molecular mass.",
+      "question": "Assertion (A): The boiling points of alkyl halides decrease in the order : RI > RBr > RCl > RF.\nReason (R): The boiling points of alkyl chlorides, bromides and iodides are considerably higher than that of the hydrocarbon of comparable molecular mass.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/1/1)",
+      "keyNote": "Both true, but R compares halides to hydrocarbons rather than explaining halogen size trend."
+    },
+    {
+      "id": "ch06-q34",
+      "qNo": 34,
+      "topicNumber": 2,
+      "topicTitle": "Physical Properties, Optical Isomerism & Stereochemistry",
+      "type": "assertion-reason",
+      "assertion": "The boiling points of alkyl halides decrease in the order : RI > RBr > RCl > RF.",
+      "reason": "The van der Waals forces of attraction decrease in the order : RI > RBr > RCl > RF.",
+      "question": "Assertion (A): The boiling points of alkyl halides decrease in the order : RI > RBr > RCl > RF.\nReason (R): The van der Waals forces of attraction decrease in the order : RI > RBr > RCl > RF.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/5/1)",
+      "keyNote": "Both true; decreasing molecular mass/size weakens van der Waals forces."
+    },
+    {
+      "id": "ch06-q45",
+      "qNo": 45,
+      "topicNumber": 3,
+      "topicTitle": "Reactions of Haloalkanes — S_N1, S_N2, Elimination & Metals",
+      "type": "mcq",
+      "question": "The conversion of an alkyl halide into an alkene by alcoholic KOH is classified as :",
+      "options": [
+        "a substitution reaction",
+        "an addition reaction",
+        "a dehydrohalogenation reaction",
+        "a dehydration reaction"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/2/1), 2025 (56(B))",
+      "keyNote": "Alcoholic KOH eliminates HX (beta-elimination / dehydrohalogenation)."
+    },
+    {
+      "id": "ch06-q46",
+      "qNo": 46,
+      "topicNumber": 3,
+      "topicTitle": "Reactions of Haloalkanes — S_N1, S_N2, Elimination & Metals",
+      "type": "mcq",
+      "question": "Reaction of 1-phenyl-2-chloropropane with alcoholic KOH gives mainly :",
+      "options": [
+        "1-Phenylpropene",
+        "3-Phenylpropene",
+        "1-Phenylpropan-3-ol",
+        "1-Phenylpropan-2-ol"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/4/1)",
+      "keyNote": "Saytzeff conjugated alkene 1-phenylpropene is the major product."
+    },
+    {
+      "id": "ch06-q47",
+      "qNo": 47,
+      "topicNumber": 3,
+      "topicTitle": "Reactions of Haloalkanes — S_N1, S_N2, Elimination & Metals",
+      "type": "mcq",
+      "question": "1,2-Dichloroethane is heated with KOH (1 mole) in ethanol. The major product formed is :",
+      "options": [
+        "Acetylene",
+        "Vinyl chloride",
+        "2-Chloroethanol",
+        "Ethylene glycol"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 Comp (56/C/B)",
+      "keyNote": "Elimination of 1 mole HCl yields CH$_{2}$=CH–Cl (vinyl chloride)."
+    },
+    {
+      "id": "ch06-q48",
+      "qNo": 48,
+      "topicNumber": 3,
+      "topicTitle": "Reactions of Haloalkanes — S_N1, S_N2, Elimination & Metals",
+      "type": "mcq",
+      "question": "The compound which undergoes $\\mathrm{S_N1}$ reaction most rapidly is :",
+      "options": [
+        "Option (A) — see diagram above",
+        "Option (B) — see diagram above",
+        "Option (C) — see diagram above",
+        "Option (D) — see diagram above"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/1/1)",
+      "keyNote": "(A) 3-Bromocyclohex-1-ene forms a resonance-stabilised allylic carbocation.",
+      "diagram": "pyq-quiz-diagrams/ch06/fig_2024_56_1_1_q6.webp"
+    },
+    {
+      "id": "ch06-q49",
+      "qNo": 49,
+      "topicNumber": 3,
+      "topicTitle": "Reactions of Haloalkanes — S_N1, S_N2, Elimination & Metals",
+      "type": "mcq",
+      "question": "Which alkyl halide from the given options will undergo $\\mathrm{S_N1}$ reaction faster ?",
+      "options": [
+        "(CH$_{3}$)$_{3}$C–Br",
+        "(CH$_{3}$)$_{2}$CH–Br",
+        "CH$_{3}$–CH$_{2}$–Br",
+        "(CH$_{3}$)$_{3}$C–CH$_{2}$–Br"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/4/1)",
+      "keyNote": "(CH$_{3}$)$_{3}$C–Br forms the most stable 3° carbocation."
+    },
+    {
+      "id": "ch06-q50",
+      "qNo": 50,
+      "topicNumber": 3,
+      "topicTitle": "Reactions of Haloalkanes — S_N1, S_N2, Elimination & Metals",
+      "type": "mcq",
+      "question": "A primary alkyl halide would prefer to undergo __________.",
+      "options": [
+        "$\\mathrm{S_N2}$ reaction",
+        "$\\mathrm{S_N1}$ reaction",
+        "Electrophilic substitution reaction",
+        "Racemisation"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56(B))",
+      "keyNote": "Least steric hindrance favours single-step backside $\\mathrm{S_N2}$ attack."
+    },
+    {
+      "id": "ch06-q51",
+      "qNo": 51,
+      "topicNumber": 3,
+      "topicTitle": "Reactions of Haloalkanes — S_N1, S_N2, Elimination & Metals",
+      "type": "mcq",
+      "question": "Alkyl halides undergoing nucleophilic bimolecular substitution reaction involve :",
+      "options": [
+        "retention of configuration",
+        "formation of racemic mixture",
+        "inversion of configuration",
+        "formation of carbocation"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/1/1)",
+      "keyNote": "$\\mathrm{S_N2}$ proceeds with complete Walden inversion of configuration."
+    },
+    {
+      "id": "ch06-q52",
+      "qNo": 52,
+      "topicNumber": 3,
+      "topicTitle": "Reactions of Haloalkanes — S_N1, S_N2, Elimination & Metals",
+      "type": "mcq",
+      "question": "Which of the following haloalkanes reacts with aqueous KOH most rapidly by $\\mathrm{S_N1}$ reaction ?",
+      "options": [
+        "2-Chlorobutane",
+        "1-Bromobutane",
+        "2-Bromo-2-methylpropane",
+        "2,2-Dimethyl-1-chloropropane"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/7/1)",
+      "keyNote": "2-Bromo-2-methylpropane is a 3° bromide (most stable 3° carbocation)."
+    },
+    {
+      "id": "ch06-q53",
+      "qNo": 53,
+      "topicNumber": 3,
+      "topicTitle": "Reactions of Haloalkanes — S_N1, S_N2, Elimination & Metals",
+      "type": "mcq",
+      "question": "The reaction of an alkyl halide with sodium forming alkane is known as :",
+      "options": [
+        "Williamson synthesis",
+        "Wurtz reaction",
+        "Swarts reaction",
+        "Friedel-Crafts reaction"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 Comp (56(B)/7)",
+      "keyNote": "2 R–X + 2 Na (dry ether) → R–R + 2 NaX (Wurtz reaction)."
+    },
+    {
+      "id": "ch06-q54",
+      "qNo": 54,
+      "topicNumber": 3,
+      "topicTitle": "Reactions of Haloalkanes — S_N1, S_N2, Elimination & Metals",
+      "type": "mcq",
+      "question": "Which one of the following compounds is more reactive towards $\\mathrm{S_N1}$ reaction ?",
+      "options": [
+        "CH$_{2}$=CHCH$_{2}$Br",
+        "C$_{6}$H$_{5}$CH$_{2}$Br",
+        "C$_{6}$H$_{5}$CH(C$_{6}$H$_{5}$)Br",
+        "C$_{6}$H$_{5}$CH(CH$_{3}$)Br"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2022-23",
+      "keyNote": "C$_{6}$H$_{5}$CH(C$_{6}$H$_{5}$)Br forms doubly resonance-stabilised benzhydryl carbocation."
+    },
+    {
+      "id": "ch06-q55",
+      "qNo": 55,
+      "topicNumber": 3,
+      "topicTitle": "Reactions of Haloalkanes — S_N1, S_N2, Elimination & Metals",
+      "type": "mcq",
+      "question": "Which of the following is not correct ?",
+      "options": [
+        "In haloarenes, the electron pairs on halogen atom are in conjugation with pi-electrons of the ring.",
+        "The carbon-magnesium bond is covalent and non-polar in nature.",
+        "During $\\mathrm{S_N1}$ reaction, the carbocation formed in the slow step being $sp^2$ hybridised is planar.",
+        "Out of CH$_{2}$=CH–Cl and C$_{6}$H$_{5}$CH$_{2}$Cl, C$_{6}$H$_{5}$CH$_{2}$Cl is more reactive towards $\\mathrm{S_N1}$ reaction."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2023-24",
+      "keyNote": "The C–Mg bond in Grignard reagents is covalent and highly polar, not non-polar."
+    },
+    {
+      "id": "ch06-q56",
+      "qNo": 56,
+      "topicNumber": 3,
+      "topicTitle": "Reactions of Haloalkanes — S_N1, S_N2, Elimination & Metals",
+      "type": "assertion-reason",
+      "assertion": "Nucleophilic substitution of iodoethane is easier than chloroethane.",
+      "reason": "Bond enthalpy of C–I bond is less than that of C–Cl bond.",
+      "question": "Assertion (A): Nucleophilic substitution of iodoethane is easier than chloroethane.\nReason (R): Bond enthalpy of C–I bond is less than that of C–Cl bond.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/2/1, 56/3/1)",
+      "keyNote": "Both true; weaker C–I bond makes I$^{-}$ a better leaving group than Cl$^{-}$."
+    },
+    {
+      "id": "ch06-q57",
+      "qNo": 57,
+      "topicNumber": 3,
+      "topicTitle": "Reactions of Haloalkanes — S_N1, S_N2, Elimination & Metals",
+      "type": "assertion-reason",
+      "assertion": "AgCN reacts with methyl chloride to give methyl cyanide.",
+      "reason": "CN$^{-}$ is an ambident nucleophile.",
+      "question": "Assertion (A): AgCN reacts with methyl chloride to give methyl cyanide.\nReason (R): CN$^{-}$ is an ambident nucleophile.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 Comp (56(B)/S)",
+      "keyNote": "A is false (covalent AgCN gives methyl isocyanide); R is true."
+    },
+    {
+      "id": "ch06-q90",
+      "qNo": 90,
+      "topicNumber": 4,
+      "topicTitle": "Reactions of Haloarenes & Polyhalogen Compounds",
+      "type": "mcq",
+      "question": "Auto-oxidation of chloroform in air and light produces a poisonous gas known as :",
+      "options": [
+        "Phosphine",
+        "Mustard gas",
+        "Phosgene",
+        "Tear gas"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/5/1)",
+      "keyNote": "2 CHCl$_{3}$ + O$_{2}$ (light) → 2 COCl$_{2}$ (phosgene) + 2 HCl."
+    },
+    {
+      "id": "ch06-q91",
+      "qNo": 91,
+      "topicNumber": 4,
+      "topicTitle": "Reactions of Haloarenes & Polyhalogen Compounds",
+      "type": "mcq",
+      "question": "Chloroform, in the presence of air and sunlight, produces a poisonous gas known as :",
+      "options": [
+        "Phosgene",
+        "Phosphine",
+        "Tear gas",
+        "Mustard gas"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56(B))",
+      "keyNote": "Air + sunlight oxidises chloroform to poisonous phosgene (COCl$_{2}$)."
+    },
+    {
+      "id": "ch06-q92",
+      "qNo": 92,
+      "topicNumber": 4,
+      "topicTitle": "Reactions of Haloarenes & Polyhalogen Compounds",
+      "type": "mcq",
+      "question": "Oxidation of chloroform by air in the presence of sunlight produces a poisonous gas known as :",
+      "options": [
+        "Mustard gas",
+        "Tear gas",
+        "Chlorine gas",
+        "Phosgene gas"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/4/1)",
+      "keyNote": "Photo-oxidation of CHCl$_{3}$ yields poisonous phosgene gas (COCl$_{2}$)."
+    },
+    {
+      "id": "ch06-q93",
+      "qNo": 93,
+      "topicNumber": 4,
+      "topicTitle": "Reactions of Haloarenes & Polyhalogen Compounds",
+      "type": "mcq",
+      "question": "Polyhalogen compounds have wide application in industries and agriculture. DDT is also a very important polyhalogen compound. It is a :",
+      "options": [
+        "greenhouse gas",
+        "fertilizer",
+        "biodegradable insecticide",
+        "non-biodegradable insecticide"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56/4/1)",
+      "keyNote": "DDT is persistent in the environment (non-biodegradable insecticide)."
+    },
+    {
+      "id": "ch06-q94",
+      "qNo": 94,
+      "topicNumber": 4,
+      "topicTitle": "Reactions of Haloarenes & Polyhalogen Compounds",
+      "type": "mcq",
+      "question": "Major product obtained when chlorobenzene reacts with methyl chloride and sodium in the presence of dry ether is :",
+      "options": [
+        "Toluene",
+        "o-Dichlorobenzene",
+        "Benzene",
+        "Methane"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 Comp (56(B)/S)",
+      "keyNote": "Wurtz-Fittig reaction gives toluene (C$_{6}$H$_{5}$CH$_{3}$)."
+    },
+    {
+      "id": "ch06-q95",
+      "qNo": 95,
+      "topicNumber": 4,
+      "topicTitle": "Reactions of Haloarenes & Polyhalogen Compounds",
+      "type": "mcq",
+      "question": "Identify the Freon from the following compounds :",
+      "options": [
+        "CCl$_{2}$F$_{2}$",
+        "CCl$_{2}$Br$_{2}$",
+        "CH$_{2}$Cl–CHCl$_{2}$",
+        "CHCl$_{2}$–CHCl$_{2}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 Comp (56/S/1, 2, 3)",
+      "keyNote": "CCl$_{2}$F$_{2}$ (Freon-12) is a chlorofluorocarbon of methane."
+    },
+    {
+      "id": "ch06-q96",
+      "qNo": 96,
+      "topicNumber": 4,
+      "topicTitle": "Reactions of Haloarenes & Polyhalogen Compounds",
+      "type": "mcq",
+      "question": "Which of the following will be the least reactive towards nucleophilic substitution reaction ?",
+      "options": [
+        "Option (A) — see diagram above",
+        "Option (B) — see diagram above",
+        "Option (C) — see diagram above",
+        "Option (D) — see diagram above"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (56/3/1)",
+      "keyNote": "(B) 4-Chlorotoluene is an aryl halide (partial C=Cl double bond + +I CH$_{3}$).",
+      "diagram": "pyq-quiz-diagrams/ch06/fig_2026_56_3_1_q1.webp"
+    },
+    {
+      "id": "ch06-q97",
+      "qNo": 97,
+      "topicNumber": 4,
+      "topicTitle": "Reactions of Haloarenes & Polyhalogen Compounds",
+      "type": "assertion-reason",
+      "assertion": "Aromatic primary amines cannot be prepared by Gabriel Phthalimide synthesis.",
+      "reason": "Aryl halides do not undergo nucleophilic substitution reaction with the anion formed by phthalimide.",
+      "question": "Assertion (A): Aromatic primary amines cannot be prepared by Gabriel Phthalimide synthesis.\nReason (R): Aryl halides do not undergo nucleophilic substitution reaction with the anion formed by phthalimide.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/2/1), 2025 (56/2/1), 2026 (56/2/1)",
+      "keyNote": "Both true; aryl halides resist $\\mathrm{S_N2}$ attack by phthalimide anion."
+    },
+    {
+      "id": "ch06-q98",
+      "qNo": 98,
+      "topicNumber": 4,
+      "topicTitle": "Reactions of Haloarenes & Polyhalogen Compounds",
+      "type": "assertion-reason",
+      "assertion": "Nucleophilic substitution reaction of chlorobenzene is easier than that of chloroethane.",
+      "reason": "C–Cl bond in chlorobenzene has partial double bond character due to resonance.",
+      "question": "Assertion (A): Nucleophilic substitution reaction of chlorobenzene is easier than that of chloroethane.\nReason (R): C–Cl bond in chlorobenzene has partial double bond character due to resonance.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56(B))",
+      "keyNote": "A is false (chlorobenzene is much less reactive than chloroethane); R is true."
+    },
+    {
+      "id": "ch06-q99",
+      "qNo": 99,
+      "topicNumber": 4,
+      "topicTitle": "Reactions of Haloarenes & Polyhalogen Compounds",
+      "type": "assertion-reason",
+      "assertion": "Presence of –NO$_{2}$ group at ortho or para position increases the reactivity of haloarenes towards nucleophilic substitution reactions.",
+      "reason": "Nitro group decreases the electron density over the benzene ring.",
+      "question": "Assertion (A): Presence of –NO$_{2}$ group at ortho or para position increases the reactivity of haloarenes towards nucleophilic substitution reactions.\nReason (R): Nitro group decreases the electron density over the benzene ring.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 Comp (56/S/1)",
+      "keyNote": "Both true; o/p –NO$_{2}$ withdraws electron density and stabilises carbanion intermediate."
+    },
+    {
+      "id": "ch06-q100",
+      "qNo": 100,
+      "topicNumber": 4,
+      "topicTitle": "Reactions of Haloarenes & Polyhalogen Compounds",
+      "type": "assertion-reason",
+      "assertion": "Presence of –NO$_{2}$ group at meta position increases the reactivity of haloarenes towards nucleophilic substitution reactions.",
+      "reason": "–NO$_{2}$ group decreases the electron density over the benzene ring and thus facilitates the attack of nucleophile on haloarenes.",
+      "question": "Assertion (A): Presence of –NO$_{2}$ group at meta position increases the reactivity of haloarenes towards nucleophilic substitution reactions.\nReason (R): –NO$_{2}$ group decreases the electron density over the benzene ring and thus facilitates the attack of nucleophile on haloarenes.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 Comp (56/S/2)",
+      "keyNote": "A is false (m-NO$_{2}$ does not delocalise negative charge at o/p positions); R is true."
+    },
+    {
+      "id": "ch06-q101",
+      "qNo": 101,
+      "topicNumber": 4,
+      "topicTitle": "Reactions of Haloarenes & Polyhalogen Compounds",
+      "type": "assertion-reason",
+      "assertion": "Presence of –NO$_{2}$ group at ortho and para positions decreases the reactivity of haloarenes towards nucleophilic substitution reactions.",
+      "reason": "Nitro group decreases the electron density over the benzene ring.",
+      "question": "Assertion (A): Presence of –NO$_{2}$ group at ortho and para positions decreases the reactivity of haloarenes towards nucleophilic substitution reactions.\nReason (R): Nitro group decreases the electron density over the benzene ring.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 Comp (56/S/3)",
+      "keyNote": "A is false (o/p –NO$_{2}$ increases reactivity); R is true."
+    }
+  ]
+}

@@ -1,0 +1,836 @@
+{
+  "chapterNumber": 2,
+  "slug": "electrochemistry",
+  "title": "Electrochemistry",
+  "yearRange": "2022–26 & SQPs 2023–27",
+  "totalQuestions": 46,
+  "mcqCount": 37,
+  "arCount": 9,
+  "questions": [
+    {
+      "id": "ch02-q01",
+      "qNo": 1,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electrochemical Cells, Galvanic Cells & Standard Electrode Potentials",
+      "type": "mcq",
+      "question": "A galvanic cell can behave as an electrolytic cell when :",
+      "options": [
+        "E$_{cell}$ = E$_{ext}$",
+        "E$_{cell}$ > E$_{ext}$",
+        "E$_{cell}$ = 0",
+        "E$_{ext}$ > E$_{cell}$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 Comp (56/C/1,2,3); 2026 Comp (56/7/1,2,3)",
+      "keyNote": "External opposing potential exceeds E$_{cell}$, reversing current flow"
+    },
+    {
+      "id": "ch02-q02",
+      "qNo": 2,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electrochemical Cells, Galvanic Cells & Standard Electrode Potentials",
+      "type": "mcq",
+      "question": "The standard electrode potentials of three metals A, B and C are, respectively, +0.34 V, -1.18 V and -0.25 V. The correct order of reducing power of these metals is :",
+      "options": [
+        "B > C > A",
+        "A > B > C",
+        "C > B > A",
+        "A > C > B"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/B)",
+      "keyNote": "Lower (more negative) $E^\\circ$ means stronger reducing power: B (-1.18) > C (-0.25) > A (+0.34)"
+    },
+    {
+      "id": "ch02-q03",
+      "qNo": 3,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electrochemical Cells, Galvanic Cells & Standard Electrode Potentials",
+      "type": "mcq",
+      "question": "The standard electrode potential of 'A', 'B' and 'C' are +0.68 V, -2.54 V and -0.50 V respectively. The order of their reducing power is :",
+      "options": [
+        "A > B > C",
+        "A > C > B",
+        "B > C > A",
+        "C > B > A"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 Comp (56/S/1,2,3)",
+      "keyNote": "More negative $E^\\circ$ -> higher reducing power: B (-2.54) > C (-0.50) > A (+0.68)"
+    },
+    {
+      "id": "ch02-q04",
+      "qNo": 4,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electrochemical Cells, Galvanic Cells & Standard Electrode Potentials",
+      "type": "mcq",
+      "question": "Standard electrode potential for Sn$^{4+}$/Sn$^{2+}$ couple is +0.15 V and that for the Cr$^{3+}$/Cr couple is -0.74 V. The two couples in their standard states are connected to make a cell. The cell potential will be :",
+      "options": [
+        "+1.19 V",
+        "+0.89 V",
+        "+0.18 V",
+        "+1.83 V"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/1/1)",
+      "keyNote": "$E^\\circ$$_{cell}$ = $E^\\circ$$_{cathode}$ - $E^\\circ$$_{anode}$ = +0.15 - (-0.74) = +0.89 V"
+    },
+    {
+      "id": "ch02-q05",
+      "qNo": 5,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electrochemical Cells, Galvanic Cells & Standard Electrode Potentials",
+      "type": "mcq",
+      "question": "The standard electrode potential for Sn$^{4+}$/Sn$^{2+}$ couple is +0.15 V and for Cr$^{3+}$/Cr couple is -0.73 V. These two couples are connected to make an electrochemical cell. The redox reaction is spontaneous. The cell potential will be :",
+      "options": [
+        "+0.88 V",
+        "+0.58 V",
+        "-0.88 V",
+        "-0.58 V"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 Comp (56/S/1,2)",
+      "keyNote": "$E^\\circ$$_{cell}$ = +0.15 - (-0.73) = +0.88 V"
+    },
+    {
+      "id": "ch02-q06",
+      "qNo": 6,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electrochemical Cells, Galvanic Cells & Standard Electrode Potentials",
+      "type": "mcq",
+      "question": "The standard electrode potential for Ni$^{2+}$/Ni couple is -0.25 V and for Ag$^{+}$/Ag couple is 0.80 V. These two couples are connected to make an electrochemical cell. The redox reaction is spontaneous. The cell potential will be :",
+      "options": [
+        "+1.05 V",
+        "-1.05 V",
+        "+0.55 V",
+        "-0.55 V"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 Comp (56/S/3)",
+      "keyNote": "$E^\\circ$$_{cell}$ = +0.80 - (-0.25) = +1.05 V"
+    },
+    {
+      "id": "ch02-q07",
+      "qNo": 7,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electrochemical Cells, Galvanic Cells & Standard Electrode Potentials",
+      "type": "mcq",
+      "question": "Consider the following standard electrode potential values : Fe$^{3+}$ + 1e$^{-}$ -> Fe$^{2+}$; $E^\\circ$ = +0.77 V and MnO$_{4}$$^{-}$ + 8H$^{+}$ + 5e$^{-}$ -> Mn$^{2+}$ + 4H$_{2}$O; $E^\\circ$ = +1.51 V. What is the cell potential for the redox reaction ?",
+      "options": [
+        "+2.28 V",
+        "-0.74 V",
+        "-2.28 V",
+        "+0.74 V"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 Comp (56(B)/S)",
+      "keyNote": "$E^\\circ$$_{cell}$ = 1.51 - 0.77 = +0.74 V"
+    },
+    {
+      "id": "ch02-q08",
+      "qNo": 8,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electrochemical Cells, Galvanic Cells & Standard Electrode Potentials",
+      "type": "mcq",
+      "question": "Which of the following statements is true about a galvanic cell consisting of Cu and H$_{2}$ electrodes ? [Given : $E^\\circ$(Cu$^{2+}$/Cu) = +0.34 V, $E^\\circ$(H$^{+}$/H$_{2}$, Pt) = 0.00 V]",
+      "options": [
+        "Oxidation occurs at copper electrode",
+        "Reduction occurs at H$_{2}$ electrode",
+        "H$_{2}$ is cathode and Cu is anode",
+        "H$_{2}$ is anode and Cu is cathode"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 Comp (56/7/1,2,3)",
+      "keyNote": "Higher $E^\\circ$ (+0.34 V) makes Cu the cathode and H$_{2}$ (0.00 V) the anode"
+    },
+    {
+      "id": "ch02-q09",
+      "qNo": 9,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electrochemical Cells, Galvanic Cells & Standard Electrode Potentials",
+      "type": "assertion-reason",
+      "assertion": "For a Daniell cell, Zn/Zn$^{2+}$ (1 M) || Cu$^{2+}$ (1 M)/Cu with $E^\\circ$$_{cell}$ = 1.1 V, if the external opposing potential is more than 1.1 V, the electrons flow from Cu to Zn.",
+      "reason": "Cell acts like a galvanic cell.",
+      "question": "Assertion (A): For a Daniell cell, Zn/Zn$^{2+}$ (1 M) || Cu$^{2+}$ (1 M)/Cu with $E^\\circ$$_{cell}$ = 1.1 V, if the external opposing potential is more than 1.1 V, the electrons flow from Cu to Zn.\nReason (R): Cell acts like a galvanic cell.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/4/1)",
+      "keyNote": "A is true, R is false (cell acts as an electrolytic cell when E$_{ext}$ > 1.1 V)"
+    },
+    {
+      "id": "ch02-q10",
+      "qNo": 10,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Electrochemical Cells, Galvanic Cells & Standard Electrode Potentials",
+      "type": "assertion-reason",
+      "assertion": "Cu cannot liberate H$_{2}$ on reaction with dilute mineral acids.",
+      "reason": "Cu has positive electrode potential.",
+      "question": "Assertion (A): Cu cannot liberate H$_{2}$ on reaction with dilute mineral acids.\nReason (R): Cu has positive electrode potential.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/2/1)",
+      "keyNote": "$E^\\circ$(Cu$^{2+}$/Cu) = +0.34 V > 0, so Cu cannot reduce H$^{+}$ to H$_{2}$"
+    },
+    {
+      "id": "ch02-q20",
+      "qNo": 20,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Nernst Equation, Equilibrium Constant & Gibbs Energy",
+      "type": "mcq",
+      "question": "Consider the following reaction : Zn(s) + Ag$_{2}$O(s) + H$_{2}$O(l) -> Zn$^{2+}$(aq) + 2Ag(s) + 2OH$^{-}$(aq). Given : $E^\\circ$(Ag$^{+}$/Ag) = 0.80 V, $E^\\circ$(Zn$^{2+}$/Zn) = -0.76 V, 1 F = 96500 C mol$^{-1}$. Δ$_{r}$G° for the above reaction is :",
+      "options": [
+        "-301.080 kJ mol$^{-1}$",
+        "+310.080 kJ mol$^{-1}$",
+        "-326.070 kJ mol$^{-1}$",
+        "-375.060 kJ mol$^{-1}$"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/2/1)",
+      "keyNote": "$E^\\circ$$_{cell}$ = 1.56 V, n = 2 -> Δ$_{r}$G° = -2 × 96500 × 1.56 = -301.080 kJ mol$^{-1}$"
+    },
+    {
+      "id": "ch02-q21",
+      "qNo": 21,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Nernst Equation, Equilibrium Constant & Gibbs Energy",
+      "type": "mcq",
+      "question": "Consider the following cell at 298 K : Mg(s) | Mg$^{2+}$(1.0 M) || Cu$^{2+}$(1.0 M) | Cu(s). How can we increase the emf of the cell using the same substances ?",
+      "options": [
+        "By decreasing only the [Mg$^{2+}$] to 0.1 M",
+        "By decreasing only the [Cu$^{2+}$] to 0.1 M",
+        "By increasing both [Mg$^{2+}$] and [Cu$^{2+}$] to 2.0 M",
+        "By increasing only the [Mg$^{2+}$] to 2.0 M"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/4/1)",
+      "keyNote": "E$_{cell}$ = $E^\\circ$ - (0.059/2) log([Mg$^{2+}$]/[Cu$^{2+}$]); lowering [Mg$^{2+}$] increases E$_{cell}$"
+    },
+    {
+      "id": "ch02-q56",
+      "qNo": 56,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Conductance of Electrolytic Solutions & Kohlrausch's Law",
+      "type": "mcq",
+      "question": "Which of the following solutions of KCl will have the highest value of molar conductivity ?",
+      "options": [
+        "0.01 M",
+        "1 M",
+        "0.5 M",
+        "0.1 M"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/2/1)",
+      "keyNote": "Molar conductivity $\\Lambda_m$ increases with dilution (lowest concentration)"
+    },
+    {
+      "id": "ch02-q57",
+      "qNo": 57,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Conductance of Electrolytic Solutions & Kohlrausch's Law",
+      "type": "mcq",
+      "question": "Which of the following solutions will have the highest conductivity at 298 K ?",
+      "options": [
+        "0.01 M HCl solution",
+        "0.1 M HCl solution",
+        "0.01 M CH$_{3}$COOH solution",
+        "0.1 M CH$_{3}$COOH solution"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2023-24",
+      "keyNote": "HCl is a strong electrolyte and 0.1 M has maximum ions per unit volume"
+    },
+    {
+      "id": "ch02-q58",
+      "qNo": 58,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Conductance of Electrolytic Solutions & Kohlrausch's Law",
+      "type": "mcq",
+      "question": "Which solution has the highest conductivity ?",
+      "options": [
+        "0.1 M HCl",
+        "0.1 M CH$_{3}$COOH",
+        "0.1 M glucose",
+        "0.1 M NH$_{4}$OH"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2026-27",
+      "keyNote": "0.1 M HCl completely ionises into high-mobility H$^{+}$ and Cl$^{-}$ ions"
+    },
+    {
+      "id": "ch02-q59",
+      "qNo": 59,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Conductance of Electrolytic Solutions & Kohlrausch's Law",
+      "type": "mcq",
+      "question": "Dilution affects both conductivity as well as molar conductivity. Effect of dilution on both is as follows :",
+      "options": [
+        "both increase with dilution.",
+        "both decrease with dilution.",
+        "conductivity increases whereas molar conductivity decreases on dilution.",
+        "conductivity decreases whereas molar conductivity increases on dilution."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/5/1)",
+      "keyNote": "κ decreases (fewer ions/unit volume) while $\\Lambda_m$ increases on dilution"
+    },
+    {
+      "id": "ch02-q60",
+      "qNo": 60,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Conductance of Electrolytic Solutions & Kohlrausch's Law",
+      "type": "mcq",
+      "question": "Solutions of two electrolytes X and Y are diluted. Molar conductivity of X increases 25 times whereas that of Y increases 1.5 times. Which one is a stronger electrolyte ?",
+      "options": [
+        "X",
+        "Y",
+        "Both X and Y",
+        "None of the above"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 Comp (56/C/1,2,3)",
+      "keyNote": "Strong electrolytes show only a small (1.5×) rise in $\\Lambda_m$ on dilution"
+    },
+    {
+      "id": "ch02-q61",
+      "qNo": 61,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Conductance of Electrolytic Solutions & Kohlrausch's Law",
+      "type": "mcq",
+      "question": "Kohlrausch gave the following relation for strong electrolyte : Λ = Λ$_{0}$ - A C$^{1/2}$. Which of the following equality holds true ?",
+      "options": [
+        "Λ = Λ$_{0}$ as C -> A$^{1/2}$",
+        "Λ = Λ$_{0}$ as C -> 0",
+        "Λ = Λ$_{0}$ as C -> ∞",
+        "Λ = Λ$_{0}$ as C -> 1"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/3/1); 2025 (56/B)",
+      "keyNote": "At infinite dilution (C -> 0), Λ approaches limiting molar conductivity Λ$_{0}$"
+    },
+    {
+      "id": "ch02-q62",
+      "qNo": 62,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Conductance of Electrolytic Solutions & Kohlrausch's Law",
+      "type": "mcq",
+      "question": "The molar ionic conductivities of Ca$^{2+}$ and Cl$^{-}$ are 119.0 and 76.3 S cm$^{2}$ mol$^{-1}$ respectively. The value of limiting molar conductivity of CaCl$_{2}$ will be :",
+      "options": [
+        "195.3 S cm$^{2}$ mol$^{-1}$",
+        "43.3 S cm$^{2}$ mol$^{-1}$",
+        "314.3 S cm$^{2}$ mol$^{-1}$",
+        "271.6 S cm$^{2}$ mol$^{-1}$"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/4/1)",
+      "keyNote": "$\\Lambda^\\circ_m$(CaCl$_{2}$) = 119.0 + 2(76.3) = 271.6 S cm$^{2}$ mol$^{-1}$"
+    },
+    {
+      "id": "ch02-q63",
+      "qNo": 63,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Conductance of Electrolytic Solutions & Kohlrausch's Law",
+      "type": "mcq",
+      "question": "The molar conductivity of CH$_{3}$COOH at infinite dilution is 390 S cm$^{2}$/mol. Using the graph and given information, the molar conductivity of CH$_{3}$COOK will be :",
+      "options": [
+        "100 S cm$^{2}$/mol",
+        "115 S cm$^{2}$/mol",
+        "150 S cm$^{2}$/mol",
+        "125 S cm$^{2}$/mol"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2022-23",
+      "keyNote": "From graph Λ°(HCl) = 425, Λ°(KCl) = 150 -> 390 + 150 - 425 = 115",
+      "diagram": "pyq-quiz-diagrams/ch02/fig_sqp2023_q5.webp"
+    },
+    {
+      "id": "ch02-q64",
+      "qNo": 64,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Conductance of Electrolytic Solutions & Kohlrausch's Law",
+      "type": "mcq",
+      "question": "$\\Lambda^\\circ_m$(CH$_{3}$COOH) can be calculated if the values of the following are given : (1) $\\Lambda^\\circ_m$(HCl), $\\Lambda^\\circ_m$(KCl) and $\\Lambda^\\circ_m$(CH$_{3}$COOK) (2) $\\Lambda^\\circ_m$(NaCl), $\\Lambda^\\circ_m$(KCl) and $\\Lambda^\\circ_m$(CH$_{3}$COONa) (3) $\\Lambda^\\circ_m$(H$_{2}$SO$_{4}$), $\\Lambda^\\circ_m$(Na$_{2}$SO$_{4}$) and $\\Lambda^\\circ_m$(CH$_{3}$COONa).",
+      "options": [
+        "Only 1",
+        "Either 1 or 2",
+        "Either 1 or 3",
+        "Either 2 or 3"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2025-26",
+      "keyNote": "Both sets (1) and (3) supply H$^{+}$ and CH$_{3}$COO$^{-}$ with matching counter-ions"
+    },
+    {
+      "id": "ch02-q65",
+      "qNo": 65,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Conductance of Electrolytic Solutions & Kohlrausch's Law",
+      "type": "mcq",
+      "question": "A conductivity cell contains electrodes made up of :",
+      "options": [
+        "Silver",
+        "Copper",
+        "Platinum",
+        "Zinc"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 Comp (56/S/1,3)",
+      "keyNote": "Two platinum electrodes coated with platinum black (platinised Pt)"
+    },
+    {
+      "id": "ch02-q66",
+      "qNo": 66,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Conductance of Electrolytic Solutions & Kohlrausch's Law",
+      "type": "assertion-reason",
+      "assertion": "Conductivity decreases with decrease in concentration of electrolyte.",
+      "reason": "Number of ions per unit volume that carry the current in a solution decreases on dilution.",
+      "question": "Assertion (A): Conductivity decreases with decrease in concentration of electrolyte.\nReason (R): Number of ions per unit volume that carry the current in a solution decreases on dilution.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/2/1)",
+      "keyNote": "Both true; fewer ions per unit volume directly lowers κ"
+    },
+    {
+      "id": "ch02-q67",
+      "qNo": 67,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Conductance of Electrolytic Solutions & Kohlrausch's Law",
+      "type": "assertion-reason",
+      "assertion": "$\\Lambda_m$ for weak electrolytes shows a sharp decrease when the electrolytic solution is diluted.",
+      "reason": "For weak electrolytes, degree of dissociation increases with dilution of solution.",
+      "question": "Assertion (A): $\\Lambda_m$ for weak electrolytes shows a sharp decrease when the electrolytic solution is diluted.\nReason (R): For weak electrolytes, degree of dissociation increases with dilution of solution.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56/4/1)",
+      "keyNote": "A is false ($\\Lambda_m$ shows a sharp increase on dilution), R is true"
+    },
+    {
+      "id": "ch02-q68",
+      "qNo": 68,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Conductance of Electrolytic Solutions & Kohlrausch's Law",
+      "type": "assertion-reason",
+      "assertion": "For strong electrolytes, there is a slow increase in molar conductivity with dilution and can be represented by the equation $\\Lambda_m$ = $\\Lambda^\\circ_m$ - A c$^{1/2}$.",
+      "reason": "The value of the constant 'A' for NaCl, CaCl$_{2}$, and MgSO$_{4}$ in a given solvent and at a given temperature is different.",
+      "question": "Assertion (A): For strong electrolytes, there is a slow increase in molar conductivity with dilution and can be represented by the equation $\\Lambda_m$ = $\\Lambda^\\circ_m$ - A c$^{1/2}$.\nReason (R): The value of the constant 'A' for NaCl, CaCl$_{2}$, and MgSO$_{4}$ in a given solvent and at a given temperature is different.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2024-25",
+      "keyNote": "Both statements are true, but R describes electrolyte type dependence of A"
+    },
+    {
+      "id": "ch02-q96",
+      "qNo": 96,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "mcq",
+      "question": "During electrolysis of aqueous solution of NaCl :",
+      "options": [
+        "H$_{2}$(g) is liberated at cathode",
+        "Na is formed at cathode",
+        "O$_{2}$(g) is liberated at anode",
+        "Cl$_{2}$(g) is liberated at cathode"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 (56/2/1)",
+      "keyNote": "H$_{2}$O is reduced preferentially over Na$^{+}$ at cathode, liberating H$_{2}$(g)"
+    },
+    {
+      "id": "ch02-q97",
+      "qNo": 97,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "mcq",
+      "question": "During the electrolysis of aqueous NaCl, the cathodic reaction is :",
+      "options": [
+        "Oxidation of Cl$^{-}$ ion",
+        "Reduction of Na$^{+}$ ion",
+        "Oxidation of H$_{2}$O",
+        "Reduction of H$_{2}$O"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/3/1)",
+      "keyNote": "2H$_{2}$O(l) + 2e$^{-}$ -> H$_{2}$(g) + 2OH$^{-}$(aq) occurs at cathode"
+    },
+    {
+      "id": "ch02-q98",
+      "qNo": 98,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "mcq",
+      "question": "The products of the electrolysis of aqueous NaCl are :",
+      "options": [
+        "H$_{2}$ and O$_{2}$",
+        "H$_{2}$, Cl$_{2}$ and NaOH",
+        "H$_{2}$, O$_{2}$ and Na",
+        "O$_{2}$ and NaOH"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 Comp (56/C/B)",
+      "keyNote": "H$_{2}$ at cathode, Cl$_{2}$ at anode, and NaOH left in solution"
+    },
+    {
+      "id": "ch02-q99",
+      "qNo": 99,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "mcq",
+      "question": "On electrolysis of very dilute aqueous solution of NaCl using platinum electrodes :",
+      "options": [
+        "H$_{2}$ gas is evolved at anode.",
+        "Na is produced at cathode.",
+        "O$_{2}$ gas is evolved at anode.",
+        "H$_{2}$ gas is evolved at cathode."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/3/1)",
+      "keyNote": "In very dilute NaCl, O$_{2}$ evolves at anode (note: H$_{2}$ also evolves at cathode)"
+    },
+    {
+      "id": "ch02-q100",
+      "qNo": 100,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "mcq",
+      "question": "During electrolysis of dilute H$_{2}$SO$_{4}$, using platinum electrodes, the gas evolved at the anode is :",
+      "options": [
+        "H$_{2}$ gas",
+        "O$_{2}$ gas",
+        "SO$_{2}$ gas",
+        "SO$_{3}$ gas"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/7/1)",
+      "keyNote": "2H$_{2}$O(l) -> O$_{2}$(g) + 4H$^{+}$(aq) + 4e$^{-}$ at anode"
+    },
+    {
+      "id": "ch02-q101",
+      "qNo": 101,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "mcq",
+      "question": "What will happen during the electrolysis of aqueous solution of CuCl$_{2}$ by using platinum electrodes ?",
+      "options": [
+        "Cu will deposit at Anode",
+        "H$_{2}$ gas will be released at cathode",
+        "O$_{2}$ gas will be released at anode",
+        "Cl$_{2}$ gas will be released at anode"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 (56/1/1)",
+      "keyNote": "Cu deposits at cathode; Cl$_{2}$(g) is released at anode (overpotential of O$_{2}$)"
+    },
+    {
+      "id": "ch02-q102",
+      "qNo": 102,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "mcq",
+      "question": "The quantity of charge required to obtain one mole of Al from Al$_{2}$O$_{3}$ is :",
+      "options": [
+        "1 F",
+        "6 F",
+        "3 F",
+        "2 F"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/B)",
+      "keyNote": "Al$^{3+}$ + 3e$^{-}$ -> Al requires 3 F per mole of Al"
+    },
+    {
+      "id": "ch02-q103",
+      "qNo": 103,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "mcq",
+      "question": "The quantity of charge required to obtain one mole of metal 'M' from $M_2$O$_{3}$ is :",
+      "options": [
+        "1 F",
+        "6 F",
+        "3 F",
+        "2 F"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2026-27",
+      "keyNote": "M$^{3+}$ + 3e$^{-}$ -> M requires 3 F per mole of M"
+    },
+    {
+      "id": "ch02-q104",
+      "qNo": 104,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "mcq",
+      "question": "The charge required for the reduction of 1 mol of MnO$_{4}$$^{-}$ to MnO$_{2}$ is :",
+      "options": [
+        "1 F",
+        "3 F",
+        "5 F",
+        "6 F"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/2/1)",
+      "keyNote": "Oxidation state of Mn changes from +7 to +4 (3e$^{-}$ -> 3 F)"
+    },
+    {
+      "id": "ch02-q105",
+      "qNo": 105,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "mcq",
+      "question": "What amount of electric charge is required for the reduction of 1 mole of MnO$_{4}$$^{-}$ into Mn$^{2+}$ ?",
+      "options": [
+        "1 F",
+        "5 F",
+        "4 F",
+        "6 F"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/4/1)",
+      "keyNote": "Mn(+7) -> Mn(+2) requires 5e$^{-}$, i.e. 5 F"
+    },
+    {
+      "id": "ch02-q106",
+      "qNo": 106,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "mcq",
+      "question": "The quantity of electricity in Faraday, required to reduce 1 mol of Cr$_{2}$O$_{7}$$^{2-}$ to Cr$^{3+}$ is :",
+      "options": [
+        "4 F",
+        "3 F",
+        "6 F",
+        "5 F"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 Comp (56/7/1,2,3)",
+      "keyNote": "Cr$_{2}$O$_{7}$$^{2-}$ + 14H$^{+}$ + 6e$^{-}$ -> 2Cr$^{3+}$ + 7H$_{2}$O requires 6 F"
+    },
+    {
+      "id": "ch02-q107",
+      "qNo": 107,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "mcq",
+      "question": "How many Faradays are required to reduce 1 mol of Sn$^{4+}$ to Sn$^{2+}$ ?",
+      "options": [
+        "2 F",
+        "3 F",
+        "4 F",
+        "6 F"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 Comp (56(B)/7)",
+      "keyNote": "Sn$^{4+}$ + 2e$^{-}$ -> Sn$^{2+}$ requires 2 F"
+    },
+    {
+      "id": "ch02-q108",
+      "qNo": 108,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "assertion-reason",
+      "assertion": "Electrolysis of aqueous solution of NaCl gives chlorine gas at anode instead of oxygen gas.",
+      "reason": "Formation of oxygen gas at anode requires overpotential.",
+      "question": "Assertion (A): Electrolysis of aqueous solution of NaCl gives chlorine gas at anode instead of oxygen gas.\nReason (R): Formation of oxygen gas at anode requires overpotential.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/3/1)",
+      "keyNote": "Both true; overpotential of O$_{2}$ makes Cl$^{-}$ oxidation kinetically preferred"
+    },
+    {
+      "id": "ch02-q109",
+      "qNo": 109,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "assertion-reason",
+      "assertion": "Electrolysis of aqueous NaCl gives H$_{2}$ at cathode and Cl$_{2}$ at anode.",
+      "reason": "Chlorine has higher oxidation potential than H$_{2}$O.",
+      "question": "Assertion (A): Electrolysis of aqueous NaCl gives H$_{2}$ at cathode and Cl$_{2}$ at anode.\nReason (R): Chlorine has higher oxidation potential than H$_{2}$O.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/4/1)",
+      "keyNote": "A is true, R is false (H$_{2}$O has higher oxidation potential; Cl$_{2}$ forms due to overpotential)"
+    },
+    {
+      "id": "ch02-q110",
+      "qNo": 110,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Electrolytic Cells, Products of Electrolysis & Faraday's Laws",
+      "type": "assertion-reason",
+      "assertion": "During electrolysis of aqueous copper sulphate solution using copper electrodes hydrogen gas is released at the cathode.",
+      "reason": "The electrode potential of Cu$^{2+}$/Cu is greater than that of H$^{+}$/H$_{2}$.",
+      "question": "Assertion (A): During electrolysis of aqueous copper sulphate solution using copper electrodes hydrogen gas is released at the cathode.\nReason (R): The electrode potential of Cu$^{2+}$/Cu is greater than that of H$^{+}$/H$_{2}$.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE SQP 2023-24",
+      "keyNote": "A is false (Cu is deposited at cathode), R is true"
+    },
+    {
+      "id": "ch02-q117",
+      "qNo": 117,
+      "topicNumber": 5,
+      "topicTitle": "Topic 5: Batteries, Fuel Cells & Corrosion",
+      "type": "mcq",
+      "question": "Which of the following cells has a constant voltage throughout its life ?",
+      "options": [
+        "Dry cell",
+        "Electrolytic cell",
+        "Mercury cell",
+        "Daniell cell"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/B); 2025 Comp (56(B)/S)",
+      "keyNote": "Overall reaction of mercury cell involves no ion in solution whose conc. changes"
+    },
+    {
+      "id": "ch02-q118",
+      "qNo": 118,
+      "topicNumber": 5,
+      "topicTitle": "Topic 5: Batteries, Fuel Cells & Corrosion",
+      "type": "mcq",
+      "question": "Which of the following cell was used in Apollo space programme ?",
+      "options": [
+        "Mercury cell",
+        "Daniell cell",
+        "H$_{2}$–O$_{2}$ Fuel cell",
+        "Dry cell"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/5/1); 2024 (56/5/1); 2024 Comp (56(B)/S)",
+      "keyNote": "H$_{2}$–O$_{2}$ fuel cell provided electrical power and drinking water in Apollo"
+    },
+    {
+      "id": "ch02-q119",
+      "qNo": 119,
+      "topicNumber": 5,
+      "topicTitle": "Topic 5: Batteries, Fuel Cells & Corrosion",
+      "type": "mcq",
+      "question": "Which of the following cell converts the energy of combustion of fuel into electrical energy ?",
+      "options": [
+        "Mercury cell",
+        "Fuel cell",
+        "Dry cell",
+        "Lead storage cell"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/6/1)",
+      "keyNote": "Fuel cells convert combustion energy of H$_{2}$/CH$_{4}$/CH$_{3}$OH directly to electricity"
+    },
+    {
+      "id": "ch02-q120",
+      "qNo": 120,
+      "topicNumber": 5,
+      "topicTitle": "Topic 5: Batteries, Fuel Cells & Corrosion",
+      "type": "mcq",
+      "question": "Which of the following cells is not rechargeable ?",
+      "options": [
+        "Dry cell",
+        "Lead storage battery",
+        "Ni–Cd battery",
+        "Fuel cell"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 Comp (56/C/B)",
+      "keyNote": "Dry cell (Leclanche cell) is a primary, non-rechargeable battery"
+    },
+    {
+      "id": "ch02-q121",
+      "qNo": 121,
+      "topicNumber": 5,
+      "topicTitle": "Topic 5: Batteries, Fuel Cells & Corrosion",
+      "type": "mcq",
+      "question": "Match the type of cell given in Column I with their use given in Column II :",
+      "options": [
+        "i-a, ii-b, iii-c, iv-d",
+        "i-d, ii-c, iii-a, iv-b",
+        "i-c, ii-d, iii-b, iv-a",
+        "i-b, ii-a, iii-d, iv-c"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/5/1)",
+      "keyNote": "Lead storage–Inverter, Mercury–Wrist watch, Dry–Wall clock, Fuel–Apollo",
+      "table": {
+        "headers": [
+          "Column I",
+          "Column II"
+        ],
+        "rows": [
+          [
+            "i. Lead storage cell",
+            "a. Wall clock"
+          ],
+          [
+            "ii. Mercury cell",
+            "b. Apollo Space Programme"
+          ],
+          [
+            "iii. Dry cell",
+            "c. Wrist watch"
+          ],
+          [
+            "iv. Fuel cell",
+            "d. Inverter"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ch02-q122",
+      "qNo": 122,
+      "topicNumber": 5,
+      "topicTitle": "Topic 5: Batteries, Fuel Cells & Corrosion",
+      "type": "assertion-reason",
+      "assertion": "Secondary cells are used in inverters.",
+      "reason": "A primary cell can be recharged by passing current through it in the opposite direction after it has been used.",
+      "question": "Assertion (A): Secondary cells are used in inverters.\nReason (R): A primary cell can be recharged by passing current through it in the opposite direction after it has been used.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2025-26",
+      "keyNote": "A is true, R is false (only secondary cells are rechargeable, not primary)"
+    }
+  ]
+}

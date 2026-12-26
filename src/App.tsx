@@ -55,6 +55,12 @@ const LazyChemicalKineticsGraphsLab = React.lazy(() =>
 const LazySheHalfCellLab = React.lazy(() =>
   import('./pages/SheHalfCellLab').then((m) => ({ default: m.SheHalfCellLab }))
 );
+const LazyPyqBankPage = React.lazy(() =>
+  import('./pages/PyqBankPage').then((m) => ({ default: m.PyqBankPage }))
+);
+const LazyPyqReaderPage = React.lazy(() =>
+  import('./pages/PyqReaderPage').then((m) => ({ default: m.PyqReaderPage }))
+);
 const LazySpecimenStudioModal = React.lazy(() =>
   import('./components/specimens/SpecimenStudioModal').then((m) => ({
     default: m.SpecimenStudioModal,
@@ -269,6 +275,14 @@ export default function App() {
               <Route
                 path="/dojo"
                 element={<LazyPhysicalChemDojoPage />}
+              />
+              <Route
+                path="/pyq-bank"
+                element={<LazyPyqBankPage />}
+              />
+              <Route
+                path="/pyq-bank/:slug"
+                element={<LazyPyqReaderPage />}
               />
             </Routes>
           </Suspense>

@@ -1,0 +1,755 @@
+{
+  "chapterNumber": 1,
+  "slug": "solutions",
+  "title": "Solutions",
+  "yearRange": "2023–26 & SQPs 2023–27",
+  "totalQuestions": 41,
+  "mcqCount": 30,
+  "arCount": 11,
+  "questions": [
+    {
+      "id": "ch01-q01",
+      "qNo": 1,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Concentration of Solutions & Solubility (Henry's Law)",
+      "type": "mcq",
+      "question": "70 g solute is dissolved in 700 g solvent to prepare a solution having density 1.5 g mL$^{-1}$. The ratio of its molality and molarity will be:",
+      "options": [
+        "0.77",
+        "1.4",
+        "0.73",
+        "1.3"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE SQP 2025-26 Q5",
+      "keyNote": "Total mass = 770 g, V = 770/1.5 mL = 0.5133 L; m/M = 0.5133/0.700 = 0.733 ≈ 0.73"
+    },
+    {
+      "id": "ch01-q02",
+      "qNo": 2,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Concentration of Solutions & Solubility (Henry's Law)",
+      "type": "mcq",
+      "question": "The mole fraction of a solute in 2.0 molal aqueous solution is:",
+      "options": [
+        "1.87",
+        "0.347",
+        "0.0347",
+        "0.00347"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/3/1) Q9",
+      "keyNote": "x = 2 / (2 + 55.55) = 0.0347"
+    },
+    {
+      "id": "ch01-q03",
+      "qNo": 3,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Concentration of Solutions & Solubility (Henry's Law)",
+      "type": "mcq",
+      "question": "Value of Henry's constant K$_{H}$:",
+      "options": [
+        "increases with decrease in temperature.",
+        "decreases with increase in temperature.",
+        "increases with increase in temperature.",
+        "remains constant."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/2/1) Q7; 2026 Comp (56(B)/7) Q1",
+      "keyNote": "Higher T lowers gas solubility, so $K_H$ increases with temperature"
+    },
+    {
+      "id": "ch01-q04",
+      "qNo": 4,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Concentration of Solutions & Solubility (Henry's Law)",
+      "type": "mcq",
+      "question": "Solubility of gases in liquid decreases with increase in:",
+      "options": [
+        "pressure",
+        "volume",
+        "number of solute particles",
+        "temperature"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56(B)) Q11",
+      "keyNote": "Dissolution of gases in liquids is exothermic"
+    },
+    {
+      "id": "ch01-q05",
+      "qNo": 5,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Concentration of Solutions & Solubility (Henry's Law)",
+      "type": "mcq",
+      "question": "The value of Henry's constant K$_{H}$ is:",
+      "options": [
+        "greater for gases with higher solubility",
+        "greater for gases with lower solubility",
+        "constant for all gases",
+        "not related to the solubility of gases"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2025 (56/4/1) Q5",
+      "keyNote": "p = $K_H$ x => higher $K_H$ means lower solubility at given pressure"
+    },
+    {
+      "id": "ch01-q06",
+      "qNo": 6,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Concentration of Solutions & Solubility (Henry's Law)",
+      "type": "mcq",
+      "question": "The value of K$_{H}$ at 298 K for Ar(g), CO$_{2}$(g), HCHO(g) and CH$_{4}$(g) are 40.32, 1.68, 1.84 × 10$^{-5}$ and 0.416 kbar respectively. When these gases are arranged in increasing order of solubility, the correct order is:",
+      "options": [
+        "HCHO < CH$_{4}$ < CO$_{2}$ < Ar",
+        "HCHO < CO$_{2}$ < CH$_{4}$ < Ar",
+        "Ar < CO$_{2}$ < CH$_{4}$ < HCHO",
+        "Ar < CH$_{4}$ < CO$_{2}$ < HCHO"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 Comp (56/S/1) Q2; (56/S/3) Q3",
+      "keyNote": "Solubility ∝ 1/$K_H$ => Ar (40.32) < CO2 (1.68) < CH4 (0.416) < HCHO (1.84×10$^{-5}$)"
+    },
+    {
+      "id": "ch01-q07",
+      "qNo": 7,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Concentration of Solutions & Solubility (Henry's Law)",
+      "type": "mcq",
+      "question": "The value of K$_{H}$ for Ar(g), CO$_{2}$(g), HCHO(g) and CH$_{4}$(g) are 40.38, 1.69, 1.84 × 10$^{-5}$ and 0.418 kbar respectively at 298 K. When these gases are arranged in decreasing order of solubility, the correct order is:",
+      "options": [
+        "HCHO > CH$_{4}$ > CO$_{2}$ > Ar",
+        "HCHO > CO$_{2}$ > CH$_{4}$ > Ar",
+        "Ar > CO$_{2}$ > CH$_{4}$ > HCHO",
+        "CH$_{4}$ > CO$_{2}$ > Ar > HCHO"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 Comp (56/S/2) Q12",
+      "keyNote": "Lowest $K_H$ has highest solubility: HCHO > CH4 > CO2 > Ar"
+    },
+    {
+      "id": "ch01-q08",
+      "qNo": 8,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Concentration of Solutions & Solubility (Henry's Law)",
+      "type": "mcq",
+      "question": "Consider a system in a state of dynamic equilibrium, as shown in Fig. 1(a). The lower part is solution and the upper part is gaseous system at pressure p and temperature T. If the pressure is increased over the solution phase by compressing the gas to a smaller volume as shown in Fig. 1(b), which of the following statements is true about Fig. 1(b)?",
+      "options": [
+        "solubility of gas will increase until dynamic equilibrium is reached",
+        "solubility of gas will decrease until dynamic equilibrium is reached",
+        "solubility of gas will increase until static equilibrium is reached",
+        "solubility of gas will decrease until static equilibrium is reached"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE SQP 2026-27 Q5",
+      "keyNote": "Increasing pressure increases gas solubility until a new dynamic equilibrium is established",
+      "diagram": "pyq-quiz-diagrams/ch01/fig_sqp2027_q5.webp"
+    },
+    {
+      "id": "ch01-q09",
+      "qNo": 9,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Concentration of Solutions & Solubility (Henry's Law)",
+      "type": "assertion-reason",
+      "assertion": "Molarity of a solution in liquid state changes with temperature.",
+      "reason": "The volume of a solution changes with change in temperature.",
+      "question": "Assertion (A): Molarity of a solution in liquid state changes with temperature.\nReason (R): The volume of a solution changes with change in temperature.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56 B) Q15",
+      "keyNote": "M = n/V; since V varies with T, molarity varies with T"
+    },
+    {
+      "id": "ch01-q10",
+      "qNo": 10,
+      "topicNumber": 1,
+      "topicTitle": "Topic 1: Concentration of Solutions & Solubility (Henry's Law)",
+      "type": "assertion-reason",
+      "assertion": "Henry's law constant (K$_{H}$) decreases with increase in temperature.",
+      "reason": "As the temperature increases, solubility of gases in liquids decreases.",
+      "question": "Assertion (A): Henry's law constant (K$_{H}$) decreases with increase in temperature.\nReason (R): As the temperature increases, solubility of gases in liquids decreases.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56/5/1) Q14",
+      "keyNote": "A is false ($K_H$ increases with T); R is true"
+    },
+    {
+      "id": "ch01-q17",
+      "qNo": 17,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Vapour Pressure, Raoult's Law, Ideal/Non-Ideal Solutions & Azeotropes",
+      "type": "mcq",
+      "question": "A solution that obeys Raoult's law over the entire range of concentration is called:",
+      "options": [
+        "a non-ideal solution",
+        "a molar solution",
+        "an ideal solution",
+        "a saturated solution"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 Comp (56/C/B) Q1",
+      "keyNote": "By definition, an ideal solution obeys Raoult's law at all concentrations"
+    },
+    {
+      "id": "ch01-q18",
+      "qNo": 18,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Vapour Pressure, Raoult's Law, Ideal/Non-Ideal Solutions & Azeotropes",
+      "type": "mcq",
+      "question": "1 mole of liquid A and 2 moles of liquid B make a solution having a total vapour pressure 40 torr. The vapour pressure of pure A and pure B are 45 torr and 30 torr respectively. The above solution:",
+      "options": [
+        "is an ideal solution.",
+        "shows positive deviation.",
+        "shows negative deviation.",
+        "is a maximum boiling azeotrope."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2023 (56/5/1) Q7",
+      "keyNote": "p$_{\\text{ideal}}$ = (1/3)(45) + (2/3)(30) = 35 torr < 40 torr => positive deviation"
+    },
+    {
+      "id": "ch01-q19",
+      "qNo": 19,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Vapour Pressure, Raoult's Law, Ideal/Non-Ideal Solutions & Azeotropes",
+      "type": "mcq",
+      "question": "A solution of acetone in ethanol:",
+      "options": [
+        "obeys Raoult's law.",
+        "forms an ideal solution.",
+        "shows a positive deviation from Raoult's law.",
+        "shows a negative deviation from Raoult's law."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/6/1) Q9",
+      "keyNote": "Acetone breaks intermolecular H-bonds between ethanol molecules"
+    },
+    {
+      "id": "ch01-q20",
+      "qNo": 20,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Vapour Pressure, Raoult's Law, Ideal/Non-Ideal Solutions & Azeotropes",
+      "type": "mcq",
+      "question": "An azeotropic mixture of two liquids has a boiling point higher than either of the two liquids when it:",
+      "options": [
+        "shows large negative deviation from Raoult's law.",
+        "shows no deviation from Raoult's law.",
+        "shows large positive deviation from Raoult's law.",
+        "obeys Raoult's law."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/3/1) Q9; 2025 (56(B)) Q6",
+      "keyNote": "Maximum-boiling azeotropes arise from large negative deviation from Raoult's law"
+    },
+    {
+      "id": "ch01-q21",
+      "qNo": 21,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Vapour Pressure, Raoult's Law, Ideal/Non-Ideal Solutions & Azeotropes",
+      "type": "mcq",
+      "question": "An azeotropic solution of two liquids has boiling point lower than either of them when it:",
+      "options": [
+        "is saturated",
+        "shows positive deviation from Raoult's law",
+        "shows negative deviation from Raoult's law",
+        "shows no deviation from Raoult's law"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (56/2/1) Q8",
+      "keyNote": "Minimum-boiling azeotropes arise from large positive deviation from Raoult's law"
+    },
+    {
+      "id": "ch01-q22",
+      "qNo": 22,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Vapour Pressure, Raoult's Law, Ideal/Non-Ideal Solutions & Azeotropes",
+      "type": "mcq",
+      "question": "The boiling point of an azeotropic mixture of water and ethanol is less than that of pure water and ethanol. The mixture shows:",
+      "options": [
+        "positive deviation from Raoult's law.",
+        "negative deviation from Raoult's law.",
+        "no deviation from Raoult's law.",
+        "ideal behaviour."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/3/1) Q8",
+      "keyNote": "Lower boiling point than pure components => minimum-boiling azeotrope (positive deviation)"
+    },
+    {
+      "id": "ch01-q23",
+      "qNo": 23,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Vapour Pressure, Raoult's Law, Ideal/Non-Ideal Solutions & Azeotropes",
+      "type": "mcq",
+      "question": "When a liquid and its vapour are at equilibrium and the pressure is suddenly decreased:",
+      "options": [
+        "vapour pressure of the solution increases",
+        "heating occurs",
+        "cooling occurs",
+        "equilibrium remains unaffected"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56/4/1) Q8",
+      "keyNote": "Sudden pressure drop causes rapid endothermic evaporation, producing cooling"
+    },
+    {
+      "id": "ch01-q24",
+      "qNo": 24,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Vapour Pressure, Raoult's Law, Ideal/Non-Ideal Solutions & Azeotropes",
+      "type": "assertion-reason",
+      "assertion": "Chloroform and acetone mixture shows negative deviation from Raoult's law.",
+      "reason": "In chloroform and acetone mixture, A–A or B–B type intermolecular interactions are weaker than A–B type interactions.",
+      "question": "Assertion (A): Chloroform and acetone mixture shows negative deviation from Raoult's law.\nReason (R): In chloroform and acetone mixture, A–A or B–B type intermolecular interactions are weaker than A–B type interactions.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2024 Comp (56(B)/S) Q16",
+      "keyNote": "H-bonding between CHCl3 and (CH3)2CO makes A–B forces stronger than A–A and B–B"
+    },
+    {
+      "id": "ch01-q25",
+      "qNo": 25,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Vapour Pressure, Raoult's Law, Ideal/Non-Ideal Solutions & Azeotropes",
+      "type": "assertion-reason",
+      "assertion": "It is not possible to separate the components of an azeotrope by fractional distillation.",
+      "reason": "Components of an azeotrope have the same composition in liquid and vapour phase and boil at a constant temperature.",
+      "question": "Assertion (A): It is not possible to separate the components of an azeotrope by fractional distillation.\nReason (R): Components of an azeotrope have the same composition in liquid and vapour phase and boil at a constant temperature.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2026 (56/1/1) Q13",
+      "keyNote": "Identical liquid and vapour composition prevents separation by fractional distillation"
+    },
+    {
+      "id": "ch01-q26",
+      "qNo": 26,
+      "topicNumber": 2,
+      "topicTitle": "Topic 2: Vapour Pressure, Raoult's Law, Ideal/Non-Ideal Solutions & Azeotropes",
+      "type": "assertion-reason",
+      "assertion": "The volume of an ideal solution is equal to the sum of the volumes of the two components, i.e., Δ$_{mix}$V = 0.",
+      "reason": "The intermolecular forces of attraction between the solute–solvent molecules are weaker than those between the solute–solute and solvent–solvent molecules.",
+      "question": "Assertion (A): The volume of an ideal solution is equal to the sum of the volumes of the two components, i.e., Δ$_{mix}$V = 0.\nReason (R): The intermolecular forces of attraction between the solute–solvent molecules are weaker than those between the solute–solute and solvent–solvent molecules.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 Comp (56/7/1) Q13; (56/7/2) Q14; (56/7/3) Q16",
+      "keyNote": "A is true; R is false (in an ideal solution, A–B interactions are nearly equal to A–A and B–B)"
+    },
+    {
+      "id": "ch01-q44",
+      "qNo": 44,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Colligative Properties & Determination of Molar Mass",
+      "type": "mcq",
+      "question": "The relative lowering of vapour pressure of an aqueous solution containing non-volatile solute is 0.0225. The mole fraction of the non-volatile solute is:",
+      "options": [
+        "0.80",
+        "0.725",
+        "0.15",
+        "0.0225"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2024 (56/2/1) Q9",
+      "keyNote": "(p° - p)/p° = x$_{\\text{solute}}$ = 0.0225"
+    },
+    {
+      "id": "ch01-q45",
+      "qNo": 45,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Colligative Properties & Determination of Molar Mass",
+      "type": "mcq",
+      "question": "If molality of a dilute solution is doubled, the value of the molal elevation constant ($K_b$) will be:",
+      "options": [
+        "halved",
+        "doubled",
+        "tripled",
+        "unchanged"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2023 (56/5/1) Q9",
+      "keyNote": "$K_b$ is a characteristic constant of the solvent and independent of concentration"
+    },
+    {
+      "id": "ch01-q46",
+      "qNo": 46,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Colligative Properties & Determination of Molar Mass",
+      "type": "mcq",
+      "question": "The colligative property used for the determination of molar mass of polymers and proteins is:",
+      "options": [
+        "Osmotic pressure",
+        "Depression in freezing point",
+        "Relative lowering in vapour pressure",
+        "Elevation in boiling point"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/1/1) Q1; (56/3/1) Q10; 2025 Comp (56(B)/S) Q11; 2026 (56(B)) Q1",
+      "keyNote": "Osmotic pressure gives measurable values even for dilute macromolecular solutions at room temperature"
+    },
+    {
+      "id": "ch01-q47",
+      "qNo": 47,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Colligative Properties & Determination of Molar Mass",
+      "type": "mcq",
+      "question": "Isotonic solutions have the same:",
+      "options": [
+        "density",
+        "refractive index",
+        "osmotic pressure",
+        "volume"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/5/1) Q6",
+      "keyNote": "Isotonic solutions exert equal osmotic pressure at a given temperature"
+    },
+    {
+      "id": "ch01-q48",
+      "qNo": 48,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Colligative Properties & Determination of Molar Mass",
+      "type": "mcq",
+      "question": "The osmotic pressure of a solution increases if the:",
+      "options": [
+        "number of solute molecules is increased.",
+        "temperature is decreased.",
+        "volume is increased.",
+        "number of solute molecules is decreased."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 Comp (56/C/B) Q11",
+      "keyNote": "π = (n/V)RT => π increases with number of solute particles n"
+    },
+    {
+      "id": "ch01-q49",
+      "qNo": 49,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Colligative Properties & Determination of Molar Mass",
+      "type": "mcq",
+      "question": "An unripe mango placed in a concentrated salt solution to prepare pickle shrivels because:",
+      "options": [
+        "it gains water due to osmosis",
+        "it loses water due to reverse osmosis",
+        "it gains water due to reverse osmosis",
+        "it loses water due to osmosis"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 (56/1/1) Q12; 2026 Comp (56(B)/7) Q2",
+      "keyNote": "Water moves out of mango cells into the hypertonic brine by osmosis"
+    },
+    {
+      "id": "ch01-q50",
+      "qNo": 50,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Colligative Properties & Determination of Molar Mass",
+      "type": "mcq",
+      "question": "Match Column I with Column II and choose the correct option:",
+      "options": [
+        "a-i, b-ii, c-iii, d-iv",
+        "a-ii, b-i, c-iii, d-iv",
+        "a-iv, b-iii, c-ii, d-i",
+        "a-ii, b-iv, c-i, d-iii"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2026 Comp (56/7/1) Q6; (56/7/2) Q8; (56/7/3) Q1",
+      "keyNote": "a-ii (π=CRT), b-iv (ΔTb=Kbm), c-i (ΔTf=Kfm), d-iii (RLVP)",
+      "table": {
+        "headers": [
+          "Column I",
+          "Column II"
+        ],
+        "rows": [
+          [
+            "a. Osmotic pressure",
+            "i. $\\Delta T_f$ = $K_f$ m"
+          ],
+          [
+            "b. Elevation of boiling point",
+            "ii. π = CRT"
+          ],
+          [
+            "c. Depression of freezing point",
+            "iii. ($p^\\circ_1$ - $p_1$)/$p^\\circ_1$ = ($W_2$ × $M_1$)/($M_2$ × $W_1$)"
+          ],
+          [
+            "d. Relative lowering of vapour pressure",
+            "iv. $\\Delta T_b$ = $K_b$ m"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ch01-q51",
+      "qNo": 51,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Colligative Properties & Determination of Molar Mass",
+      "type": "assertion-reason",
+      "assertion": "Osmotic pressure is a colligative property.",
+      "reason": "Osmotic pressure is proportional to the molality.",
+      "question": "Assertion (A): Osmotic pressure is a colligative property.\nReason (R): Osmotic pressure is proportional to the molality.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2023 (56/2/1) Q15",
+      "keyNote": "A is true; R is false (osmotic pressure π = CRT is proportional to molarity, not molality)"
+    },
+    {
+      "id": "ch01-q52",
+      "qNo": 52,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Colligative Properties & Determination of Molar Mass",
+      "type": "assertion-reason",
+      "assertion": "When NaCl is added to water, a depression in freezing point is observed.",
+      "reason": "The lowering of vapour pressure of a solution causes depression in the freezing point.",
+      "question": "Assertion (A): When NaCl is added to water, a depression in freezing point is observed.\nReason (R): The lowering of vapour pressure of a solution causes depression in the freezing point.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2023 (56/4/1) Q15; 2024 (56/B) Q15; 2025 Comp (56(B)/S) Q13",
+      "keyNote": "Addition of non-volatile solute lowers vapour pressure, depressing the freezing point"
+    },
+    {
+      "id": "ch01-q53",
+      "qNo": 53,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Colligative Properties & Determination of Molar Mass",
+      "type": "assertion-reason",
+      "assertion": "When NaCl is added to water a depression in freezing point is observed.",
+      "reason": "NaCl undergoes dissociation in water.",
+      "question": "Assertion (A): When NaCl is added to water a depression in freezing point is observed.\nReason (R): NaCl undergoes dissociation in water.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (56/1/1) Q13",
+      "keyNote": "Both A and R are true, but depression occurs due to lowering of vapour pressure"
+    },
+    {
+      "id": "ch01-q54",
+      "qNo": 54,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Colligative Properties & Determination of Molar Mass",
+      "type": "assertion-reason",
+      "assertion": "Addition of ethylene glycol to water lowers its freezing point.",
+      "reason": "Ethylene glycol is insoluble in water due to lack of its ability to form hydrogen bonds with water molecules.",
+      "question": "Assertion (A): Addition of ethylene glycol to water lowers its freezing point.\nReason (R): Ethylene glycol is insoluble in water due to lack of its ability to form hydrogen bonds with water molecules.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2024 (56/3/1) Q13",
+      "keyNote": "A is true (antifreeze); R is false (ethylene glycol is completely miscible via H-bonding)"
+    },
+    {
+      "id": "ch01-q55",
+      "qNo": 55,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Colligative Properties & Determination of Molar Mass",
+      "type": "assertion-reason",
+      "assertion": "Cooking time is reduced in a pressure cooker.",
+      "reason": "Boiling point of water inside the pressure cooker is elevated.",
+      "question": "Assertion (A): Cooking time is reduced in a pressure cooker.\nReason (R): Boiling point of water inside the pressure cooker is elevated.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/7/1) Q14",
+      "keyNote": "Higher pressure elevates the boiling point of water, cooking food faster"
+    },
+    {
+      "id": "ch01-q56",
+      "qNo": 56,
+      "topicNumber": 3,
+      "topicTitle": "Topic 3: Colligative Properties & Determination of Molar Mass",
+      "type": "assertion-reason",
+      "assertion": "Care should always be taken to ensure that solutions that flow in the blood stream are of the same osmotic pressure as that of the blood.",
+      "reason": "Sodium ion and potassium ions are responsible for maintaining proper osmotic pressure balance inside and outside of the cells of organism.",
+      "question": "Assertion (A): Care should always be taken to ensure that solutions that flow in the blood stream are of the same osmotic pressure as that of the blood.\nReason (R): Sodium ion and potassium ions are responsible for maintaining proper osmotic pressure balance inside and outside of the cells of organism.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+        "Assertion (A) is true, but Reason (R) is false.",
+        "Assertion (A) is false, but Reason (R) is true."
+      ],
+      "correctIndex": 1,
+      "source": "CBSE SQP 2025-26 Q14",
+      "keyNote": "Both statements are true, but R does not directly explain why IV fluids must be isotonic (to prevent hemolysis/crenation)"
+    },
+    {
+      "id": "ch01-q77",
+      "qNo": 77,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Abnormal Molar Masses & van't Hoff Factor (i)",
+      "type": "mcq",
+      "question": "In case of association, abnormal molar mass of solute will:",
+      "options": [
+        "increase",
+        "decrease",
+        "remain same",
+        "first increase and then decrease"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/1/1) Q1",
+      "keyNote": "Association reduces particle count (i < 1), so observed molar mass M$_{\\text{obs}}$ = M$_{\\text{normal}}$ / i increases"
+    },
+    {
+      "id": "ch01-q78",
+      "qNo": 78,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Abnormal Molar Masses & van't Hoff Factor (i)",
+      "type": "mcq",
+      "question": "For an electrolyte consisting of a monovalent cation and a monovalent anion undergoing dissociation in water, the van't Hoff factor (i) is:",
+      "options": [
+        "less than 1",
+        "equal to 1",
+        "greater than 1",
+        "greater than 2"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2026 (56(B)) Q2",
+      "keyNote": "Dissociation increases particle count (1 < i ≤ 2)"
+    },
+    {
+      "id": "ch01-q79",
+      "qNo": 79,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Abnormal Molar Masses & van't Hoff Factor (i)",
+      "type": "mcq",
+      "question": "van't Hoff factor for Na$_{2}$SO$_{4}$·10H$_{2}$O solution, assuming complete ionization, is:",
+      "options": [
+        "1",
+        "3",
+        "13",
+        "2"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 (56/5/1) Q12",
+      "keyNote": "Na2SO4 -> 2Na+ + SO4$^{2-}$ (3 ions; water of crystallisation merges with solvent)"
+    },
+    {
+      "id": "ch01-q80",
+      "qNo": 80,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Abnormal Molar Masses & van't Hoff Factor (i)",
+      "type": "mcq",
+      "question": "A compound CaCl$_{2}$·6H$_{2}$O undergoes complete dissociation in water. The van't Hoff factor (i) is:",
+      "options": [
+        "9",
+        "6",
+        "4",
+        "3"
+      ],
+      "correctIndex": 3,
+      "source": "CBSE 2025 Comp (56/S/1) Q8; (56/S/2) Q4; (56/S/3) Q11",
+      "keyNote": "CaCl2 -> Ca$^{2+}$ + 2Cl- (3 ions)"
+    },
+    {
+      "id": "ch01-q81",
+      "qNo": 81,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Abnormal Molar Masses & van't Hoff Factor (i)",
+      "type": "mcq",
+      "question": "van't Hoff factor values for KCl and K$_{2}$SO$_{4}$ respectively are:",
+      "options": [
+        "1 and 2",
+        "2 and 3",
+        "2 and 2",
+        "2 and 4"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2024 Comp (56(B)/S) Q12",
+      "keyNote": "KCl gives 2 ions; K2SO4 gives 3 ions"
+    },
+    {
+      "id": "ch01-q82",
+      "qNo": 82,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Abnormal Molar Masses & van't Hoff Factor (i)",
+      "type": "mcq",
+      "question": "The freezing point of one molal KCl solution, assuming KCl to be completely dissociated in water, is: ($K_f$ for water = 1.86 K kg mol$^{-1}$)",
+      "options": [
+        "-3.72 °C",
+        "+3.72 °C",
+        "-1.86 °C",
+        "+2.72 °C"
+      ],
+      "correctIndex": 0,
+      "source": "CBSE 2025 (56/6/1) Q8; 2026 (56/4/1) Q7",
+      "keyNote": "ΔTf = i·Kf·m = 2 × 1.86 × 1 = 3.72 K => Tf = -3.72 °C"
+    },
+    {
+      "id": "ch01-q83",
+      "qNo": 83,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Abnormal Molar Masses & van't Hoff Factor (i)",
+      "type": "mcq",
+      "question": "Which of the following solutions will have the lowest freezing point in water?",
+      "options": [
+        "0.1 M Glucose",
+        "0.1 M CaCl$_{2}$",
+        "0.1 M KCl",
+        "0.1 M Urea"
+      ],
+      "correctIndex": 1,
+      "source": "CBSE 2026 (56/1/1) Q2",
+      "keyNote": "CaCl2 has highest i (= 3) => largest ΔTf => lowest freezing point"
+    },
+    {
+      "id": "ch01-q84",
+      "qNo": 84,
+      "topicNumber": 4,
+      "topicTitle": "Topic 4: Abnormal Molar Masses & van't Hoff Factor (i)",
+      "type": "mcq",
+      "question": "Which of the following aqueous solutions will have the highest freezing point?",
+      "options": [
+        "1.0 M KCl",
+        "1.0 M Na$_{2}$SO$_{4}$",
+        "1.0 M Glucose",
+        "1.0 M AlCl$_{3}$"
+      ],
+      "correctIndex": 2,
+      "source": "CBSE 2025 (56/5/1) Q7",
+      "keyNote": "Glucose is a non-electrolyte (i = 1) => smallest ΔTf => highest freezing point"
+    }
+  ]
+}
