@@ -8,10 +8,48 @@
 }
 
 @layer base {
-  :root {
+  :root,
+  [data-chem-theme='porcelain-atelier'] {
     --font-serif: 'Source Serif 4', Georgia, Cambria, serif;
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --chem-bg: #faf9f6;
+    --chem-surface: rgba(255, 255, 255, 0.90);
+    --chem-surface-alt: rgba(244, 241, 234, 0.88);
+    --chem-header: rgba(250, 249, 246, 0.90);
+    --chem-border: #e5e0d8;
+    --chem-accent: #0f766e;
+    --chem-text: #1a1918;
+  }
+
+  [data-chem-theme='emerald-molecular'] {
+    --chem-bg: #050e13;
+    --chem-surface: rgba(10, 22, 30, 0.80);
+    --chem-surface-alt: rgba(12, 28, 38, 0.72);
+    --chem-header: rgba(5, 14, 19, 0.80);
+    --chem-border: rgba(255, 255, 255, 0.09);
+    --chem-accent: #10b981;
+    --chem-text: #f1f5f9;
+  }
+
+  [data-chem-theme='cobalt-orbital'] {
+    --chem-bg: #070b1a;
+    --chem-surface: rgba(12, 18, 38, 0.80);
+    --chem-surface-alt: rgba(17, 26, 52, 0.72);
+    --chem-header: rgba(7, 11, 26, 0.80);
+    --chem-border: rgba(165, 180, 252, 0.14);
+    --chem-accent: #38bdf8;
+    --chem-text: #f1f5ff;
+  }
+
+  [data-chem-theme='flame-amber'] {
+    --chem-bg: #110b08;
+    --chem-surface: rgba(26, 18, 13, 0.80);
+    --chem-surface-alt: rgba(34, 22, 16, 0.72);
+    --chem-header: rgba(17, 11, 8, 0.80);
+    --chem-border: rgba(253, 224, 171, 0.13);
+    --chem-accent: #fbbf24;
+    --chem-text: #fbf3ea;
   }
 
   html,
@@ -24,14 +62,14 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #FAF8F6;
-    color: #1A1918;
-    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    background-color: var(--chem-bg);
+    color: var(--chem-text);
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .dark body {
-    background-color: #121316;
-    color: #F5F3EF;
+    background-color: var(--chem-bg);
+    color: var(--chem-text);
   }
 
   h1, h2, h3, .font-display {
@@ -52,6 +90,48 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Harmonized frosted obsidian glass surfaces for the 3 live Dark Chemistry themes */
+html.dark .dark\:bg-\[\#1B1D22\],
+html.dark .dark\:bg-\[\#1C1E24\] {
+  background-color: var(--chem-surface) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+html.dark .dark\:bg-\[\#121316\],
+html.dark .dark\:bg-\[\#141720\] {
+  background-color: var(--chem-surface-alt) !important;
+}
+
+html.dark .dark\:border-\[\#2A2D34\],
+html.dark .dark\:border-\[\#2E323B\],
+html.dark .dark\:border-slate-800 {
+  border-color: var(--chem-border) !important;
+}
+
+html.dark header.sticky,
+html.dark nav[aria-label='Mobile Bottom Navigation'] {
+  background-color: var(--chem-header) !important;
+  border-color: var(--chem-border) !important;
+}
+
+html.dark footer {
+  background-color: var(--chem-header) !important;
+  border-color: var(--chem-border) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Subtle crisp paper-glass feel for Porcelain Atelier (Light Mode) */
+html[data-chem-theme='porcelain-atelier'] .bg-white {
+  background-color: rgba(255, 255, 255, 0.91);
+}
+
+html[data-chem-theme='porcelain-atelier'] .pyq-readonly-book .bg-white,
+html[data-chem-theme='porcelain-atelier'] img.bg-white {
+  background-color: #ffffff;
 }
 
 /* Protective KaTeX rules preventing Tailwind v4 from crushing fractions or overflowing mobile screens */

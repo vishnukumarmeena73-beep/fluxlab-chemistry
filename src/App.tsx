@@ -3,9 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { Suspense, useCallback, useEffect, useState } from 'react';
+import React, { Suspense, useCallback, useState } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { AppNavigation } from './components/AppNavigation';
+import { ChemistryLiveBackground } from './components/ChemistryLiveBackground';
+import { ThemeProvider } from './context/ThemeContext';
 import { CuratorialHome } from './pages/CuratorialHome';
 import { ClassId, SpecimenId } from './types/chemistry';
 import { PlayableLabModal, PlayableWidgetId } from './components/PlayableLabModal';
@@ -73,14 +75,6 @@ const LazyNamedReactionsAtlasModal = React.lazy(() =>
 );
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('chematelier_dark') === 'true';
-    } catch {
-      return false;
-    }
-  });
-
   const [lastClassId, setLastClassId] = useState<ClassId>(() => {
     try {
       const saved = localStorage.getItem('chematelier_last_class');
@@ -114,20 +108,6 @@ export default function App() {
     []
   );
 
-  useEffect(() => {
-    const root = document.documentElement;
-    if (darkMode) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    try {
-      localStorage.setItem('chematelier_dark', String(darkMode));
-    } catch {
-      // Ignore storage errors
-    }
-  }, [darkMode]);
-
   const handleSelectClass = useCallback((id: ClassId) => {
     setLastClassId(id);
     try {
@@ -138,16 +118,14 @@ export default function App() {
   }, []);
 
   return (
-    <BrowserRouter basename="/chemistry">
-      <div className="min-h-screen w-full max-w-full flex flex-col bg-[#FAF8F6] text-[#1A1918] dark:bg-[#121316] dark:text-[#F5F3EF]">
-        <div className="atlas-print-hide flex-1 flex flex-col min-w-0 max-w-full">
-        {!readingFocusMode && (
-          <AppNavigation
-            darkMode={darkMode}
-            onToggleDark={() => setDarkMode((d) => !d)}
-            lastClassId={lastClassId}
-          />
-        )}
+    <ThemeProvider>
+      <BrowserRouter basename="/chemistry">
+        <div className="relative min-h-screen w-full max-w-full flex flex-col bg-transparent text-[#1A1918] dark:text-[#F5F3EF]">
+          <ChemistryLiveBackground />
+          <div className="relative z-10 atlas-print-hide flex-1 flex flex-col min-w-0 max-w-full">
+          {!readingFocusMode && (
+            <AppNavigation lastClassId={lastClassId} />
+          )}
 
         <div className="flex-1 min-w-0 max-w-full">
           <Suspense
@@ -179,8 +157,6 @@ export default function App() {
                 path="/"
                 element={
                   <CuratorialHome
-                    darkMode={darkMode}
-                    onToggleDark={() => setDarkMode((d) => !d)}
                     lastClassId={lastClassId}
                     onSelectClass={handleSelectClass}
                     onOpenSpecimen={(id, vseprId) => {
@@ -343,7 +319,8 @@ export default function App() {
           onClose={() => setActivePlayableWidgetId(null)}
           crissCrossPreset={activeCrissCrossPreset}
         />
-      </div>
-    </BrowserRouter>
+        </div>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }

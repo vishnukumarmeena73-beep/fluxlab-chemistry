@@ -3,8 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   FlaskConical,
   Search,
-  Sun,
-  Moon,
   X,
   ArrowRight,
   ArrowUpRight,
@@ -50,11 +48,10 @@ import { ConceptSpotlightModal } from '../components/ConceptSpotlightModal';
 import { DailyBriefModal } from '../components/DailyBriefModal';
 import { PLAYABLE_WIDGET_META, PlayableWidgetId } from '../components/PlayableLabModal';
 import { NAMED_REACTIONS_12 } from '../data/namedReactions12';
+import { ThemePickerPopover } from '../components/ThemePickerPopover';
 import type { VseprMoleculeId } from '../components/specimens/VseprStudio3D';
 
 interface CuratorialHomeProps {
-  darkMode: boolean;
-  onToggleDark: () => void;
   lastClassId: ClassId;
   onSelectClass: (id: ClassId) => void;
   onOpenSpecimen: (id: SpecimenId, vseprId?: VseprMoleculeId) => void;
@@ -255,8 +252,6 @@ const TOPIC_GRID_ITEMS: Array<{
 ];
 
 export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
-  darkMode,
-  onToggleDark,
   lastClassId,
   onSelectClass,
   onOpenSpecimen,
@@ -433,8 +428,8 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
       {/* 1. CONTAINER-ALIGNED CENTERED MOLECULAR HERO BANNER                   */}
       {/* ===================================================================== */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
-        <section className="relative overflow-visible rounded-3xl bg-[#10151F] text-white border border-slate-800/40 shadow-lg">
-          <div className="absolute inset-0 overflow-hidden rounded-3xl">
+        <section className="relative overflow-visible rounded-3xl bg-[#10151F] dark:bg-[var(--chem-surface)] dark:backdrop-blur-md text-white border border-slate-800/40 dark:border-white/12 shadow-lg">
+          <div className="absolute inset-0 overflow-hidden rounded-3xl dark:opacity-35 transition-opacity duration-300">
             <HeroMolecularBackdrop />
           </div>
 
@@ -473,14 +468,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
                 >
                   {classRoman}
                 </button>
-                <button
-                  type="button"
-                  onClick={onToggleDark}
-                  aria-label={darkMode ? 'Switch to Daylight theme' : 'Switch to Dark theme'}
-                  className="min-h-[40px] min-w-[40px] rounded-full bg-white/12 backdrop-blur-md border border-white/20 flex items-center justify-center text-white cursor-pointer"
-                >
-                  {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                </button>
+                <ThemePickerPopover variant="hero-dark" />
 
                 {classSwitcherOpen && (
                   <div className="absolute right-0 top-12 z-40 w-44 rounded-[20px] bg-white dark:bg-[#1B1D22] text-[#1A1918] dark:text-[#F5F3EF] border border-[#E5E0D8] dark:border-[#2E323B] shadow-xl p-1.5 text-left">

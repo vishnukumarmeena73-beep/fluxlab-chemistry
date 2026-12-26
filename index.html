@@ -22,6 +22,27 @@
 
       gtag('config', 'G-NYYSVSV9RT');
     </script>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('chematelier_theme');
+          var valid = t === 'emerald-molecular' || t === 'cobalt-orbital' || t === 'flame-amber' || t === 'porcelain-atelier';
+          var theme = valid ? t : 'emerald-molecular';
+          var el = document.documentElement;
+          el.setAttribute('data-chem-theme', theme);
+          if (theme === 'porcelain-atelier') {
+            el.classList.remove('dark');
+            el.style.colorScheme = 'light';
+          } else {
+            el.classList.add('dark');
+            el.style.colorScheme = 'dark';
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-chem-theme', 'emerald-molecular');
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
   <body class="bg-[#FBF9F6] text-[#1A1918] dark:bg-[#121316] dark:text-[#F5F3EF] antialiased selection:bg-[#1D4ED8]/15 selection:text-[#1D4ED8] dark:selection:bg-[#60A5FA]/25 dark:selection:text-[#93C5FD]">
     <div id="root"></div>

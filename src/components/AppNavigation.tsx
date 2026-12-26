@@ -6,14 +6,11 @@ import {
   FlaskConical,
   Grid2x2,
   BookOpenText,
-  Sun,
-  Moon,
 } from 'lucide-react';
 import { ClassId } from '../types/chemistry';
+import { ThemePickerPopover } from './ThemePickerPopover';
 
 interface AppNavigationProps {
-  darkMode: boolean;
-  onToggleDark: () => void;
   lastClassId: ClassId;
 }
 
@@ -26,8 +23,6 @@ const NAV_TABS = [
 ];
 
 export const AppNavigation: React.FC<AppNavigationProps> = ({
-  darkMode,
-  onToggleDark,
   lastClassId,
 }) => {
   const location = useLocation();
@@ -115,14 +110,7 @@ export const AppNavigation: React.FC<AppNavigationProps> = ({
             >
               Class {lastClassId === '9' ? 'IX' : lastClassId === '10' ? 'X' : lastClassId === '11' ? 'XI' : 'XII'}
             </Link>
-            <button
-              type="button"
-              onClick={onToggleDark}
-              aria-label={darkMode ? 'Switch to Daylight theme' : 'Switch to Dark theme'}
-              className="min-h-[40px] min-w-[40px] rounded-full border border-[#E5E0D8] dark:border-[#2E323B] bg-white dark:bg-[#1B1D22] text-[#1A1918] dark:text-[#F5F3EF] flex items-center justify-center hover:border-stone-400 transition-colors cursor-pointer"
-            >
-              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
+            <ThemePickerPopover />
           </div>
         </div>
       </header>
