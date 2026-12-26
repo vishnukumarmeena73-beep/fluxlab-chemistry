@@ -384,18 +384,18 @@ export const PyqReaderPage: React.FC = () => {
             <div className="flex items-center gap-2.5 min-w-0">
               <Link
                 to="/pyq-bank"
-                className="min-h-[36px] px-3 py-1.5 rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-mono font-medium text-stone-700 dark:text-stone-200 hover:border-stone-400 inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                className="min-h-[36px] px-3 py-1.5 rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-sans font-medium text-stone-700 dark:text-stone-200 hover:border-stone-400 inline-flex items-center gap-1.5 shrink-0 transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">PYQ Bank</span>
               </Link>
-              <span className="px-2 py-0.5 rounded-full bg-[#1A1918] text-[#FAF8F6] dark:bg-[#F5F3EF] dark:text-[#121316] text-[10px] font-mono font-semibold shrink-0 tabular-nums">
+              <span className="px-2 py-0.5 rounded-full bg-[#1A1918] text-[#FAF8F6] dark:bg-[#F5F3EF] dark:text-[#121316] text-[10px] font-sans font-semibold shrink-0 tabular-nums">
                 CH {String(chapter.chapterNumber).padStart(2, '0')}
               </span>
               <h1 className="text-base sm:text-lg font-display font-semibold text-[#1A1918] dark:text-[#F5F3EF] truncate">
                 {chapter.title}
               </h1>
-              <span className="hidden xl:inline-flex px-2.5 py-0.5 rounded-full bg-[#F4F1EA] dark:bg-[#23262E] text-[11px] font-mono text-stone-600 dark:text-stone-300 shrink-0 tabular-nums">
+              <span className="hidden xl:inline-flex px-2.5 py-0.5 rounded-full bg-[#F4F1EA] dark:bg-[#23262E] text-[11px] font-sans text-stone-600 dark:text-stone-300 shrink-0 tabular-nums">
                 {chapter.yearRange}
               </span>
             </div>
@@ -439,17 +439,17 @@ export const PyqReaderPage: React.FC = () => {
                   onClick={() => jumpToPage(currentPage - 1)}
                   disabled={currentPage <= 1}
                   aria-label="Previous page"
-                  className="min-h-[34px] px-2.5 rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-mono disabled:opacity-40 hover:border-stone-400 inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+                  className="min-h-[34px] px-2.5 rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-sans disabled:opacity-40 hover:border-stone-400 inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Prev</span>
                 </button>
-                <label className="inline-flex items-center gap-1.5 text-xs font-mono text-stone-600 dark:text-stone-300">
+                <label className="inline-flex items-center gap-1.5 text-xs font-sans text-stone-600 dark:text-stone-300">
                   <span className="sr-only">Jump to page</span>
                   <select
                     value={currentPage}
                     onChange={(e) => jumpToPage(Number(e.target.value))}
-                    className="min-h-[34px] px-2.5 rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-mono font-semibold text-[#1A1918] dark:text-[#F5F3EF] tabular-nums cursor-pointer"
+                    className="min-h-[34px] px-2.5 rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-sans font-semibold text-[#1A1918] dark:text-[#F5F3EF] tabular-nums cursor-pointer"
                   >
                     {pageNumbers.map((n) => (
                       <option key={n} value={n}>
@@ -467,7 +467,7 @@ export const PyqReaderPage: React.FC = () => {
                   onClick={() => jumpToPage(currentPage + 1)}
                   disabled={currentPage >= chapter.pageCount}
                   aria-label="Next page"
-                  className="min-h-[34px] px-2.5 rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-mono disabled:opacity-40 hover:border-stone-400 inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+                  className="min-h-[34px] px-2.5 rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-sans disabled:opacity-40 hover:border-stone-400 inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
                 >
                   <span className="hidden sm:inline">Next</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -475,7 +475,7 @@ export const PyqReaderPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => jumpToPage(chapter.pageCount)}
-                  className="min-h-[34px] px-3 rounded-full bg-[#FFFBEB] dark:bg-[#211A10] border border-[#FDE68A] dark:border-[#5C441A] text-[#B45309] dark:text-amber-300 text-xs font-mono font-semibold inline-flex items-center gap-1.5 hover:border-amber-500 transition-colors cursor-pointer whitespace-nowrap"
+                  className="min-h-[34px] px-3 rounded-full bg-[#FFFBEB] dark:bg-[#211A10] border border-[#FDE68A] dark:border-[#5C441A] text-[#B45309] dark:text-amber-300 text-xs font-sans font-semibold inline-flex items-center gap-1.5 hover:border-amber-500 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
                   <span>Jump to Answer Key</span>
@@ -499,7 +499,7 @@ export const PyqReaderPage: React.FC = () => {
                       key={lvl}
                       type="button"
                       onClick={() => setZoom(lvl)}
-                      className={`px-2 py-1 rounded-full text-[11px] font-mono tabular-nums cursor-pointer transition-colors ${
+                      className={`px-2 py-1 rounded-full text-[11px] font-sans tabular-nums cursor-pointer transition-colors ${
                         zoom === lvl
                           ? 'bg-[#1D4ED8] text-white dark:bg-[#60A5FA] dark:text-[#121316] font-semibold'
                           : 'text-stone-600 dark:text-stone-300 hover:text-[#1A1918] dark:hover:text-white'
@@ -509,7 +509,7 @@ export const PyqReaderPage: React.FC = () => {
                     </button>
                   ))}
                 </div>
-                <span className="sm:hidden px-2 text-xs font-mono font-semibold tabular-nums text-stone-700 dark:text-stone-200">
+                <span className="sm:hidden px-2 text-xs font-sans font-semibold tabular-nums text-stone-700 dark:text-stone-200">
                   {zoom}%
                 </span>
                 <button
@@ -534,7 +534,7 @@ export const PyqReaderPage: React.FC = () => {
           onContextMenu={(e) => e.preventDefault()}
         >
           {/* Subtle Notice Bar */}
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-stone-500 dark:text-stone-400">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[11px] font-sans text-stone-500 dark:text-stone-400">
             <span className="inline-flex items-center gap-1.5">
               <Lock className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
               <span>
@@ -584,7 +584,7 @@ export const PyqReaderPage: React.FC = () => {
                       onDragStart={(e) => e.preventDefault()}
                       className="absolute inset-0 z-10 select-none bg-transparent"
                     />
-                    <div className="absolute top-2.5 right-2.5 z-20 px-2.5 py-1 rounded-full bg-[#1A1918]/80 text-[#FAF8F6] text-[10px] font-mono tabular-nums backdrop-blur-sm">
+                    <div className="absolute top-2.5 right-2.5 z-20 px-2.5 py-1 rounded-full bg-[#1A1918]/80 text-[#FAF8F6] text-[10px] font-sans tabular-nums backdrop-blur-sm">
                       {isAnswerKey
                         ? `Page ${pageNum} / ${chapter.pageCount} · Answer Key`
                         : `Page ${pageNum} / ${chapter.pageCount}`}
@@ -602,7 +602,7 @@ export const PyqReaderPage: React.FC = () => {
         <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 pt-6 pb-24 lg:pb-16 space-y-5">
           {quizLoading && (
             <div className="rounded-[22px] bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2A2D34] p-8 text-center space-y-2">
-              <div className="text-sm font-mono text-stone-600 dark:text-stone-300">
+              <div className="text-sm font-sans text-stone-600 dark:text-stone-300">
                 Loading {chapter.quizCount} objective questions for {chapter.title}...
               </div>
             </div>
@@ -613,7 +613,7 @@ export const PyqReaderPage: React.FC = () => {
               <div className="text-sm font-semibold text-rose-700 dark:text-rose-300">
                 Failed to load quiz data
               </div>
-              <p className="text-xs font-mono text-rose-600 dark:text-rose-400">{quizError}</p>
+              <p className="text-xs font-sans text-rose-600 dark:text-rose-400">{quizError}</p>
               <button
                 type="button"
                 onClick={() => void loadQuiz()}
@@ -628,7 +628,7 @@ export const PyqReaderPage: React.FC = () => {
             <>
               {/* Live Score & Accuracy Bar */}
               <div className="rounded-[22px] bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2A2D34] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs font-mono tabular-nums">
+                <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs font-sans tabular-nums">
                   <div>
                     <div className="text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400">
                       Answered
@@ -659,7 +659,7 @@ export const PyqReaderPage: React.FC = () => {
                   type="button"
                   onClick={() => setAnswers({})}
                   disabled={quizStats.answered === 0}
-                  className="min-h-[38px] px-4 py-1.5 rounded-full bg-[#FAF8F6] dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-mono font-semibold text-stone-700 dark:text-stone-200 hover:border-stone-400 disabled:opacity-40 inline-flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed"
+                  className="min-h-[38px] px-4 py-1.5 rounded-full bg-[#FAF8F6] dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-sans font-semibold text-stone-700 dark:text-stone-200 hover:border-stone-400 disabled:opacity-40 inline-flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Reset Quiz</span>
@@ -681,7 +681,7 @@ export const PyqReaderPage: React.FC = () => {
                       key={pill.id}
                       type="button"
                       onClick={() => setTypeFilter(pill.id)}
-                      className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-colors cursor-pointer tabular-nums ${
+                      className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-sans font-semibold transition-colors cursor-pointer tabular-nums ${
                         typeFilter === pill.id
                           ? 'bg-[#1A1918] text-[#FAF8F6] dark:bg-[#F5F3EF] dark:text-[#121316]'
                           : 'bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-stone-600 dark:text-stone-300 hover:border-stone-400'
@@ -699,7 +699,7 @@ export const PyqReaderPage: React.FC = () => {
                     <select
                       value={topicFilter}
                       onChange={(e) => setTopicFilter(e.target.value)}
-                      className="w-full sm:w-auto sm:max-w-[260px] min-h-[36px] px-3 rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-mono text-[#1A1918] dark:text-[#F5F3EF] cursor-pointer"
+                      className="w-full sm:w-auto sm:max-w-[260px] min-h-[36px] px-3 rounded-full bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-sans text-[#1A1918] dark:text-[#F5F3EF] cursor-pointer"
                     >
                       <option value="all">All Topics ({topicOptions.length})</option>
                       {topicOptions.map((topic) => (
@@ -713,7 +713,7 @@ export const PyqReaderPage: React.FC = () => {
                     type="button"
                     onClick={handleToggleShuffle}
                     aria-pressed={shuffled}
-                    className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-sans font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                       shuffled
                         ? 'bg-[#1D4ED8] text-white dark:bg-[#60A5FA] dark:text-[#121316]'
                         : 'bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] text-stone-600 dark:text-stone-300 hover:border-stone-400'
@@ -726,7 +726,7 @@ export const PyqReaderPage: React.FC = () => {
               </div>
 
               {/* Count Note */}
-              <div className="text-xs font-mono text-stone-500 dark:text-stone-400 tabular-nums">
+              <div className="text-xs font-sans text-stone-500 dark:text-stone-400 tabular-nums">
                 Showing {filteredQuestions.length} of {quizData.totalQuestions} questions
               </div>
 
@@ -754,11 +754,11 @@ export const PyqReaderPage: React.FC = () => {
                         {/* Meta Row */}
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#1A1918] text-[#FAF8F6] dark:bg-[#F5F3EF] dark:text-[#121316] text-[11px] font-mono font-semibold tabular-nums">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#1A1918] text-[#FAF8F6] dark:bg-[#F5F3EF] dark:text-[#121316] text-[11px] font-sans font-semibold tabular-nums">
                               Q{String(q.qNo).padStart(2, '0')}
                             </span>
                             <span
-                              className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold ${
+                              className={`px-2.5 py-0.5 rounded-full text-[11px] font-sans font-semibold ${
                                 q.type === 'assertion-reason'
                                   ? 'bg-[#FFFBEB] dark:bg-[#211A10] text-[#B45309] dark:text-amber-300 border border-[#FDE68A] dark:border-[#5C441A]'
                                   : 'bg-[#EFF6FF] dark:bg-[#162235] text-[#1D4ED8] dark:text-[#93C5FD] border border-[#BFDBFE] dark:border-[#2C4A70]'
@@ -766,14 +766,14 @@ export const PyqReaderPage: React.FC = () => {
                             >
                               {q.type === 'assertion-reason' ? 'Assertion–Reason' : 'MCQ'}
                             </span>
-                            <span className="text-[11px] font-mono text-stone-500 dark:text-stone-400">
+                            <span className="text-[11px] font-sans text-stone-500 dark:text-stone-400">
                               {q.topicTitle}
                             </span>
                           </div>
 
                           {isAnswered && (
                             <span
-                              className={`inline-flex items-center gap-1 text-[11px] font-mono font-semibold ${
+                              className={`inline-flex items-center gap-1 text-[11px] font-sans font-semibold ${
                                 isCorrect
                                   ? 'text-[#047857] dark:text-emerald-400'
                                   : 'text-rose-600 dark:text-rose-400'
@@ -798,14 +798,14 @@ export const PyqReaderPage: React.FC = () => {
                         {arParts ? (
                           <div className="space-y-2.5">
                             <div className="rounded-xl bg-[#F7FAFE] dark:bg-[#141A24] border border-[#DCE8F8] dark:border-[#293B54] border-l-[3px] border-l-[#1D4ED8] dark:border-l-[#60A5FA] px-4 py-3 text-sm sm:text-[15px] leading-relaxed text-[#1A1918] dark:text-[#F5F3EF]">
-                              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-[#60A5FA] mr-2">
+                              <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-[#60A5FA] mr-2">
                                 Assertion (A):
                               </span>
                               <RichMathText text={arParts.assertion} />
                             </div>
                             {arParts.reason && (
                               <div className="rounded-xl bg-[#FFFDF5] dark:bg-[#1E1A12] border border-[#F5E7BC] dark:border-[#4D3F1E] border-l-[3px] border-l-[#B45309] dark:border-l-amber-400 px-4 py-3 text-sm sm:text-[15px] leading-relaxed text-[#1A1918] dark:text-[#F5F3EF]">
-                                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-amber-400 mr-2">
+                                <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-amber-400 mr-2">
                                   Reason (R):
                                 </span>
                                 <RichMathText text={arParts.reason} />
@@ -839,7 +839,7 @@ export const PyqReaderPage: React.FC = () => {
                                   {q.table.headers.map((hdr, hIdx) => (
                                     <th
                                       key={hIdx}
-                                      className="px-3.5 py-2.5 font-mono text-xs font-semibold text-[#1A1918] dark:text-[#F5F3EF]"
+                                      className="px-3.5 py-2.5 font-sans text-xs font-semibold text-[#1A1918] dark:text-[#F5F3EF]"
                                     >
                                       <RichMathText text={hdr} />
                                     </th>
@@ -904,7 +904,7 @@ export const PyqReaderPage: React.FC = () => {
                                 className={`w-full text-left rounded-xl border px-3.5 py-3 flex items-start gap-3 transition-colors text-xs sm:text-sm leading-relaxed ${cls}`}
                               >
                                 <span
-                                  className={`w-6 h-6 rounded-full border text-[11px] font-mono font-bold inline-flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}`}
+                                  className={`w-6 h-6 rounded-full border text-[11px] font-sans font-bold inline-flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}`}
                                 >
                                   {OPTION_LETTERS[optIdx] ?? optIdx + 1}
                                 </span>
@@ -920,10 +920,10 @@ export const PyqReaderPage: React.FC = () => {
                         {isAnswered && (
                           <div className="rounded-xl bg-[#F5FAF7] dark:bg-[#111C18] border border-[#CBE4D6] dark:border-[#234336] p-4 space-y-1.5 text-xs sm:text-sm">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#047857] dark:text-emerald-400">
+                              <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#047857] dark:text-emerald-400">
                                 Official CBSE Key Note
                               </span>
-                              <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1B1D22] border border-[#CBE4D6] dark:border-[#234336] font-mono text-[11px] text-stone-600 dark:text-stone-300">
+                              <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1B1D22] border border-[#CBE4D6] dark:border-[#234336] font-sans text-[11px] text-stone-600 dark:text-stone-300">
                                 {q.source}
                               </span>
                             </div>

@@ -64,12 +64,12 @@ export const WINGS_METADATA: WingMetadata[] = [
     chapterCount: 10,
     accentHex: '#1D4ED8',
     curatorialStatement:
-      'Master the CBSE Board finale: van’t Hoff colligative solutions, Nernst electrochemical cells, Arrhenius activation barriers, d-block CFT splitting, and SN1/SN2/Carbonyl organic mechanisms.',
+      'Master the CBSE Board finale: van’t Hoff colligative solutions, Nernst electrochemical cells, Arrhenius activation barriers, d-block CFT splitting, and S<sub>N</sub>1/S<sub>N</sub>2/Carbonyl organic mechanisms.',
     featuredTopics: [
       'van’t Hoff & Nernst EMF',
       'Arrhenius & First-Order',
       'Crystal Field Splitting Δₒ',
-      'SN1/SN2, Aldol & Biomolecules',
+      'S<sub>N</sub>1/S<sub>N</sub>2, Aldol & Biomolecules',
     ],
   },
 ];

@@ -74,7 +74,7 @@ export const HeroMolecularBackdrop: React.FC = () => (
  */
 export const IceLatticeSpotlightArt: React.FC = () => (
   <svg
-    viewBox="0 0 640 420"
+    viewBox="0 0 720 360"
     preserveAspectRatio="xMidYMid slice"
     className="w-full h-full"
     aria-hidden="true"
@@ -85,7 +85,7 @@ export const IceLatticeSpotlightArt: React.FC = () => (
         <stop offset="50%" stopColor="#143254" />
         <stop offset="100%" stopColor="#09131F" />
       </linearGradient>
-      <radialGradient id="iceCore" cx="50%" cy="42%" r="48%">
+      <radialGradient id="iceCore" cx="50%" cy="44%" r="46%">
         <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.34" />
         <stop offset="65%" stopColor="#1D4ED8" stopOpacity="0.12" />
         <stop offset="100%" stopColor="#0C192C" stopOpacity="0" />
@@ -102,59 +102,61 @@ export const IceLatticeSpotlightArt: React.FC = () => (
       </radialGradient>
     </defs>
 
-    <rect width="640" height="420" fill="url(#iceBg)" />
-    <rect width="640" height="420" fill="url(#iceCore)" />
+    <rect width="720" height="360" fill="url(#iceBg)" />
+    <rect width="720" height="360" fill="url(#iceCore)" />
 
     {/* Background crystal depth hexagons */}
-    <g stroke="#7DD3FC" strokeOpacity="0.18" fill="none" strokeWidth="1.5">
-      <polygon points="320,56 424,116 424,236 320,296 216,236 216,116" />
-      <polygon points="112,176 216,116 216,236 112,296 8,236 8,176" strokeOpacity="0.1" />
-      <polygon points="528,176 632,116 632,236 528,296 424,236 424,116" strokeOpacity="0.1" />
+    <g stroke="#7DD3FC" strokeOpacity="0.16" fill="none" strokeWidth="1.4">
+      <polygon points="360,54 452,107 452,213 360,266 268,213 268,107" />
+      <polygon points="176,160 268,107 268,213 176,266 84,213 84,160" strokeOpacity="0.1" />
+      <polygon points="544,160 636,107 636,213 544,266 452,213 452,107" strokeOpacity="0.1" />
     </g>
 
-    {/* Open hexagonal hydrogen-bonded ice cage */}
+    {/* Open hexagonal hydrogen-bonded ice cage with comfortable top/bottom margin */}
     {(() => {
       const oxygens = [
-        { x: 320, y: 78 },
-        { x: 422, y: 136 },
-        { x: 422, y: 244 },
-        { x: 320, y: 300 },
-        { x: 218, y: 244 },
-        { x: 218, y: 136 },
+        { x: 360, y: 74 },
+        { x: 446, y: 118 },
+        { x: 446, y: 204 },
+        { x: 360, y: 248 },
+        { x: 274, y: 204 },
+        { x: 274, y: 118 },
       ];
 
       return (
         <g>
           {/* Open central void annotation ring */}
           <circle
-            cx="320"
-            cy="189"
+            cx="360"
+            cy="161"
             r="52"
             fill="#38BDF8"
-            fillOpacity="0.08"
+            fillOpacity="0.09"
             stroke="#7DD3FC"
-            strokeOpacity="0.45"
+            strokeOpacity="0.48"
             strokeDasharray="4 4"
             strokeWidth="1.2"
           />
           <text
-            x="320"
-            y="185"
+            x="360"
+            y="157"
             textAnchor="middle"
             fill="#E0F2FE"
-            fontSize="11"
-            fontFamily="JetBrains Mono, monospace"
+            fontSize="9.5"
+            fontFamily="Plus Jakarta Sans, sans-serif"
             fontWeight="600"
+            letterSpacing="0.04em"
           >
             OPEN CAGE VOID
           </text>
           <text
-            x="320"
-            y="201"
+            x="360"
+            y="173"
             textAnchor="middle"
             fill="#7DD3FC"
-            fontSize="10"
-            fontFamily="JetBrains Mono, monospace"
+            fontSize="9.2"
+            fontFamily="Plus Jakarta Sans, sans-serif"
+            fontWeight="500"
           >
             ρ(ice) = 0.917 g/cm³
           </text>
@@ -166,49 +168,46 @@ export const IceLatticeSpotlightArt: React.FC = () => (
             const hy = o.y + (next.y - o.y) * 0.36;
             return (
               <g key={i}>
-                {/* Covalent O–H */}
-                <line x1={o.x} y1={o.y} x2={hx} y2={hy} stroke="#E2E8F0" strokeWidth="4" strokeLinecap="round" />
-                {/* Dotted H···O hydrogen bond */}
+                <line x1={o.x} y1={o.y} x2={hx} y2={hy} stroke="#E2E8F0" strokeWidth="3.6" strokeLinecap="round" />
                 <line
                   x1={hx}
                   y1={hy}
                   x2={next.x}
                   y2={next.y}
                   stroke="#38BDF8"
-                  strokeWidth="2.5"
+                  strokeWidth="2.3"
                   strokeDasharray="5 5"
                 />
-                {/* H atom */}
-                <circle cx={hx} cy={hy} r="8.5" fill="url(#hydrogenSphere)" />
+                <circle cx={hx} cy={hy} r="7.5" fill="url(#hydrogenSphere)" />
               </g>
             );
           })}
 
-          {/* Outer tetrahedral bonds */}
+          {/* Outer tetrahedral bonds kept cleanly within viewBox padding */}
           {[
-            { ox: 320, oy: 78, tx: 320, ty: 24 },
-            { ox: 422, oy: 136, tx: 486, ty: 100 },
-            { ox: 422, oy: 244, tx: 486, ty: 280 },
-            { ox: 218, oy: 244, tx: 154, ty: 280 },
-            { ox: 218, oy: 136, tx: 154, ty: 100 },
+            { ox: 360, oy: 74, tx: 360, ty: 34 },
+            { ox: 446, oy: 118, tx: 506, ty: 88 },
+            { ox: 446, oy: 204, tx: 506, ty: 234 },
+            { ox: 274, oy: 204, tx: 214, ty: 234 },
+            { ox: 274, oy: 118, tx: 214, ty: 88 },
           ].map((b, idx) => (
             <g key={idx}>
-              <line x1={b.ox} y1={b.oy} x2={b.tx} y2={b.ty} stroke="#7DD3FC" strokeOpacity="0.55" strokeWidth="2.2" strokeDasharray="4 4" />
-              <circle cx={(b.ox + b.tx) / 2} cy={(b.oy + b.ty) / 2} r="6.5" fill="url(#hydrogenSphere)" opacity="0.85" />
+              <line x1={b.ox} y1={b.oy} x2={b.tx} y2={b.ty} stroke="#7DD3FC" strokeOpacity="0.55" strokeWidth="2" strokeDasharray="4 4" />
+              <circle cx={(b.ox + b.tx) / 2} cy={(b.oy + b.ty) / 2} r="6" fill="url(#hydrogenSphere)" opacity="0.88" />
             </g>
           ))}
 
           {/* Oxygen spheres */}
           {oxygens.map((o, idx) => (
             <g key={`o-${idx}`}>
-              <circle cx={o.x} cy={o.y} r="15.5" fill="url(#oxygenSphere)" />
+              <circle cx={o.x} cy={o.y} r="14.5" fill="url(#oxygenSphere)" />
               <text
                 x={o.x}
                 y={o.y + 4}
                 textAnchor="middle"
                 fill="#FFFFFF"
-                fontSize="10"
-                fontFamily="JetBrains Mono, monospace"
+                fontSize="10.5"
+                fontFamily="Plus Jakarta Sans, sans-serif"
                 fontWeight="700"
               >
                 O
@@ -253,7 +252,7 @@ export const ContinueWingThumbnail: React.FC<{ classId: ClassId }> = ({ classId 
         textAnchor="middle"
         fill="#FFFFFF"
         fontSize="14"
-        fontFamily="Playfair Display, serif"
+        fontFamily="Source Serif 4, Georgia, serif"
         fontWeight="700"
       >
         {palette.label}
@@ -454,7 +453,7 @@ export const CloverMaskedPlayableArt: React.FC<CloverFormulaPreviewProps> = ({
           textAnchor="middle"
           fill="#1A1918"
           fontSize={formula.length > 9 ? '15.5' : '18'}
-          fontFamily="JetBrains Mono, monospace"
+          fontFamily="Plus Jakarta Sans, sans-serif"
           fontWeight="700"
         >
           {formula}
@@ -639,7 +638,7 @@ export const ScallopedFlowerVseprArt: React.FC<{ moleculeId?: VseprCardPreviewId
           textAnchor="middle"
           fill="#FFFFFF"
           fontSize="11"
-          fontFamily="JetBrains Mono, monospace"
+          fontFamily="Plus Jakarta Sans, sans-serif"
           fontWeight="700"
         >
           {centralLabel}
@@ -650,7 +649,7 @@ export const ScallopedFlowerVseprArt: React.FC<{ moleculeId?: VseprCardPreviewId
           textAnchor="middle"
           fill="#FEF3C7"
           fontSize="9.5"
-          fontFamily="JetBrains Mono, monospace"
+          fontFamily="Plus Jakarta Sans, sans-serif"
           fontWeight="700"
         >
           {angleLabel}

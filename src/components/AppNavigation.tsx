@@ -111,7 +111,7 @@ export const AppNavigation: React.FC<AppNavigationProps> = ({
           <div className="flex items-center gap-2 shrink-0">
             <Link
               to={`/wing/${lastClassId}`}
-              className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full text-xs font-mono border border-[#E5E0D8] dark:border-[#2E323B] bg-white dark:bg-[#1B1D22] text-[#1A1918] dark:text-[#F5F3EF] hover:border-stone-400 transition-colors whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full text-xs font-sans font-medium border border-[#E5E0D8] dark:border-[#2E323B] bg-white dark:bg-[#1B1D22] text-[#1A1918] dark:text-[#F5F3EF] hover:border-stone-400 transition-colors whitespace-nowrap shrink-0"
             >
               Class {lastClassId === '9' ? 'IX' : lastClassId === '10' ? 'X' : lastClassId === '11' ? 'XI' : 'XII'}
             </Link>

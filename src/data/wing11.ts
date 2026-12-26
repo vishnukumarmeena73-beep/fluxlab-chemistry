@@ -2575,7 +2575,7 @@ export const WING_11_CHAPTERS: ChapterData[] = [
     chapterNumber: 6,
     title: 'Equilibrium',
     subtitle:
-      'Law of mass action, Kp vs. Kc, reaction quotient Qc, Le Chatelier’s principle, Brønsted–Lowry & Lewis acids/bases, pH, common ion effect, buffers, and solubility product Ksp',
+      'Law of mass action, K<sub>p</sub> vs. K<sub>c</sub>, reaction quotient Q<sub>c</sub>, Le Chatelier’s principle, Brønsted–Lowry & Lewis acids/bases, pH, common ion effect, buffers, and solubility product K<sub>sp</sub>',
     accessionCode: 'ACC. XI.06 · DYNAMIC EQUILIBRIUM',
     linkedSpecimenId: 'le-chatelier',
     diagramType: 'equilibrium-ice',

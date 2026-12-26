@@ -65,7 +65,7 @@ export const ClassesHubPage: React.FC<ClassesHubPageProps> = ({ lastClassId, onS
           <WingPortraitArt classId={activeClass} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
           <div className="absolute bottom-4 left-4 right-4 text-white">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-white/80">
+            <div className="text-[11px] font-sans font-semibold uppercase tracking-wider text-white/85">
               {wingMeta.wingRoman}
             </div>
             <div className="text-xl font-display font-bold">{wingMeta.classTitle}</div>
@@ -74,14 +74,14 @@ export const ClassesHubPage: React.FC<ClassesHubPageProps> = ({ lastClassId, onS
 
         <div className="md:col-span-8 p-5 sm:p-7 flex flex-col justify-between gap-4">
           <div className="space-y-2">
-            <div className="text-xs font-mono text-stone-500 dark:text-stone-400">
+            <div className="text-xs font-sans font-medium text-stone-500 dark:text-stone-400 tabular-nums">
               {wingMeta.subtitle}
             </div>
             <h2 className="text-xl sm:text-2xl font-display font-bold text-[#1A1918] dark:text-[#F5F3EF]">
               {wingMeta.wingTitle}
             </h2>
             <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-              {wingMeta.curatorialStatement}
+              <ExamKeywordText text={wingMeta.curatorialStatement} active={false} />
             </p>
           </div>
 
@@ -123,8 +123,8 @@ export const ClassesHubPage: React.FC<ClassesHubPageProps> = ({ lastClassId, onS
             className="group rounded-[24px] bg-white dark:bg-[#1B1D22] border border-[#E5E0D8] dark:border-[#2E323B] hover:border-[#1A1918] dark:hover:border-stone-400 p-5 flex flex-col justify-between gap-4 transition-colors"
           >
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-[11px] font-mono text-stone-500 dark:text-stone-400">
-                <span>CHAPTER {String(ch.chapterNumber).padStart(2, '0')}</span>
+              <div className="flex items-center justify-between text-[11px] font-sans font-medium tracking-wide text-stone-500 dark:text-stone-400 tabular-nums">
+                <span className="uppercase">{`Chapter ${String(ch.chapterNumber).padStart(2, '0')}`}</span>
                 <span>{ch.shortNotes ? 'Short Notes Ready' : 'Curated Notes'}</span>
               </div>
               <h3 className="text-lg font-display font-bold text-[#1A1918] dark:text-[#F5F3EF] group-hover:text-[#1D4ED8] dark:group-hover:text-[#60A5FA] transition-colors">

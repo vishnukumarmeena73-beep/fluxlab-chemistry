@@ -146,12 +146,12 @@ const SUGGESTION_PILLS: Array<{
     | { type: 'widget'; id: PlayableWidgetId }
     | { type: 'route'; to: string };
 }> = [
+  { label: 'IUPAC naming', action: { type: 'widget', id: 'iupac-builder' } },
+  { label: 'Tyndall effect', action: { type: 'widget', id: 'tyndall-beam' } },
   { label: 'VSEPR 3D shapes', action: { type: 'specimen', id: 'vsepr-3d' } },
   { label: 'Class IX Exploration', action: { type: 'route', to: '/wing/9' } },
   { label: 'Balancing equations', action: { type: 'widget', id: 'reaction-balancer' } },
   { label: 'Nernst equation', action: { type: 'specimen', id: 'galvanic-cell' } },
-  { label: 'IUPAC naming', action: { type: 'widget', id: 'iupac-builder' } },
-  { label: 'Tyndall effect', action: { type: 'widget', id: 'tyndall-beam' } },
 ];
 
 const CONTINUE_COPY: Record<ClassId, { title: string; desc: string }> = {
@@ -430,124 +430,125 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
   return (
     <div className="pb-24 lg:pb-12">
       {/* ===================================================================== */}
-      {/* 1. FULL-BLEED MOLECULAR HERO HEADER (rounded-b-[32px])                */}
+      {/* 1. CONTAINER-ALIGNED CENTERED MOLECULAR HERO BANNER                   */}
       {/* ===================================================================== */}
-      <section className="relative overflow-visible rounded-b-[32px] bg-[#10151F] text-white shadow-sm">
-        <div className="absolute inset-0 overflow-hidden rounded-b-[32px]">
-          <HeroMolecularBackdrop />
-        </div>
-
-        <div className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-6 sm:pt-6 sm:pb-8">
-          {/* Mobile / Tablet Top Bar inside Hero (Desktop uses persistent top bar) */}
-          <div className="flex lg:hidden items-center justify-between gap-2 sm:gap-3 mb-5">
-            <div className="flex items-center gap-2 shrink-0">
-              <a
-                href="/"
-                aria-label="Back to FluxLab Physics"
-                className="min-h-[40px] px-3 rounded-full bg-white/12 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-colors inline-flex items-center gap-1 text-xs font-medium text-white whitespace-nowrap shrink-0"
-              >
-                <span aria-hidden="true">←</span>
-                <span>Physics</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                aria-label="ChemAtelier Home"
-                className="hidden sm:flex min-h-[40px] min-w-[40px] rounded-full bg-white/12 backdrop-blur-md border border-white/20 items-center justify-center text-white cursor-pointer"
-              >
-                <FlaskConical className="w-4 h-4" />
-              </button>
-            </div>
-
-            <span className="text-lg sm:text-xl font-display font-bold tracking-tight text-white truncate">
-              ChemAtelier
-            </span>
-
-            <div className="relative flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setClassSwitcherOpen((o) => !o)}
-                className="min-h-[40px] px-3 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-xs font-mono font-semibold text-white cursor-pointer"
-                aria-label="Quick switch class wing"
-              >
-                {classRoman}
-              </button>
-              <button
-                type="button"
-                onClick={onToggleDark}
-                aria-label={darkMode ? 'Switch to Daylight theme' : 'Switch to Dark theme'}
-                className="min-h-[40px] min-w-[40px] rounded-full bg-white/12 backdrop-blur-md border border-white/20 flex items-center justify-center text-white cursor-pointer"
-              >
-                {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
-
-              {classSwitcherOpen && (
-                <div className="absolute right-0 top-12 z-40 w-44 rounded-[20px] bg-white dark:bg-[#1B1D22] text-[#1A1918] dark:text-[#F5F3EF] border border-[#E5E0D8] dark:border-[#2E323B] shadow-xl p-1.5">
-                  {WINGS_METADATA.map((w) => (
-                    <button
-                      key={w.classId}
-                      type="button"
-                      onClick={() => {
-                        setClassSwitcherOpen(false);
-                        onSelectClass(w.classId);
-                        navigate(`/wing/${w.classId}`);
-                      }}
-                      className="w-full px-3 py-2 rounded-xl text-left text-xs font-medium hover:bg-[#F2EFEA] dark:hover:bg-[#23262E] flex items-center justify-between cursor-pointer"
-                    >
-                      <span>Class {w.classId === '9' ? 'IX (Exploration)' : w.classId}</span>
-                      <span className="font-mono text-[10px] text-stone-400">{w.chapterCount} ch</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
+        <section className="relative overflow-visible rounded-3xl bg-[#10151F] text-white border border-slate-800/40 shadow-lg">
+          <div className="absolute inset-0 overflow-hidden rounded-3xl">
+            <HeroMolecularBackdrop />
           </div>
 
-          {/* Desktop Editorial Title Lead */}
-          <div className="hidden lg:flex items-end justify-between gap-6 mb-5">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 border border-white/20 text-[11px] font-mono text-sky-200 mb-2.5">
-                <Sparkles className="w-3 h-3" />
-                <span>CBSE 2026–27 Rationalised NCERT · Classes IX–XII</span>
-              </div>
-              <h1 className="text-3xl xl:text-4xl font-display font-bold tracking-tight text-white">
-                Explore Chemistry by Concept, Lab &amp; Syllabus
-              </h1>
-            </div>
-            <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
-              26 NCERT chapters, 118 elements, printable Short Notes, and 2D/3D molecular studios.
-            </p>
-          </div>
-
-          {/* Frosted-Glass Pill Search Bar */}
-          <div className="relative max-w-2xl mx-auto lg:mx-0">
-            <div className="flex items-center gap-2.5 px-4 py-2.5 sm:py-3 rounded-full bg-white/14 backdrop-blur-xl border border-white/25 focus-within:bg-white/20 focus-within:border-white/45 transition-colors">
-              <Search className="w-4 h-4 text-slate-200 shrink-0" />
-              <input
-                type="text"
-                value={searchQuery}
-                onFocus={() => setSearchFocused(true)}
-                onBlur={() => window.setTimeout(() => setSearchFocused(false), 180)}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Ask or search anything in Chemistry..."
-                aria-label="Search chapters, formulas, elements, and labs"
-                className="w-full bg-transparent text-sm text-white placeholder:text-slate-200/80 focus:outline-none"
-              />
-              {searchQuery ? (
+          <div className="relative z-20 flex flex-col items-center text-center px-5 sm:px-8 pt-4 pb-9 sm:py-12">
+            {/* Mobile / Tablet Top Bar inside Hero (Desktop uses persistent top bar) */}
+            <div className="w-full flex lg:hidden items-center justify-between gap-2 sm:gap-3 mb-6">
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href="/"
+                  aria-label="Back to FluxLab Physics"
+                  className="min-h-[40px] px-3 rounded-full bg-white/12 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-colors inline-flex items-center gap-1 text-xs font-medium text-white whitespace-nowrap shrink-0"
+                >
+                  <span aria-hidden="true">←</span>
+                  <span>Physics</span>
+                </a>
                 <button
                   type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search"
-                  className="p-1 rounded-full hover:bg-white/15 text-slate-200 cursor-pointer"
+                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                  aria-label="ChemAtelier Home"
+                  className="hidden sm:flex min-h-[40px] min-w-[40px] rounded-full bg-white/12 backdrop-blur-md border border-white/20 items-center justify-center text-white cursor-pointer"
                 >
-                  <X className="w-4 h-4" />
+                  <FlaskConical className="w-4 h-4" />
                 </button>
-              ) : (
-                <span className="px-2.5 py-0.5 rounded-full bg-white/20 border border-white/25 text-[10px] font-mono font-semibold tracking-wider text-white whitespace-nowrap shrink-0">
-                  QUICK SEARCH
-                </span>
-              )}
+              </div>
+
+              <span className="text-lg sm:text-xl font-display font-bold tracking-tight text-white truncate">
+                ChemAtelier
+              </span>
+
+              <div className="relative flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setClassSwitcherOpen((o) => !o)}
+                  className="min-h-[40px] px-3 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-xs font-sans font-semibold text-white cursor-pointer"
+                  aria-label="Quick switch class wing"
+                >
+                  {classRoman}
+                </button>
+                <button
+                  type="button"
+                  onClick={onToggleDark}
+                  aria-label={darkMode ? 'Switch to Daylight theme' : 'Switch to Dark theme'}
+                  className="min-h-[40px] min-w-[40px] rounded-full bg-white/12 backdrop-blur-md border border-white/20 flex items-center justify-center text-white cursor-pointer"
+                >
+                  {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                </button>
+
+                {classSwitcherOpen && (
+                  <div className="absolute right-0 top-12 z-40 w-44 rounded-[20px] bg-white dark:bg-[#1B1D22] text-[#1A1918] dark:text-[#F5F3EF] border border-[#E5E0D8] dark:border-[#2E323B] shadow-xl p-1.5 text-left">
+                    {WINGS_METADATA.map((w) => (
+                      <button
+                        key={w.classId}
+                        type="button"
+                        onClick={() => {
+                          setClassSwitcherOpen(false);
+                          onSelectClass(w.classId);
+                          navigate(`/wing/${w.classId}`);
+                        }}
+                        className="w-full px-3 py-2 rounded-xl text-left text-xs font-medium hover:bg-[#F2EFEA] dark:hover:bg-[#23262E] flex items-center justify-between cursor-pointer"
+                      >
+                        <span>Class {w.classId === '9' ? 'IX (Exploration)' : w.classId}</span>
+                        <span className="font-sans text-[10px] text-stone-400 tabular-nums">{w.chapterCount} ch</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
+
+            {/* 1. Centered Syllabus Badge */}
+            <div className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1 rounded-full bg-white/12 border border-white/20 text-[10.5px] sm:text-xs font-sans font-medium text-sky-200 mb-3.5 tabular-nums max-w-full">
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span>CBSE 2026–27 Rationalised NCERT · <span className="whitespace-nowrap">Classes IX–XII</span></span>
+            </div>
+
+            {/* 2. Centered Headline */}
+            <h1 className="max-w-3xl mx-auto text-2xl sm:text-3xl lg:text-4xl font-display font-bold tracking-tight text-white leading-tight">
+              Explore Chemistry by Concept, Lab &amp; Syllabus
+            </h1>
+
+            {/* 3. Centered Subtitle Directly Beneath Headline */}
+            <p className="mt-3 max-w-2xl mx-auto text-xs sm:text-sm lg:text-[15px] text-slate-300 leading-relaxed">
+              26 NCERT chapters, 118 elements, printable Short Notes, and 2D/3D molecular studios.
+            </p>
+
+            {/* 4. Centered Frosted-Glass Pill Search Bar */}
+            <div className="relative w-full max-w-2xl mx-auto mt-6 text-left">
+              <div className="flex items-center gap-2.5 px-4 py-2.5 sm:py-3 rounded-full bg-white/14 backdrop-blur-xl border border-white/25 focus-within:bg-white/20 focus-within:border-white/45 transition-colors">
+                <Search className="w-4 h-4 text-slate-200 shrink-0" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onFocus={() => setSearchFocused(true)}
+                  onBlur={() => window.setTimeout(() => setSearchFocused(false), 180)}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Ask or search anything in Chemistry..."
+                  aria-label="Search chapters, formulas, elements, and labs"
+                  className="w-full bg-transparent text-sm text-white placeholder:text-slate-200/80 focus:outline-none"
+                />
+                {searchQuery ? (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="p-1 rounded-full hover:bg-white/15 text-slate-200 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                ) : (
+                  <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-white/20 border border-white/25 text-[11px] font-sans font-semibold text-white whitespace-nowrap shrink-0">
+                    Quick Search
+                  </span>
+                )}
+              </div>
 
             {/* Live Search Results Dropdown */}
             {searchFocused && liveResults && (
@@ -560,7 +561,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
                   <div className="p-4 space-y-4">
                     {liveResults.chapters.length > 0 && (
                       <div>
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-stone-400 px-2 mb-1.5">
+                        <div className="text-[11px] font-sans uppercase tracking-wider text-stone-400 px-2 mb-1.5">
                           NCERT Chapters
                         </div>
                         <div className="space-y-1">
@@ -589,7 +590,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
 
                     {liveResults.elements.length > 0 && (
                       <div>
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-stone-400 px-2 mb-1.5">
+                        <div className="text-[11px] font-sans uppercase tracking-wider text-stone-400 px-2 mb-1.5">
                           Periodic Atlas Elements
                         </div>
                         <div className="grid grid-cols-2 gap-1.5">
@@ -600,12 +601,12 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
                               onMouseDown={() => navigate(`/atlas?el=${el.z}`)}
                               className="px-3 py-2 rounded-2xl text-left bg-[#FAF8F6] dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] hover:border-[#1D4ED8] flex items-center gap-2.5 cursor-pointer"
                             >
-                              <span className="w-8 h-8 rounded-xl bg-[#1D4ED8]/12 text-[#1D4ED8] dark:text-[#60A5FA] font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                              <span className="w-8 h-8 rounded-xl bg-[#1D4ED8]/12 text-[#1D4ED8] dark:text-[#60A5FA] font-sans font-bold text-xs flex items-center justify-center shrink-0">
                                 {el.symbol}
                               </span>
                               <div className="min-w-0">
                                 <div className="text-xs font-semibold truncate">{el.name}</div>
-                                <div className="text-[10px] font-mono text-stone-500">Z = {el.z}</div>
+                                <div className="text-[10px] font-sans text-stone-500">Z = {el.z}</div>
                               </div>
                             </button>
                           ))}
@@ -615,7 +616,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
 
                     {liveResults.formulas.length > 0 && (
                       <div>
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-stone-400 px-2 mb-1.5">
+                        <div className="text-[11px] font-sans uppercase tracking-wider text-stone-400 px-2 mb-1.5">
                           Formulas &amp; Laws
                         </div>
                         <div className="space-y-1">
@@ -642,7 +643,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
 
                     {liveResults.namedReactions.length > 0 && (
                       <div>
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-stone-400 px-2 mb-1.5">
+                        <div className="text-[11px] font-sans uppercase tracking-wider text-stone-400 px-2 mb-1.5">
                           Class XII Named Reactions
                         </div>
                         <div className="space-y-1">
@@ -661,7 +662,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
                                   {rxn.chapterShort}
                                 </div>
                               </div>
-                              <span className="text-[10px] font-mono text-[#B45309] dark:text-[#F59E0B] shrink-0">
+                              <span className="text-[10px] font-sans text-[#B45309] dark:text-[#F59E0B] shrink-0">
                                 Open Atlas
                               </span>
                             </button>
@@ -672,7 +673,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
 
                     {liveResults.labs.length > 0 && (
                       <div>
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-stone-400 px-2 mb-1.5">
+                        <div className="text-[11px] font-sans uppercase tracking-wider text-stone-400 px-2 mb-1.5">
                           Interactive Labs &amp; 3D Studios
                         </div>
                         <div className="space-y-1">
@@ -693,7 +694,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
                                   {lab.meta}
                                 </div>
                               </div>
-                              <span className="text-[10px] font-mono text-[#047857] dark:text-emerald-400 shrink-0">
+                              <span className="text-[10px] font-sans text-[#047857] dark:text-emerald-400 shrink-0">
                                 Launch Lab
                               </span>
                             </button>
@@ -707,12 +708,11 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
             )}
           </div>
 
-          {/* Auto-Scrolling Frosted Suggestion Pills */}
-          <div className="mt-4 overflow-hidden -mx-4 sm:-mx-6 px-4 sm:px-6">
-            <div className="animate-chem-marquee gap-2">
-              {[...SUGGESTION_PILLS, ...SUGGESTION_PILLS].map((pill, idx) => (
+            {/* 5. Single Deduplicated Centered Quick-Search Pills */}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto">
+              {SUGGESTION_PILLS.map((pill) => (
                 <button
-                  key={`${pill.label}-${idx}`}
+                  key={pill.label}
                   type="button"
                   onClick={() => executeAction(pill.action)}
                   className="px-3.5 py-1.5 rounded-full bg-white/12 hover:bg-white/22 backdrop-blur-md border border-white/20 text-xs font-medium text-white/95 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
@@ -722,8 +722,8 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* ===================================================================== */}
       {/* MAIN EDITORIAL DISCOVERY FEED (Mobile-first centered -> Desktop Bento) */}
@@ -844,7 +844,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                 <div className="relative z-10 h-full p-5 flex flex-col justify-between">
-                  <span className="self-start px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[10px] font-mono uppercase tracking-wider text-white/95">
+                  <span className="self-start px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[10px] font-sans uppercase tracking-wider text-white/95">
                     {card.eyebrow}
                   </span>
                   <div>
@@ -922,7 +922,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
                 <span>🎮 Today’s Playable</span>
               </span>
-              <span className="text-[11px] font-mono text-stone-500 dark:text-stone-400">
+              <span className="text-[11px] font-sans text-stone-500 dark:text-stone-400">
                 Class IX · Ch 9
               </span>
             </div>
@@ -978,7 +978,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
                       key={preset.id}
                       type="button"
                       onClick={() => setCrissCrossIdx(idx)}
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-sans font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         isActive
                           ? 'bg-[#1A1918] text-white border-[#1A1918] dark:bg-[#F5F3EF] dark:text-[#121316]'
                           : 'bg-white/85 dark:bg-[#121316] border-[#E5E0D8] dark:border-[#2E323B] text-stone-700 dark:text-stone-300 hover:border-stone-400'
@@ -991,7 +991,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
               </div>
 
               {/* 1-Line Concept Micro-Tip Strip */}
-              <div className="text-[11px] font-mono text-[#047857] dark:text-emerald-400 truncate">
+              <div className="text-[11px] font-sans text-[#047857] dark:text-emerald-400 truncate">
                 {activeCrissCross.microTip}
               </div>
 
@@ -1050,7 +1050,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
                 <span>🔬 3D Specimen of the Day</span>
               </span>
-              <span className="text-[11px] font-mono text-stone-500 dark:text-stone-400">
+              <span className="text-[11px] font-sans text-stone-500 dark:text-stone-400">
                 Three.js · Class XI
               </span>
             </div>
@@ -1083,7 +1083,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
                       key={mol.id}
                       type="button"
                       onClick={() => setVseprPreviewId(mol.id)}
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-sans font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                         isActive
                           ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
                           : 'bg-white/85 dark:bg-[#121316] border-[#E5E0D8] dark:border-[#2E323B] text-stone-700 dark:text-stone-300 hover:border-stone-400'
@@ -1096,7 +1096,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
               </div>
 
               {/* Sleek 1-Line Metadata Strip */}
-              <div className="text-[11px] font-mono text-[#1D4ED8] dark:text-[#60A5FA] truncate">
+              <div className="text-[11px] font-sans text-[#1D4ED8] dark:text-[#60A5FA] truncate">
                 {activeVseprCard.metadataLine}
               </div>
 
@@ -1152,7 +1152,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
         >
           <div className="flex items-center justify-between gap-4 sm:gap-6">
             <div className="space-y-1.5">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-[#047857] dark:text-emerald-400 font-semibold">
+              <div className="text-[11px] font-sans uppercase tracking-wider text-[#047857] dark:text-emerald-400 font-semibold">
                 CBSE 2026–27 Short Notes
               </div>
               <h3 className="text-xl sm:text-2xl font-display font-bold text-[#1A1918] dark:text-[#F5F3EF]">
@@ -1178,7 +1178,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F2EFEA] dark:bg-[#121316] border border-[#E5E0D8] dark:border-[#2E323B] text-xs font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
                 <span>🧭 Topics</span>
               </span>
-              <span className="text-[11px] font-mono text-stone-400">12 core domains</span>
+              <span className="text-[11px] font-sans text-stone-400">12 core domains</span>
             </div>
 
             <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-3">
@@ -1214,7 +1214,7 @@ export const CuratorialHome: React.FC<CuratorialHomeProps> = ({
 
           {/* 9B. Bottom Frosted Gradient Card ("Unveil Your Daily Chemistry Brief") */}
           <section className="lg:col-span-5 relative overflow-hidden rounded-[28px] border border-[#E5E0D8] dark:border-[#2E323B] bg-gradient-to-br from-[#EAE3D5] via-[#E1EAF5] to-[#D8ECE6] dark:from-[#1B2230] dark:via-[#1E202B] dark:to-[#162624] p-6 sm:p-8 flex flex-col items-center justify-between text-center min-h-[280px]">
-            <span className="px-3.5 py-1 rounded-full bg-white/75 dark:bg-white/10 backdrop-blur-md border border-white/60 dark:border-white/15 text-xs font-mono font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
+            <span className="px-3.5 py-1 rounded-full bg-white/75 dark:bg-white/10 backdrop-blur-md border border-white/60 dark:border-white/15 text-xs font-sans font-semibold text-[#1A1918] dark:text-[#F5F3EF]">
               Today · {todayLabel}
             </span>
 
